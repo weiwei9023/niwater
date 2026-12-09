@@ -1091,7 +1091,6 @@ function calcEngine(st) {
   const K8 = AG8 / Math.max(AG8 + Math.max(AB8 - C18 - Y25, 0), 1) - 0.1;
   const K9 = AH8 / Math.max(AH8 + Math.max(AD8 - C20 - Y23, 0), 1);
   // 純站街元素穿透率（直接依當前目標 BOSS 的 AD8 元素抗性與 AH8 法穿係數計算）
-  const standDefPen = (AG8 / Math.max(AG8 + Math.max(AB8 - C18, 0), 1) - 0.1) * 100;
   const standElemPen = (AH8 / Math.max(AH8 + Math.max(AD8 - C20, 0), 1)) * 100;
 
   const AB25 = 1200 * K8 > 750 * K9 ? 0 : 1;
