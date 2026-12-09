@@ -182,11 +182,10 @@
   }
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
+.grid-3 {
+    display: flex;
+    flex-direction: column;
     gap: 14px;
-    align-items: start;
   }
   .grid-2 {
     display: grid;
@@ -221,29 +220,34 @@
     align-items: center;
     justify-content: space-between;
   }
-  .form-grid {
+.form-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
     gap: 6px 10px;
   }
   .form-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    padding: 3px 7px;
+    gap: 8px;
+    padding: 4px 8px;
     border-radius: 6px;
     background: rgba(15, 23, 42, 0.52);
     border: 1px solid transparent;
     transition: border-color 0.15s;
+    min-height: 32px;
   }
   .form-row:hover { border-color: rgba(56, 189, 248, 0.25); }
   .form-row label {
     color: #cbd5e1;
     font-size: 12px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: break-word;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.35;
+    flex: 1;
+    min-width: 0;
   }
   input, select {
     background: var(--gold-bg);
@@ -252,7 +256,8 @@
     border-radius: 5px;
     padding: 4px 7px;
     font-size: 12px;
-    width: 122px;
+    width: 118px;
+    flex-shrink: 0;
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
@@ -1861,11 +1866,6 @@ function recalc() {
 
   // KPI Bar (including Comprehensive Damage Score)
   document.getElementById('kpiBar').innerHTML = `
-    <div class="kpi highlight">
-      <div class="label">綜合傷害評分</div>
-      <div class="val">${Math.round(safeK13).toLocaleString()}</div>
-      <div class="hint">預期DPS綜合指數</div>
-    </div>
     <div class="kpi highlight">
       <div class="label">100%倍率期望傷害 (K13)</div>
       <div class="val">${safeK13.toFixed(1)}</div>
