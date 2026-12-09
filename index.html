@@ -1804,7 +1804,7 @@ function importConfig() {
 }
 
 function resetDefault() {
-  if (!confirm('確認恢復為 V4.1.0.4 預設面板與配置？')) return;
+  if (!confirm('你確定要重新設定？數據都要重新填寫哦')) return;
   S = structuredClone(DEFAULT_STATE);
   renderAll();
 }
