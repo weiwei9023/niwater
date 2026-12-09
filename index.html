@@ -2188,7 +2188,7 @@ function exportConfig() {
   const blob = new Blob([data], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `NSH_V4.1.0.4_${S.B8}_配置.json`;
+  a.download =`${S.B11}_${S.B8}_配置.json`;
   a.click();
   showToast('已匯出配置 JSON 檔案');
 }
