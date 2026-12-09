@@ -563,7 +563,8 @@ const DEFAULT_STATE = {
   }
 };
 
-let S = JSON.parse(localStorage.getItem('nsh_v4104_state') || 'null') || structuredClone(DEFAULT_STATE);
+const savedS = JSON.parse(localStorage.getItem('nsh_v4104_state') || 'null');
+let S = savedS ? Object.assign(structuredClone(DEFAULT_STATE), savedS) : structuredClone(DEFAULT_STATE);
 
 function saveState() {
   localStorage.setItem('nsh_v4104_state', JSON.stringify(S));
@@ -1563,7 +1564,6 @@ function recalc() {
     <div class="kpi"><div class="label">實戰命中率 (K11)</div><div class="val">${fmtPct(r.K11)}</div></div>
     <div class="kpi"><div class="label">元素傷害占比 (K12)</div><div class="val">${fmtPct(r.K12)}</div></div>
     <div class="kpi highlight"><div class="label">100%倍率期望傷害 (K13)</div><div class="val">${r.K13.toFixed(1)}</div></div>
-    <div class="kpi highlight"><div class="label">綜合傷害評分</div><div class="val">${Math.round(r.K13)}</div></div>
     <div class="kpi"><div class="label">站街滿命中需命中 (K14)</div><div class="val">${Math.round(r.K14)}</div></div>
     <div class="kpi"><div class="label">站街滿穿透需忽視 (K15)</div><div class="val">${Math.round(r.K15)}</div></div>
   `;
