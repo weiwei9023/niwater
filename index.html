@@ -300,8 +300,18 @@
   .neg { color: var(--red); font-weight: 600; }
   .gold { color: var(--gold); font-weight: 700; }
   .sub-note { color: var(--muted); font-size: 11px; margin-bottom: 8px; }
-  .dual-input { display: flex; gap: 4px; }
-  .dual-input select, .dual-input input { width: 76px; }
+#equippedNgInputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+    gap: 6px 10px;
+  }
+  .dual-input {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .dual-input select:first-child { width: 112px; }
+  .dual-input select:last-child, .dual-input input { width: 68px; }
 
   /* Progress bar inside table */
   .bar-wrap {
