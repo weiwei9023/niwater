@@ -1973,10 +1973,11 @@ function recalc() {
     ? `<div class="hint warn">還差 ${hitLack} 命中滿100%</div>`
     : `<div class="hint ok">已滿100%實戰命中</div>`;
 
-  const ignoreLack = Math.max(Math.round(r.K15 - r.C20), 0);
-  const ignoreHint = ignoreLack > 0
-    ? `<div class="hint warn">還差 ${ignoreLack} 點滿元素穿透</div>`
-    : `<div class="hint ok">元素穿透已滿</div>`;
+const standElemPen = ((r.K4 || 1) / (Math.max(0, (r.F4 || 0) - (r.C20 || 0)) + (r.K4 || 1))) * 100;
+    const ignoreLack = Math.max(Math.round(r.K15 - r.C20), 0);
+    const ignoreHint = ignoreLack > 0
+      ? `<div class="hint warn">站街 ${standElemPen.toFixed(1)}% ｜ 還差 ${ignoreLack} 點滿穿透</div>`
+      : `<div class="hint ok">站街 ${standElemPen.toFixed(1)}% ｜ 元素穿透已滿</div>`;
 
   const critCap = 1 - 0.35 * r.AB35;
   const critHint = r.K10 >= critCap - 0.001
