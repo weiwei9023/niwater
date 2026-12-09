@@ -544,8 +544,14 @@
         <table id="ngYieldTable"></table>
       </div>
 
-      <div class="card">
-        <h2>武蘊節點 & 雜項 / 丹藥收益</h2>
+<div class="card">
+        <h2>
+          <span>武蘊節點 & 雜項 / 丹藥收益</span>
+          <div style="display:flex;gap:4px">
+            <button class="sm" onclick="setMiscSort('default')">預設排序</button>
+            <button class="sm" onclick="setMiscSort('yield')">按收益排序</button>
+          </div>
+        </h2>
         <table id="miscYieldTable"></table>
       </div>
     </div>
@@ -1815,7 +1821,23 @@ function onFieldChange(k, val, type) {
 
   recalc();
 }
-
+let miscSortMode = 'default';
+  function setMiscSort(mode) {
+    miscSortMode = mode;
+    recalc();
+  }
+  function applyMiscSort() {
+    const tbl = document.getElementById('miscYieldTable');
+    if (!tbl || miscSortMode === 'default') return;
+    const tbody = tbl.querySelector('tbody') || tbl;
+    const rows = Array.from(tbody.querySelectorAll('tr')).filter(tr => tr.querySelector('td'));
+    rows.sort((a, b) => {
+      const valA = parseFloat((a.cells[1]?.textContent || '0').replace('%', '')) || 0;
+      const valB = parseFloat((b.cells[1]?.textContent || '0').replace('%', '')) || 0;
+      return valB - valA;
+    });
+    rows.forEach(tr => tbody.appendChild(tr));
+  }
 function setNgSort(mode) {
   ngSortMode = mode;
   recalc();
@@ -2106,6 +2128,7 @@ const standElemPen = ((S.K4 || 1) / (Math.max(0, (S.F4 || 0) - (S.C20 || 0)) + (
     <thead><tr><th>節點 / 雜項名稱</th><th>等效收益</th></tr></thead>
     <tbody>${miscRows.map(([n,v])=>`<tr><td class="left">${n}</td><td class="pos">${fmtPct(v)}</td></tr>`).join('')}</tbody>
   `;
+  applyMiscSort();
 
   // Single Stat Custom Table
   const singleDefs = [
