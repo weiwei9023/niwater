@@ -264,7 +264,7 @@ select option {
 
 <header>
   <div class="brand">
-    <h1>逆水寒手遊 · PVE收益計算器</h1>
+    <h1>WEIWEI逆水寒手遊 · PVE計算機</h1>
     <span class="badge">台服特別版專屬</span>
   </div>
   <div class="toolbar">
@@ -384,7 +384,7 @@ select option {
   <!-- TAB 4 -->
   <div id="tab-ngbuild" class="tab-pane">
     <div class="card">
-      <h2>自命名內功收益計算器（7個自訂內功槽位）</h2>
+      <h2>自命名內功收益計算機（7個自訂內功槽位）</h2>
       <div class="ng-cards" id="customNgCards"></div>
     </div>
     <div class="card">
@@ -1563,6 +1563,7 @@ function recalc() {
     <div class="kpi"><div class="label">實戰命中率 (K11)</div><div class="val">${fmtPct(r.K11)}</div></div>
     <div class="kpi"><div class="label">元素傷害占比 (K12)</div><div class="val">${fmtPct(r.K12)}</div></div>
     <div class="kpi highlight"><div class="label">100%倍率期望傷害 (K13)</div><div class="val">${r.K13.toFixed(1)}</div></div>
+    <div class="kpi highlight"><div class="label">綜合傷害評分</div><div class="val">${Math.round(r.K13)}</div></div>
     <div class="kpi"><div class="label">站街滿命中需命中 (K14)</div><div class="val">${Math.round(r.K14)}</div></div>
     <div class="kpi"><div class="label">站街滿穿透需忽視 (K15)</div><div class="val">${Math.round(r.K15)}</div></div>
   `;
