@@ -388,6 +388,21 @@
     .grid-3, .grid-2 { grid-template-columns: 1fr; }
     input, select { width: 132px; }
   }
+/* 縮小表格內的輸入框，避免單條屬性與詞條參考表過寬 */
+  table input, table select {
+    width: 72px;
+    padding: 3px 5px;
+  }
+
+  /* 讓「多屬性同時變化」的 8 個屬性橫向排成兩欄，不再拉成超長橫條 */
+  #multiStatInputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 6px 10px;
+  }
+  #multiStatInputs input {
+    width: 85px;
+  }  
 </style>
 </head>
 <body>
@@ -461,8 +476,9 @@
     </div>
   </div>
 
-  <!-- TAB 2 -->
+<!-- TAB 2 -->
   <div id="tab-yield" class="tab-pane">
+    <!-- 第一排：左右並排（左：常用內功 / 右：武蘊節點與雜項，上下對調後兩欄高度剛好對齊） -->
     <div class="grid-2">
       <div class="card">
         <h2>
@@ -477,48 +493,48 @@
         <table id="ngYieldTable"></table>
       </div>
 
-      <div>
-        <div class="card">
-          <h2>武器與鞋子打造收益對比</h2>
-          <table id="forgingTable"></table>
-          <h3>自訂打造對比（Q44:V49）</h3>
-          <div style="overflow-x:auto"><table id="customForgingTable"></table></div>
-        </div>
+      <div class="card">
+        <h2>武蘊節點 & 雜項 / 丹藥收益</h2>
+        <table id="miscYieldTable"></table>
+      </div>
+    </div>
 
-        <div class="card">
-          <h2>武蘊節點 & 雜項 / 丹藥收益</h2>
-          <table id="miscYieldTable"></table>
-        </div>
+    <!-- 第二排：滿版拉寬顯示武器與鞋子打造、自訂打造 6 方案 -->
+    <div class="card">
+      <h2>武器與鞋子打造收益對比</h2>
+      <table id="forgingTable"></table>
+      <h3>自訂打造對比（Q44:V49）</h3>
+      <div style="overflow-x:auto"><table id="customForgingTable"></table></div>
+    </div>
 
-        <div class="card">
-          <h2>
-            <span>自訂單條屬性 & 多屬性變化整體計算</span>
-            <button class="sm" onclick="clearMultiStats()">清空多屬性變化</button>
-          </h2>
-          <div class="grid-2">
-            <div>
-              <h3>單條屬性收益（I44:K59）</h3>
-              <table id="singleStatTable"></table>
-            </div>
-            <div>
-              <h3>多屬性同時變化（I61:J70）</h3>
-              <div id="multiStatInputs"></div>
-              <div class="form-row" style="margin-top:8px;border:1px solid var(--accent)">
-                <label class="gold">綜合變化收益 (J70)</label>
-                <span id="j70Result" class="gold" style="font-size:15px">+0.00%</span>
-              </div>
-            </div>
+    <!-- 第三排：滿版橫向並排（左：單條屬性收益 / 右：多屬性同時變化） -->
+    <div class="card">
+      <h2>
+        <span>自訂單條屬性 & 多屬性變化整體計算</span>
+        <button class="sm" onclick="clearMultiStats()">清空多屬性變化</button>
+      </h2>
+      <div class="grid-2">
+        <div>
+          <h3>單條屬性收益（I44:K59）</h3>
+          <table id="singleStatTable"></table>
+        </div>
+        <div>
+          <h3>多屬性同時變化（I61:J70）</h3>
+          <div id="multiStatInputs"></div>
+          <div class="form-row" style="margin-top:8px;border:1px solid var(--accent)">
+            <label class="gold">綜合變化收益 (J70)</label>
+            <span id="j70Result" class="gold" style="font-size:15px">+0.00%</span>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- 第四排：內功單條詞條參考表 -->
     <div class="card">
       <h2>內功單條詞條收益參考表（1詞條 ~ 4詞條）</h2>
       <div style="overflow-x:auto"><table id="substatRefTable"></table></div>
     </div>
   </div>
-
   <!-- TAB 3 -->
   <div id="tab-equip" class="tab-pane">
     <div class="card">
