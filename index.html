@@ -1995,8 +1995,10 @@ function recalc() {
     ? `<div class="hint warn">還差 ${hitLack} 命中滿100%</div>`
     : `<div class="hint ok">已滿100%實戰命中</div>`;
 
-const curBoss = (S.B11 !== '自訂boss屬性' && BOSS_PRESETS[S.B11]) ? BOSS_PRESETS[S.B11] : S;
-    const standElemPen = ((curBoss.K4 || 1) / (Math.max(0, (curBoss.F4 || 0) - (r.C20 || 0)) + (curBoss.K4 || 1))) * 100;
+const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
+    const k4Val = Number(document.getElementById('inp_K4')?.value) || 1;
+    const c20Val = Number(document.getElementById('inp_C20')?.value) || 0;
+    const standElemPen = (k4Val / (Math.max(0, f4Val - c20Val) + k4Val)) * 100;
     const ignoreLack = Math.max(Math.round(r.K15 - r.C20), 0);
     const ignoreHint = ignoreLack > 0
       ? `<div class="hint warn">站街 ${standElemPen.toFixed(1)}% ｜ 還差 ${ignoreLack} 點滿穿透</div>`
