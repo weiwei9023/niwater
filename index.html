@@ -402,6 +402,53 @@
   }
   #multiStatInputs input {
     width: 85px;
+  }
+/* 人物面板 4 直列 + 右側 BOSS 明細自適應佈局 */
+  .panel-boss-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .panel-left-area {
+    flex: 2 1 820px;
+    min-width: 0;
+  }
+  .boss-right-area {
+    flex: 1 1 360px;
+    min-width: 0;
+    background: rgba(15, 23, 42, 0.35);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .top-select-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 6px 10px;
+    margin-bottom: 10px;
+  }
+  .stat-4cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 10px;
+    align-items: start;
+  }
+  .stat-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .boss-2cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 8px;
+  }
+  @media (max-width: 960px) {
+    .stat-4cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .stat-4cols, .boss-2cols { grid-template-columns: 1fr; }
   }  
 </style>
 </head>
@@ -447,16 +494,20 @@
   <div id="tab-main" class="tab-pane active">
     <div class="grid-3">
       <div class="card">
-        <h2>
-          <span>基礎設定與人物面板</span>
-          <span style="font-size:11px;color:var(--muted)" id="mainAttrHint">主屬性：力量</span>
-        </h2>
-        <div class="form-grid" id="panelInputs"></div>
-        <h3>
-          <span>目標 BOSS 屬性明細</span>
-          <span style="font-size:11px;color:var(--muted);font-weight:400">修改數值將自動切為自訂BOSS</span>
-        </h3>
-        <div class="form-grid" id="customBossInputs"></div>
+<h2>
+        <span>基礎設定與人物面板</span>
+        <span style="font-size:11px;color:var(--muted)" id="mainAttrHint">主屬性：力量</span>
+      </h2>
+      <div class="panel-boss-wrap">
+        <div class="panel-left-area" id="panelInputs"></div>
+        <div class="boss-right-area">
+          <h3 style="margin-top:0">
+            <span>目標 BOSS 屬性明細</span>
+            <span style="font-size:11px;color:var(--muted);font-weight:400">修改數值將自動切為自訂BOSS</span>
+          </h3>
+          <div class="boss-2cols" id="customBossInputs"></div>
+        </div>
+      </div>
       </div>
 
       <div class="card">
@@ -1474,27 +1525,45 @@ function calcEquipComparison(st, ctx) {
 }
 
 function renderAll() {
-  const clsInfo = CLASS_INFO[S.B8] || CLASS_INFO['滄瀾'];
-  const panelDefs = [
+const clsInfo = CLASS_INFO[S.B8] || CLASS_INFO['滄瀾'];
+  const topDefs = [
     { k:'B8', l:'職業選擇', t:'select', opts:Object.keys(CLASS_INFO) },
-    { k:'B11', l:'目標選擇', t:'select', opts:Object.keys(BOSS_PRESETS) },
-    { k:'C14', l:'攻擊', t:'num' },
-    { k:'C15', l:'首領/建築克制', t:'num' },
-    { k:'C16', l:'技巧克制', t:'num' },
-    { k:'C17', l:'全技能增強', t:'num' },
-    { k:'C18', l:'破防', t:'num' },
-    { k:'C19', l:'元素攻擊', t:'num' },
-    { k:'C20', l:'忽視抗性', t:'num' },
-    { k:'C21', l:'命中', t:'num' },
-    { k:'C22', l:'會心', t:'num' },
-    { k:'C23', l:'會心傷害 (%)', t:'num', step:0.1 },
-    { k:'C24', l:'首領克制% (%)', t:'num', step:0.1 },
-    { k:'C25', l:`主屬性 (${clsInfo.mainAttr})`, t:'num', id:'lbl_C25' },
-    { k:'C26', l:'身法', t:'num' },
-    { k:'C27', l:'根骨', t:'num' },
-    { k:'C28', l:'耐力', t:'num' }
+    { k:'B11', l:'目標選擇', t:'select', opts:Object.keys(BOSS_PRESETS) }
   ];
-  renderFormGrid('panelInputs', panelDefs);
+  const statCols = [
+    [
+      { k:'C25', l:`主屬性 (${clsInfo.mainAttr})`, t:'num', id:'lbl_C25' },
+      { k:'C27', l:'根骨', t:'num' },
+      { k:'C28', l:'耐力', t:'num' },
+      { k:'C26', l:'身法', t:'num' }
+    ],
+    [
+      { k:'C14', l:'攻擊', t:'num' },
+      { k:'C19', l:'元素攻擊', t:'num' },
+      { k:'C21', l:'命中', t:'num' },
+      { k:'C15', l:'首領/建築克制', t:'num' }
+    ],
+    [
+      { k:'C18', l:'破防', t:'num' },
+      { k:'C20', l:'忽視抗性', t:'num' },
+      { k:'C22', l:'會心', t:'num' }
+    ],
+    [
+      { k:'C23', l:'會心傷害 (%)', t:'num', step:0.1 },
+      { k:'C24', l:'首領克制% (%)', t:'num', step:0.1 },
+      { k:'C16', l:'技巧克制', t:'num' },
+      { k:'C17', l:'全技能增強', t:'num' }
+    ]
+  ];
+  const panelEl = document.getElementById('panelInputs');
+  panelEl.innerHTML = `
+    <div class="top-select-row" id="panelTopRow"></div>
+    <div class="stat-4cols">
+      ${statCols.map((_, idx) => `<div class="stat-col" id="statCol_${idx}"></div>`).join('')}
+    </div>
+  `;
+  renderFormGrid('panelTopRow', topDefs);
+  statCols.forEach((col, idx) => renderFormGrid(`statCol_${idx}`, col));
 
   const bossDefs = [
     { k:'D4', l:'防禦', t:'num' }, { k:'E4', l:'首領抵禦', t:'num' },
