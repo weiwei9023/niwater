@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>逆水寒手游收益计算器 V4.1.0.4 网页版</title>
+<title>WEIWEI逆水寒手遊計算機 </title>
 <style>
   :root {
     --bg: #0f172a;
@@ -256,25 +256,25 @@
 
 <header>
   <div class="brand">
-    <h1>逆水寒手游 · PVE收益计算器</h1>
-    <span class="badge">V4.1.0.4 怀旧/旧版本专属</span>
+    <h1>逆水寒手遊 · PVE收益計算器</h1>
+    <span class="badge">V4.1.0.4 懷舊/舊版本專屬</span>
   </div>
   <div class="toolbar">
     <button class="primary" onclick="recalc()">立即重算</button>
-    <button onclick="exportConfig()">导出配置 JSON</button>
-    <button onclick="importConfig()">导入配置 JSON</button>
-    <button onclick="resetDefault()">恢复默认面板</button>
+    <button onclick="exportConfig()">匯出配置 JSON</button>
+    <button onclick="importConfig()">導入配置 JSON</button>
+    <button onclick="resetDefault()">恢復默認面板</button>
   </div>
 </header>
 
 <div class="kpi-bar" id="kpiBar"></div>
 
 <div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('tab-main', this)">1. 面板 / 搭配 / 团队增益</button>
-  <button class="tab-btn" onclick="switchTab('tab-yield', this)">2. 内功 / 打造 / 武蕴 / 自定义收益</button>
-  <button class="tab-btn" onclick="switchTab('tab-equip', this)">3. 装备换装收益对比</button>
-  <button class="tab-btn" onclick="switchTab('tab-ngbuild', this)">4. 自命名内功 & 6内功套路对比</button>
-  <button class="tab-btn" onclick="switchTab('tab-adv', this)">5. 高级设置 / 覆盖率 / 技强乘区</button>
+  <button class="tab-btn active" onclick="switchTab('tab-main', this)">1. 面板 / 搭配 / 團隊增益</button>
+  <button class="tab-btn" onclick="switchTab('tab-yield', this)">2. 內功 / 打造 / 武蘊 / 自訂收益</button>
+  <button class="tab-btn" onclick="switchTab('tab-equip', this)">3. 裝備換裝收益對比</button>
+  <button class="tab-btn" onclick="switchTab('tab-ngbuild', this)">4. 自命名內功 & 6內功套路對比</button>
+  <button class="tab-btn" onclick="switchTab('tab-adv', this)">5. 高級設置 / 覆蓋率 / 技強乘區</button>
 </div>
 
 <div class="container">
@@ -282,21 +282,21 @@
   <div id="tab-main" class="tab-pane active">
     <div class="grid-3">
       <div class="card">
-        <h2>基础设定与人物面板</h2>
+        <h2>基礎設定與人物面板</h2>
         <div class="form-grid" id="panelInputs"></div>
-        <h3>自定义 BOSS 属性（目标选“自定义boss属性”时生效）</h3>
+        <h3>自訂 BOSS 屬性（目標選“自訂boss屬性”時生效）</h3>
         <div class="form-grid" id="customBossInputs"></div>
       </div>
 
       <div class="card">
-        <h2>当前搭配设置</h2>
+        <h2>當前搭配設置</h2>
         <div class="form-grid" id="buildInputs"></div>
-        <h3>装配内功（当前佩戴的6个内功）</h3>
+        <h3>裝配內功（當前佩戴的6個內功）</h3>
         <div id="equippedNgInputs"></div>
       </div>
 
       <div class="card">
-        <h2>团队增益 Buff 与副本环境</h2>
+        <h2>團隊增益 Buff 與副本環境</h2>
         <div class="form-grid" id="buffInputs"></div>
       </div>
     </div>
@@ -306,36 +306,36 @@
   <div id="tab-yield" class="tab-pane">
     <div class="grid-2">
       <div class="card">
-        <h2>常用内功收益对比（普通 vs 灵韵）</h2>
-        <div class="sub-note">自动计入已装配内功的稀释效应与面板属性</div>
+        <h2>常用內功收益對比（普通 vs 靈韻）</h2>
+        <div class="sub-note">自動計入已裝配內功的稀釋效應與面板屬性</div>
         <table id="ngYieldTable"></table>
       </div>
 
       <div>
         <div class="card">
-          <h2>武器与鞋子打造收益对比</h2>
+          <h2>武器與鞋子打造收益對比</h2>
           <table id="forgingTable"></table>
-          <h3>自定义打造对比（Q44:V49）</h3>
+          <h3>自訂打造對比（Q44:V49）</h3>
           <div style="overflow-x:auto"><table id="customForgingTable"></table></div>
         </div>
 
         <div class="card">
-          <h2>武蕴节点 & 杂项 / 丹药收益</h2>
+          <h2>武蘊節點 & 雜項 / 丹藥收益</h2>
           <table id="miscYieldTable"></table>
         </div>
 
         <div class="card">
-          <h2>自定义单条属性 & 多属性变化整体计算</h2>
+          <h2>自訂單條屬性 & 多屬性變化整體計算</h2>
           <div class="grid-2">
             <div>
-              <h3>单条属性收益（I44:K59）</h3>
+              <h3>單條屬性收益（I44:K59）</h3>
               <table id="singleStatTable"></table>
             </div>
             <div>
-              <h3>多属性同时变化（I61:J70）</h3>
+              <h3>多屬性同時變化（I61:J70）</h3>
               <div id="multiStatInputs"></div>
               <div class="form-row" style="margin-top:8px;border:1px solid var(--accent)">
-                <label class="gold">综合变化收益 (J70)</label>
+                <label class="gold">綜合變化收益 (J70)</label>
                 <span id="j70Result" class="gold" style="font-size:15px">0.00%</span>
               </div>
             </div>
@@ -345,7 +345,7 @@
     </div>
 
     <div class="card">
-      <h2>内功单条词条收益参考表（1词条 ~ 4词条）</h2>
+      <h2>內功單條詞條收益參考表（1詞條 ~ 4詞條）</h2>
       <div style="overflow-x:auto"><table id="substatRefTable"></table></div>
     </div>
   </div>
@@ -354,19 +354,19 @@
   <div id="tab-equip" class="tab-pane">
     <div class="card">
       <h2>
-        <span>装备换装收益对比（左侧需严格对应当前输入面板的穿搭）</span>
-        <span>换装总收益：<strong id="equipTotalYield" class="gold" style="font-size:16px">+0.00%</strong></span>
+        <span>裝備換裝收益對比（左側需嚴格對應當前輸入面板的穿搭）</span>
+        <span>換裝總收益：<strong id="equipTotalYield" class="gold" style="font-size:16px">+0.00%</strong></span>
       </h2>
       <div class="grid-2">
         <div>
-          <h3>公共配置与套装识别</h3>
+          <h3>公共配置與套裝識別</h3>
           <div class="form-grid" id="equipCommonInputs"></div>
           <div style="margin-top:8px;overflow-x:auto"><table id="equipCompareTable"></table></div>
         </div>
         <div>
-          <h3>装备打造词条差异 & 其他属性增量（如神器）</h3>
+          <h3>裝備打造詞條差異 & 其他屬性增量（如神器）</h3>
           <table id="equipForgingDiffTable"></table>
-          <h3>新套路属性增量明细（N88:V88）</h3>
+          <h3>新套路屬性增量明細（N88:V88）</h3>
           <table id="equipDeltaTable"></table>
         </div>
       </div>
@@ -376,16 +376,16 @@
   <!-- TAB 4 -->
   <div id="tab-ngbuild" class="tab-pane">
     <div class="card">
-      <h2>自命名内功收益计算器（7个自定义内功槽位）</h2>
+      <h2>自命名內功收益計算器（7個自訂內功槽位）</h2>
       <div class="ng-cards" id="customNgCards"></div>
     </div>
     <div class="card">
       <h2>
-        <span>6内功套路整体变化对比（原内功组合 vs 新内功组合）</span>
+        <span>6內功套路整體變化對比（原內功組合 vs 新內功組合）</span>
         <span>
-          特性变化: <strong id="ngSetTraitDiff" class="gold">0.00%</strong> |
-          词条变化: <strong id="ngSetStatDiff" class="gold">0.00%</strong> |
-          总收益变化: <strong id="ngSetTotalDiff" class="gold">0.00%</strong>
+          特性變化: <strong id="ngSetTraitDiff" class="gold">0.00%</strong> |
+          詞條變化: <strong id="ngSetStatDiff" class="gold">0.00%</strong> |
+          總收益變化: <strong id="ngSetTotalDiff" class="gold">0.00%</strong>
         </span>
       </h2>
       <div class="grid-2" id="ngSetCompareContainer"></div>
@@ -396,13 +396,13 @@
   <div id="tab-adv" class="tab-pane">
     <div class="grid-2">
       <div class="card">
-        <h2>伤害占比、覆盖率与权重参数（C70:C91, AI61:AI62）</h2>
+        <h2>傷害占比、覆蓋率與權重參數（C70:C91, AI61:AI62）</h2>
         <div class="form-grid" id="advInputs"></div>
       </div>
       <div class="card">
-        <h2>技强乘区硬核计算 & 底层中间量监控</h2>
+        <h2>技強乘區硬核計算 & 底層中間量監控</h2>
         <div class="form-grid" id="hardcoreInputs"></div>
-        <h3>底层实时池子监控（X5:Y36）</h3>
+        <h3>底層即時池子監控（X5:Y36）</h3>
         <table id="debugPoolTable"></table>
       </div>
     </div>
@@ -411,87 +411,87 @@
 
 <script>
 const CLASS_INFO = {
-  '血河':   { mainAttr: '力量', elem: '元素-碧血营', s1: '烈焰枪·游龙', s2: '此行无内容', cov: 0,    tags: '火、土、金技能' },
-  '神相':   { mainAttr: '气海', elem: '元素-白帝城', s1: '广陵散·必闻', s2: '入阵曲',     cov: 0.6,  tags: '风、火、冰技能' },
-  '碎梦':   { mainAttr: '力量', elem: '元素-谪仙岛', s1: '梦极·焕极',   s2: '无尽·疾风',  cov: 0,    tags: '金、雷、木技能' },
-  '玄机':   { mainAttr: '力量', elem: '元素-白帝城', s1: '千机如至·矢', s2: '九宫八卦',   cov: 1.0,  tags: '风、火、冰技能' },
-  '龙吟':   { mainAttr: '气海', elem: '元素-谪仙岛', s1: '逐星·御天',   s2: '此行无内容', cov: 0.5,  tags: '金、雷、木技能' },
-  '九灵':   { mainAttr: '气海', elem: '元素-药王谷', s1: '面板包含引灵阵', s2: '引灵阵·狱灵', cov: 0, tags: '风、木、水技能' },
-  '潮光':   { mainAttr: '气海', elem: '元素-潮生宫', s1: '清泉',       s2: '碧海灵佑',   cov: 5/16, tags: '水、冰、雷技能' },
-  '沧澜':   { mainAttr: '力量', elem: '元素-潮生宫', s1: '疾流·巡曳',   s2: '此行无内容', cov: 0,    tags: '雷、冰、水技能' },
-  '天问':   { mainAttr: '气海', elem: '元素-药王谷', s1: '此行无内容', s2: '此行无内容', cov: 0,    tags: '风、木、水技能' },
-  '破铁衣': { mainAttr: '力量', elem: '元素-碧血营', s1: '此行无内容', s2: '此行无内容', cov: 0,    tags: '火、土、金技能' },
-  '御铁衣': { mainAttr: '力量', elem: '元素-碧血营', s1: '此行无内容', s2: '此行无内容', cov: 0,    tags: '火、土、金技能' }
+  '血河':   { mainAttr: '力量', elem: '元素-碧血營', s1: '烈焰槍·游龍', s2: '此行無內容', cov: 0,    tags: '火、土、金技能' },
+  '神相':   { mainAttr: '氣海', elem: '元素-白帝城', s1: '廣陵散·必聞', s2: '入陣曲',     cov: 0.6,  tags: '風、火、冰技能' },
+  '碎夢':   { mainAttr: '力量', elem: '元素-謫仙島', s1: '夢極·煥極',   s2: '無盡·疾風',  cov: 0,    tags: '金、雷、木技能' },
+  '玄機':   { mainAttr: '力量', elem: '元素-白帝城', s1: '千機如至·矢', s2: '九宮八卦',   cov: 1.0,  tags: '風、火、冰技能' },
+  '龍吟':   { mainAttr: '氣海', elem: '元素-謫仙島', s1: '逐星·禦天',   s2: '此行無內容', cov: 0.5,  tags: '金、雷、木技能' },
+  '九靈':   { mainAttr: '氣海', elem: '元素-藥王穀', s1: '面板包含引靈陣', s2: '引靈陣·獄靈', cov: 0, tags: '風、木、水技能' },
+  '潮光':   { mainAttr: '氣海', elem: '元素-潮生宮', s1: '清泉',       s2: '碧海靈佑',   cov: 5/16, tags: '水、冰、雷技能' },
+  '滄瀾':   { mainAttr: '力量', elem: '元素-潮生宮', s1: '疾流·巡曳',   s2: '此行無內容', cov: 0,    tags: '雷、冰、水技能' },
+  '天問':   { mainAttr: '氣海', elem: '元素-藥王穀', s1: '此行無內容', s2: '此行無內容', cov: 0,    tags: '風、木、水技能' },
+  '破鐵衣': { mainAttr: '力量', elem: '元素-碧血營', s1: '此行無內容', s2: '此行無內容', cov: 0,    tags: '火、土、金技能' },
+  '禦鐵衣': { mainAttr: '力量', elem: '元素-碧血營', s1: '此行無內容', s2: '此行無內容', cov: 0,    tags: '火、土、金技能' }
 };
 
 const BOSS_PRESETS = {
-  '自定义boss属性': null,
-  '六道冥途·苦海': [45929, 44800, 8930, 8930, 8931, 40829, 10201, 22981, 5867, '首领'],
-  '六道冥途·净土': [50362.60656271, 49123.9435905605, 9792, 9792, 9792.96384579911, 44769.7211961647, 11186.1885035776, 25199.7978559445, 6433.6324879617, '首领'],
-  '2.3史诗挑战':   [33400, 32579, 6494, 6494, 6692, 29691, 7419, 16695, 4267, '首领'],
-  '3.1.1哨塔':     [37160, 22013.5, 7779, 7984, 7931, 36763, 9207, 20562, 5281, '建筑'],
-  '3.1.1帮会挑战': [31555, 19013, 6135, 6135, 6310, 28856, 7008.63, 20605, 4017, '建筑'],
-  '2.2英雄深林':   [22990, 22500, 4469, 4469, 4694, 20443, 5105, 11500, 2936, '首领'],
-  '2.2.4前瞻帮会挑战': [22990, 9000, 4469, 4469, 4694, 20650, 5169, 11500, 2936, '建筑']
+  '自訂boss屬性': null,
+  '六道冥途·苦海': [45929, 44800, 8930, 8930, 8931, 40829, 10201, 22981, 5867, '首領'],
+  '六道冥途·淨土': [50362.60656271, 49123.9435905605, 9792, 9792, 9792.96384579911, 44769.7211961647, 11186.1885035776, 25199.7978559445, 6433.6324879617, '首領'],
+  '2.3史詩挑戰':   [33400, 32579, 6494, 6494, 6692, 29691, 7419, 16695, 4267, '首領'],
+  '3.1.1哨塔':     [37160, 22013.5, 7779, 7984, 7931, 36763, 9207, 20562, 5281, '建築'],
+  '3.1.1幫會挑戰': [31555, 19013, 6135, 6135, 6310, 28856, 7008.63, 20605, 4017, '建築'],
+  '2.2英雄深林':   [22990, 22500, 4469, 4469, 4694, 20443, 5105, 11500, 2936, '首領'],
+  '2.2.4前瞻幫會挑戰': [22990, 9000, 4469, 4469, 4694, 20650, 5169, 11500, 2936, '建築']
 };
 
-const NG_LIST = ['破戟','汲川','点明炉','断金戈','灭阵','冲虚','破霄摧星','掠时纹','盈济','啸凌云','狩穹','梵铃诀','锐锋','熔甲','逢虚','荡江斗·金','荡江斗·木','荡江斗·火','昆吾断玉','日月两仪','灼锋净域','钧声','斩焰诀','破重云','揽狂风','无'];
-const SMALL_TRAITS = ['锋镝夺魄','剑心','向天歌','握枢','烈焰枪','寒光凌刃','役傀术','一线牵','刀意','奇想天开','坚骨灵根','炽骨焚城','弦音摄魄','妙音入神','催魂蛊','雪魄','剑骨凌','狂霆溯空','孤鸿影','御日吞天','裂星','藏巧','百战金甲','静水','无'];
-const WEAPON_FORGINGS = ['啸鲸掀涛','照罪赦渊','裁谕破愿','青刃掠森'];
-const SHOE_FORGINGS = ['倾泪绛华','汲厄颂殇','狩魁荡苍','凛脉催元','唳天九霄','千载锋鸣','崩摧撼岳','悸魂绝魄','踏霄驭鹏','回崖踏嶂','扬涛御雷','白虹贯日','烈辉平野','灼翼雀心','水鉴英锋','狞爪撕风','万械无竭','蹈武在庭','祀天悟法','覆海倾墟'];
+const NG_LIST = ['破戟','汲川','點明爐','斷金戈','滅陣','沖虛','破霄摧星','掠時紋','盈濟','嘯淩雲','狩穹','梵鈴訣','銳鋒','熔甲','逢虛','蕩江鬥·金','蕩江鬥·木','蕩江鬥·火','昆吾斷玉','日月兩儀','灼鋒淨域','鈞聲','斬焰訣','破重雲','攬狂風','無'];
+const SMALL_TRAITS = ['鋒鏑奪魄','劍心','向天歌','握樞','烈焰槍','寒光淩刃','役傀術','一線牽','刀意','奇想天開','堅骨靈根','熾骨焚城','弦音攝魄','妙音入神','催魂蠱','雪魄','劍骨淩','狂霆溯空','孤鴻影','禦日吞天','裂星','藏巧','百戰金甲','靜水','無'];
+const WEAPON_FORGINGS = ['嘯鯨掀濤','照罪赦淵','裁諭破願','青刃掠森'];
+const SHOE_FORGINGS = ['傾淚絳華','汲厄頌殤','狩魁蕩蒼','凜脈催元','唳天九霄','千載鋒鳴','崩摧撼嶽','悸魂絕魄','踏霄馭鵬','回崖踏嶂','揚濤禦雷','白虹貫日','烈輝平野','灼翼雀心','水鑒英鋒','獰爪撕風','萬械無竭','蹈武在庭','祀天悟法','覆海傾墟'];
 
 const GEAR_TIER_DATA = {
-  '137紫装': { w5:190, sk:2431, hs:1115, pf:3604, yfel:1744, hx:2993, stmz:453, stgj:1395, jzhs:657, jzmz:2154, xlgj:1587, t2:1237, t4:1281, kzp:0.161, xlel:813 },
-  '137百炼': { w5:211, sk:2709, hs:1236, pf:3995, yfel:1921, hx:3307, stmz:499, stgj:1555, jzhs:732, jzmz:2373, xlgj:1748, t2:1276, t4:1322, kzp:0.163, xlel:906 },
-  '139百炼': { w5:226, sk:2899, hs:1323, pf:4274, yfel:2056, hx:3538, stmz:534, stgj:1663, jzhs:783, jzmz:2539, xlgj:1871, t2:1316, t4:1363, kzp:0.166, xlel:970 },
-  '141百炼': { w5:242, sk:3102, hs:1416, pf:4574, yfel:2200, hx:3786, stmz:572, stgj:1780, jzhs:838, jzmz:2717, xlgj:2001.5, t2:1356, t4:1404, kzp:0.168, xlel:1038 }
+  '137紫裝': { w5:190, sk:2431, hs:1115, pf:3604, yfel:1744, hx:2993, stmz:453, stgj:1395, jzhs:657, jzmz:2154, xlgj:1587, t2:1237, t4:1281, kzp:0.161, xlel:813 },
+  '137百煉': { w5:211, sk:2709, hs:1236, pf:3995, yfel:1921, hx:3307, stmz:499, stgj:1555, jzhs:732, jzmz:2373, xlgj:1748, t2:1276, t4:1322, kzp:0.163, xlel:906 },
+  '139百煉': { w5:226, sk:2899, hs:1323, pf:4274, yfel:2056, hx:3538, stmz:534, stgj:1663, jzhs:783, jzmz:2539, xlgj:1871, t2:1316, t4:1363, kzp:0.166, xlel:970 },
+  '141百煉': { w5:242, sk:3102, hs:1416, pf:4574, yfel:2200, hx:3786, stmz:572, stgj:1780, jzhs:838, jzmz:2717, xlgj:2001.5, t2:1356, t4:1404, kzp:0.168, xlel:1038 }
 };
 
 const EQUIP_SLOTS = [
-  { key:'weapon', label:'武器', opts:['独珍武器','139百炼','141百炼'] },
-  { key:'helm',   label:'头盔', opts:['殷万敌·断义天残盔·一三九·气海/力量','蓝无意·风月尽欢颜·一三七','蓝无意·风月尽欢颜·紫','137百炼','139百炼','141百炼'] },
-  { key:'glove',  label:'手套', opts:['鬼尊·悬丝驭傀手·一三七','鬼尊·悬丝驭傀手·紫','化鲸·鲸袭噬渊手·一三七','化鲸·鲸袭噬渊手·紫','137百炼','139百炼','141百炼'] },
-  { key:'wrist',  label:'护腕', opts:['苍离·鲸鳞碧涛腕·一三九·气海/力量','问鬼·乌啼惊夜腕·一三七','问鬼·乌啼惊夜腕·紫','137百炼','139百炼','141百炼'] },
-  { key:'belt',   label:'腰带', opts:['赤虎蛟·逆鳞虬骨带·一三五','圣巫·蒙尘旧涤·英雄','137百炼','139百炼','141百炼'] },
-  { key:'armor',  label:'衣服', opts:['清蕊·霜雾渡魂裳·一三九·气海/力量','巫雅·素璃净莲袍·一四一·身法','巫雅·素璃净莲袍·一四一·幸运','巫雅·素璃净莲袍·一四一·气海/力量','梨园戏·霜枫惊鸿袍','墨不逆衣服·一二五','137百炼','139百炼','141百炼'] },
-  { key:'boots',  label:'鞋子', opts:['李白·破雾行云履·英雄','137百炼','139百炼','141百炼'] },
-  { key:'brace1', label:'手镯', opts:['朱颜·却火神翎·一四一·身法','朱颜·却火神翎·一四一·幸运','流年·碧叶同心珏','王熙凤·风月宝鉴·一三七','林黛玉·绛珠仙草·木石盟·一三七','千弈·连横同契珞','无寂·阴阳惑心伞·一四一·身法','无寂·阴阳惑心伞·一四一·幸运','137百炼','139百炼','141百炼'] },
-  { key:'brace2', label:'手镯2',opts:['朱颜·却火神翎·一四一·身法','朱颜·却火神翎·一四一·幸运','流年·碧叶同心珏','王熙凤·风月宝鉴·一三七','林黛玉·绛珠仙草·木石盟·一三七','千弈·连横同契珞','无寂·阴阳惑心伞·一四一·身法','无寂·阴阳惑心伞·一四一·幸运','137百炼','139百炼','141百炼'] },
-  { key:'ring1',  label:'戒指', opts:['PVP橙戒·一四一','PVE橙戒·一四一','浮墨·千帆无恨戒','无常·亦有道','金鳞·龙睛石戒','云皎·蜃影鸣环·一三九','137百炼','139百炼','141百炼'] },
-  { key:'ring2',  label:'戒指2',opts:['PVP橙戒·一四一','PVE橙戒·一四一','浮墨·千帆无恨戒','无常·亦有道','金鳞·龙睛石戒','云皎·蜃影鸣环·一三九','137百炼','139百炼','141百炼'] },
-  { key:'neck',   label:'项链', opts:['贾宝玉·通灵宝玉·木石盟·一三七','巫雅·璃海幽珠·一四一·身法','巫雅·璃海幽珠·一四一·幸运','幻海蜃·定潮安澜链','137百炼','139百炼','141百炼'] }
+  { key:'weapon', label:'武器', opts:['獨珍武器','139百煉','141百煉'] },
+  { key:'helm',   label:'頭盔', opts:['殷萬敵·斷義天殘盔·一三九·氣海/力量','藍無意·風月盡歡顏·一三七','藍無意·風月盡歡顏·紫','137百煉','139百煉','141百煉'] },
+  { key:'glove',  label:'手套', opts:['鬼尊·懸絲馭傀手·一三七','鬼尊·懸絲馭傀手·紫','化鯨·鯨襲噬淵手·一三七','化鯨·鯨襲噬淵手·紫','137百煉','139百煉','141百煉'] },
+  { key:'wrist',  label:'護腕', opts:['蒼離·鯨鱗碧濤腕·一三九·氣海/力量','問鬼·烏啼驚夜腕·一三七','問鬼·烏啼驚夜腕·紫','137百煉','139百煉','141百煉'] },
+  { key:'belt',   label:'腰帶', opts:['赤虎蛟·逆鱗虯骨帶·一三五','聖巫·蒙塵舊滌·英雄','137百煉','139百煉','141百煉'] },
+  { key:'armor',  label:'衣服', opts:['清蕊·霜霧渡魂裳·一三九·氣海/力量','巫雅·素璃淨蓮袍·一四一·身法','巫雅·素璃淨蓮袍·一四一·幸運','巫雅·素璃淨蓮袍·一四一·氣海/力量','梨園戲·霜楓驚鴻袍','墨不逆衣服·一二五','137百煉','139百煉','141百煉'] },
+  { key:'boots',  label:'鞋子', opts:['李白·破霧行雲履·英雄','137百煉','139百煉','141百煉'] },
+  { key:'brace1', label:'手鐲', opts:['朱顏·卻火神翎·一四一·身法','朱顏·卻火神翎·一四一·幸運','流年·碧葉同心玨','王熙鳳·風月寶鑒·一三七','林黛玉·絳珠仙草·木石盟·一三七','千弈·連橫同契珞','無寂·陰陽惑心傘·一四一·身法','無寂·陰陽惑心傘·一四一·幸運','137百煉','139百煉','141百煉'] },
+  { key:'brace2', label:'手鐲2',opts:['朱顏·卻火神翎·一四一·身法','朱顏·卻火神翎·一四一·幸運','流年·碧葉同心玨','王熙鳳·風月寶鑒·一三七','林黛玉·絳珠仙草·木石盟·一三七','千弈·連橫同契珞','無寂·陰陽惑心傘·一四一·身法','無寂·陰陽惑心傘·一四一·幸運','137百煉','139百煉','141百煉'] },
+  { key:'ring1',  label:'戒指', opts:['PVP橙戒·一四一','PVE橙戒·一四一','浮墨·千帆無恨戒','無常·亦有道','金鱗·龍睛石戒','雲皎·蜃影鳴環·一三九','137百煉','139百煉','141百煉'] },
+  { key:'ring2',  label:'戒指2',opts:['PVP橙戒·一四一','PVE橙戒·一四一','浮墨·千帆無恨戒','無常·亦有道','金鱗·龍睛石戒','雲皎·蜃影鳴環·一三九','137百煉','139百煉','141百煉'] },
+  { key:'neck',   label:'項鍊', opts:['賈寶玉·通靈寶玉·木石盟·一三七','巫雅·璃海幽珠·一四一·身法','巫雅·璃海幽珠·一四一·幸運','幻海蜃·定潮安瀾鏈','137百煉','139百煉','141百煉'] }
 ];
 
 const DEFAULT_STATE = {
-  B8: '沧澜', E8: '关', B11: '六道冥途·苦海',
-  D4: 45929, E4: 44800, F4: 8930, G4: 8930, H4: 8931, I4: 40829, J4: 10201, K4: 22981, L4: 5867, M4: '首领',
+  B8: '滄瀾', E8: '關', B11: '六道冥途·苦海',
+  D4: 45929, E4: 44800, F4: 8930, G4: 8930, H4: 8931, I4: 40829, J4: 10201, K4: 22981, L4: 5867, M4: '首領',
   C14: 24995, C15: 32681, C16: 5140, C17: 0, C18: 19639, C19: 12695, C20: 4456, C21: 8791, C22: 11962,
   C23: 150, C24: 63.3, C25: 1220, C26: 972, C27: 688, C28: 687,
-  C30: '爆发', B31: '青刃掠森', C31: '橙', B32: '狩魁荡苍', C32: '紫',
-  C33: '龙吟', C34: '无',
-  C35: '锋镝夺魄', B36: '剑心', C36: '向天歌', B37: '握枢', C37: '烈焰枪', B38: '寒光凌刃', C38: '无',
-  C39: '三金', C40: '无', C41: '三木',
+  C30: '爆發', B31: '青刃掠森', C31: '橙', B32: '狩魁蕩蒼', C32: '紫',
+  C33: '龍吟', C34: '無',
+  C35: '鋒鏑奪魄', B36: '劍心', C36: '向天歌', B37: '握樞', C37: '烈焰槍', B38: '寒光淩刃', C38: '無',
+  C39: '三金', C40: '無', C41: '三木',
   ng: [
-    { name:'掠时纹', q:'普通' }, { name:'破霄摧星', q:'普通' }, { name:'啸凌云', q:'普通' },
-    { name:'逢虚', q:'普通' }, { name:'汲川', q:'普通' }, { name:'灼锋净域', q:'普通' }
+    { name:'掠時紋', q:'普通' }, { name:'破霄摧星', q:'普通' }, { name:'嘯淩雲', q:'普通' },
+    { name:'逢虛', q:'普通' }, { name:'汲川', q:'普通' }, { name:'灼鋒淨域', q:'普通' }
   ],
-  B48: '尺断惊涛', C48: '凌云', B49: '烬海焚莲', C49: '登峰',
+  B48: '尺斷驚濤', C48: '淩雲', B49: '燼海焚蓮', C49: '登峰',
   C50: '有', C51: '有',
   C52: 0, C53: 0, C54: 0, C55: 0,
-  C56: '宅宅门', C57: 52, C58: '无', C59: '开', C60: 1,
+  C56: '宅宅門', C57: 52, C58: '無', C59: '開', C60: 1,
   G11: '否', G12: '否', G13: 0.08, G14: 0.06, G15: 0,
-  G16: 700, G17: 350, G18: '普通', G19: '无', G20: '无', G21: '无',
-  G23: '普通', G24: '携', G25: '无', G26: '无', G27: '悟', G28: '无', G29: '无',
-  G30: '有', G31: '逐律流华', G32: '有', G33: 1, G34: '无', G35: 0.3,
-  G36: '花萦凌波', G37: '无', G38: '无', G39: '无', G40: 0.17,
-  G41: '无', G42: '无', G43: '有', G44: '紫', G46: '有', G47: +(10/14.55).toFixed(4),
-  G48: '7级', G49: '4+', G50: '4+', G51: '4+', G52: '4+',
+  G16: 700, G17: 350, G18: '普通', G19: '無', G20: '無', G21: '無',
+  G23: '普通', G24: '攜', G25: '無', G26: '無', G27: '悟', G28: '無', G29: '無',
+  G30: '有', G31: '逐律流華', G32: '有', G33: 1, G34: '無', G35: 0.3,
+  G36: '花縈淩波', G37: '無', G38: '無', G39: '無', G40: 0.17,
+  G41: '無', G42: '無', G43: '有', G44: '紫', G46: '有', G47: +(10/14.55).toFixed(4),
+  G48: '7級', G49: '4+', G50: '4+', G51: '4+', G52: '4+',
   G55: 70, G56: 40,
   C70: 0.893, C71: 0.6, C72: 2.3, C73: 3.3,
   C75: '否', C76: 20, C77: 0.04, C78: 0.6, C79: 20, C80: 2.5,
   C82: 43, C83: 100, C84: 0, C85: 0, C86: 66.67, C87: 60, C88: 40, C89: 95, C90: 95, C91: 66.67,
-  C92: '关闭', C93: 0, C94: 61.7, C95: 0, C96: 0, C97: 25, C98: 13.3,
-  AI61: 3.7, AI62: '善恶断·伶音',
+  C92: '關閉', C93: 0, C94: 61.7, C95: 0, C96: 0, C97: 25, C98: 13.3,
+  AI61: 3.7, AI62: '善惡斷·伶音',
   // Custom stat tests
   J44: 119, J45: 800, J46: 187, J47: 137, J48: 440, J49: 100, J50: 715,
   J51: 10, J52: 100, J53: 100, J54: 100, J55: 8.9, J56: 6.5, J57: 3.0, J58: 4.0, J59: 3.0,
@@ -499,11 +499,11 @@ const DEFAULT_STATE = {
   J62: 0, J63: 0, J64: 1000, J65: 0, J66: 0, J67: 0, J68: 0, J69: 0,
   // Custom forging Q44:V48
   cf: [
-    { name:'照罪赦渊', q:'橙', min:338, max:399, el:393 },
-    { name:'裁谕破愿', q:'紫', min:338, max:399, el:393 },
+    { name:'照罪赦淵', q:'橙', min:338, max:399, el:393 },
+    { name:'裁諭破願', q:'紫', min:338, max:399, el:393 },
     { name:'青刃掠森', q:'紫', min:338, max:399, el:393 },
-    { name:'啸鲸掀涛', q:'紫', min:338, max:399, el:393 },
-    { name:'照罪赦渊', q:'紫', min:338, max:399, el:393 },
+    { name:'嘯鯨掀濤', q:'紫', min:338, max:399, el:393 },
+    { name:'照罪赦淵', q:'紫', min:338, max:399, el:393 },
     { custom:0.05, min:338, max:399, el:393 }
   ],
   // Substat table S8:V30
@@ -513,21 +513,21 @@ const DEFAULT_STATE = {
     bel:[192,217,246,277], pf:[549,640,738,826], gg:[73,78,85,91], nl:[73,78,85,91]
   },
   // Equipment comparison
-  P55: '猫咪', V55: '猫咪', P56: '破防倾向', V56: '破防倾向',
-  O57: '攻击', P57: '属攻', O58: '破防', P58: '忽视',
-  U57: '攻击', V57: '属攻', U58: '破防', V58: '忽视',
+  P55: '貓咪', V55: '貓咪', P56: '破防傾向', V56: '破防傾向',
+  O57: '攻擊', P57: '屬攻', O58: '破防', P58: '忽視',
+  U57: '攻擊', V57: '屬攻', U58: '破防', V58: '忽視',
   S55: 440, S56: 0.8, S57: 0.5, S58: 3,
   oldEquip: {
-    weapon:'独珍武器', helm:'蓝无意·风月尽欢颜·紫', glove:'鬼尊·悬丝驭傀手·紫',
-    wrist:'137百炼', belt:'137百炼', armor:'137百炼', boots:'137百炼',
-    brace1:'流年·碧叶同心珏', brace2:'王熙凤·风月宝鉴·一三七',
-    ring1:'139百炼', ring2:'137百炼', neck:'贾宝玉·通灵宝玉·木石盟·一三七'
+    weapon:'獨珍武器', helm:'藍無意·風月盡歡顏·紫', glove:'鬼尊·懸絲馭傀手·紫',
+    wrist:'137百煉', belt:'137百煉', armor:'137百煉', boots:'137百煉',
+    brace1:'流年·碧葉同心玨', brace2:'王熙鳳·風月寶鑒·一三七',
+    ring1:'139百煉', ring2:'137百煉', neck:'賈寶玉·通靈寶玉·木石盟·一三七'
   },
   newEquip: {
-    weapon:'独珍武器', helm:'蓝无意·风月尽欢颜·紫', glove:'鬼尊·悬丝驭傀手·紫',
-    wrist:'137百炼', belt:'137百炼', armor:'137百炼', boots:'137百炼',
-    brace1:'流年·碧叶同心珏', brace2:'王熙凤·风月宝鉴·一三七',
-    ring1:'139百炼', ring2:'137百炼', neck:'贾宝玉·通灵宝玉·木石盟·一三七'
+    weapon:'獨珍武器', helm:'藍無意·風月盡歡顏·紫', glove:'鬼尊·懸絲馭傀手·紫',
+    wrist:'137百煉', belt:'137百煉', armor:'137百煉', boots:'137百煉',
+    brace1:'流年·碧葉同心玨', brace2:'王熙鳳·風月寶鑒·一三七',
+    ring1:'139百煉', ring2:'137百煉', neck:'賈寶玉·通靈寶玉·木石盟·一三七'
   },
   oldExtra: { atk:0, kz:0, el:0, pf:0, hs:0, mz:0, hx:0, hsDmg:0, jq:0, kzp:0 },
   newExtra: { atk:0, kz:0, el:0, pf:0, hs:0, mz:0, hx:0, hsDmg:0, jq:0, kzp:0 },
@@ -536,21 +536,21 @@ const DEFAULT_STATE = {
   oldLingqi: [2,0,0], newLingqi: [2,0,0],
   // 7 custom inner skills
   customNgs: [
-    { name:'自命名内功1', trait:'无', q:'普通', eq:'未装配', stats:[['攻击',0],['无',0],['无',0],['无',0],['无',0],['无',0],['无',0]] },
-    { name:'自命名内功2', trait:'无', q:'普通', eq:'已装配', stats:[['攻击',0],['无',0],['无',0],['无',0],['无',0],['无',0],['无',0]] },
-    { name:'自命名内功3', trait:'无', q:'普通', eq:'未装配', stats:[['攻击',0],['无',0],['无',0],['无',0],['无',0],['无',0],['无',0]] },
-    { name:'自命名内功4', trait:'无', q:'普通', eq:'未装配', stats:[['攻击',0],['无',0],['无',0],['无',0],['无',0],['无',0],['无',0]] },
-    { name:'自命名内功5', trait:'无', q:'普通', eq:'未装配', stats:[['攻击',0],['无',0],['无',0],['无',0],['无',0],['无',0],['无',0]] },
-    { name:'自命名内功6', trait:'无', q:'普通', eq:'已装配', stats:[['攻击',0],['无',0],['无',0],['无',0],['无',0],['无',0],['无',0]] },
-    { name:'自定义收益内功', customTrait:5.0, eq:'未装配', stats:[['攻击',148],['无',0],['无',0],['无',0],['无',0],['无',0],['无',0]] }
+    { name:'自命名內功1', trait:'無', q:'普通', eq:'未裝配', stats:[['攻擊',0],['無',0],['無',0],['無',0],['無',0],['無',0],['無',0]] },
+    { name:'自命名內功2', trait:'無', q:'普通', eq:'已裝配', stats:[['攻擊',0],['無',0],['無',0],['無',0],['無',0],['無',0],['無',0]] },
+    { name:'自命名內功3', trait:'無', q:'普通', eq:'未裝配', stats:[['攻擊',0],['無',0],['無',0],['無',0],['無',0],['無',0],['無',0]] },
+    { name:'自命名內功4', trait:'無', q:'普通', eq:'未裝配', stats:[['攻擊',0],['無',0],['無',0],['無',0],['無',0],['無',0],['無',0]] },
+    { name:'自命名內功5', trait:'無', q:'普通', eq:'未裝配', stats:[['攻擊',0],['無',0],['無',0],['無',0],['無',0],['無',0],['無',0]] },
+    { name:'自命名內功6', trait:'無', q:'普通', eq:'已裝配', stats:[['攻擊',0],['無',0],['無',0],['無',0],['無',0],['無',0],['無',0]] },
+    { name:'自訂收益內功', customTrait:5.0, eq:'未裝配', stats:[['攻擊',148],['無',0],['無',0],['無',0],['無',0],['無',0],['無',0]] }
   ],
   // 6-slot NG loadout comparison
   oldNgSet: {
-    traits:[['日月两仪','普通'],['点明炉','普通'],['日月两仪','普通'],['日月两仪','普通'],['日月两仪','普通'],['日月两仪','普通']],
+    traits:[['日月兩儀','普通'],['點明爐','普通'],['日月兩儀','普通'],['日月兩儀','普通'],['日月兩儀','普通'],['日月兩儀','普通']],
     stats:{ gg:100, main:100, sf:100, nl:100, mz:100, pf:100, hx:100, bel:100, qel:100, maxA:100, minA:100, atk:100, sk:100 }
   },
   newNgSet: {
-    traits:[['破戟','普通'],['掠时纹','普通'],['啸凌云','普通'],['昆吾断玉','普通'],['点明炉','普通'],['狩穹','灵韵']],
+    traits:[['破戟','普通'],['掠時紋','普通'],['嘯淩雲','普通'],['昆吾斷玉','普通'],['點明爐','普通'],['狩穹','靈韻']],
     stats:{ gg:100, main:100, sf:100, nl:100, mz:100, pf:100, hx:100, bel:100, qel:100, maxA:100, minA:100, atk:100, sk:100 }
   }
 };
@@ -580,29 +580,29 @@ function fmtSignedPct(v, d=2) {
 }
 
 function calcEngine(st) {
-  const cls = CLASS_INFO[st.B8] || CLASS_INFO['沧澜'];
-  const bossArr = st.B11 === '自定义boss属性'
+  const cls = CLASS_INFO[st.B8] || CLASS_INFO['滄瀾'];
+  const bossArr = st.B11 === '自訂boss屬性'
     ? [st.D4, st.E4, st.F4, st.G4, st.H4, st.I4, st.J4, st.K4, st.L4, st.M4]
     : (BOSS_PRESETS[st.B11] || BOSS_PRESETS['六道冥途·苦海']);
 
   const [AB8, AC8, AD8, AE8, AF8, AG8, AH8, AI8, AJ8, AK8] = bossArr;
-  const AB23 = AK8.includes('首领') ? 1 : 0;
-  const AB24 = AK8.includes('建筑') ? 1 : 0;
-  const AD23 = st.E8 === '关' ? 0 : 1;
+  const AB23 = AK8.includes('首領') ? 1 : 0;
+  const AB24 = AK8.includes('建築') ? 1 : 0;
+  const AD23 = st.E8 === '關' ? 0 : 1;
   const AD24 = (st.G11 === '是' ? 1 : 0) * AD23 * AB23;
   const AD25 = st.B11.includes('哨塔') ? 1 : 0;
 
-  const AB51 = st.B8 === '碎梦' ? 1 : 0;
+  const AB51 = st.B8 === '碎夢' ? 1 : 0;
   const AB52 = st.B8 === '潮光' ? 1 : 0;
-  const AB53 = st.B8 === '天问' ? 1 : 0;
-  const AB54 = st.B8 === '破铁衣' ? 0.15 : (st.B8 === '御铁衣' ? -0.1 : 0);
+  const AB53 = st.B8 === '天問' ? 1 : 0;
+  const AB54 = st.B8 === '破鐵衣' ? 0.15 : (st.B8 === '禦鐵衣' ? -0.1 : 0);
   const AB55 = st.B8 === '血河' ? 1 : 0;
   const AB56 = st.B8 === '神相' ? 1 : 0;
-  const AB57 = st.B8 === '龙吟' ? 1 : 0;
+  const AB57 = st.B8 === '龍吟' ? 1 : 0;
 
-  const AB27 = ({'无':0,'一金':0.6,'二金':0.8,'三金':1})[st.C39] || 0;
+  const AB27 = ({'無':0,'一金':0.6,'二金':0.8,'三金':1})[st.C39] || 0;
   const AB28 = st.C40 === '三火' ? 1 : 0;
-  const AB29 = ({'无':0,'一木':0.02,'二木':0.025,'三木':0.03})[st.C41] || 0;
+  const AB29 = ({'無':0,'一木':0.02,'二木':0.025,'三木':0.03})[st.C41] || 0;
 
   const C57 = +st.C57;
   const C79 = +st.C79 || 20;
@@ -618,167 +618,167 @@ function calcEngine(st) {
   const G56 = (+st.G56) / 100;
   const AI61 = (+st.AI61) / 100;
 
-  const AD28 = ({'无':0,'普通':0.04,'灵韵':0.05})[st.G23] || 0;
-  const AD29 = (({'无':0,'悟':0.12,'携':0.15})[st.G21] || 0) * (st.B8 === '沧澜' ? 0 : 1);
-  const AD30 = (({'无':0,'悟':20+5*C57,'携':30+6*C57})[st.G21] || 0) * (st.B8 === '沧澜' ? 0 : 1);
-  const AD31 = (({'无':0,'悟':30+10*C57,'携':36+12*C57})[st.G20] || 0) * (st.B8 === '血河' ? 0 : 1);
-  const AD32 = (({'无':0,'悟':8+7*C57,'携':10+9*C57})[st.G24] || 0) * (st.B8 === '龙吟' ? 0 : 1);
-  const AD33 = (({'无':0,'悟':6+C57*3,'携':10+5*C57})[st.G25] || 0) * (st.B8 === '玄机' ? 0 : 1);
-  const AD34 = st.G30 === '无' ? 0 : 1;
-  const AD35 = st.G31 === '凤成天锦' ? 1 : 0;
+  const AD28 = ({'無':0,'普通':0.04,'靈韻':0.05})[st.G23] || 0;
+  const AD29 = (({'無':0,'悟':0.12,'攜':0.15})[st.G21] || 0) * (st.B8 === '滄瀾' ? 0 : 1);
+  const AD30 = (({'無':0,'悟':20+5*C57,'攜':30+6*C57})[st.G21] || 0) * (st.B8 === '滄瀾' ? 0 : 1);
+  const AD31 = (({'無':0,'悟':30+10*C57,'攜':36+12*C57})[st.G20] || 0) * (st.B8 === '血河' ? 0 : 1);
+  const AD32 = (({'無':0,'悟':8+7*C57,'攜':10+9*C57})[st.G24] || 0) * (st.B8 === '龍吟' ? 0 : 1);
+  const AD33 = (({'無':0,'悟':6+C57*3,'攜':10+5*C57})[st.G25] || 0) * (st.B8 === '玄機' ? 0 : 1);
+  const AD34 = st.G30 === '無' ? 0 : 1;
+  const AD35 = st.G31 === '鳳成天錦' ? 1 : 0;
   const AD36 = st.G31 === '芳心妙愈' ? (140 + C57) * 31 / 35 : 0;
-  const AD37 = st.G31 === '逐律流华' ? 1 : 0;
-  const AD38 = ({'无':0,'普通':1,'灵韵':1.25})[st.G18] || 0;
+  const AD37 = st.G31 === '逐律流華' ? 1 : 0;
+  const AD38 = ({'無':0,'普通':1,'靈韻':1.25})[st.G18] || 0;
   const AD39 = (st.G46 === '有' ? AB8 * 0.05 * (+st.G47) : 0) * AD25;
-  const AD40 = st.G32 === '无' ? 0 : 1;
-  const AD41 = (({'无':0,'悟':0.069,'携':0.084})[st.G26] || 0) * (st.B8 === '九灵' ? 0 : 1);
-  const AD42 = (st.G27 === '悟' ? 0.01 : (st.G27 === '携' ? 0.03 : (st.G27.includes('灵佑') ? 0.06 : 0))) * (st.B8 === '潮光' ? 0 : 1);
-  const AD43 = (st.G27.includes('碧海灵佑') ? 0.1 : 0) * (st.B8 === '潮光' ? 0 : 1);
-  const AD44 = (({'无':0,'悟':3*C57+15,'携':16+4*C57})[st.G28] || 0) * (st.B8 === '碎梦' ? 0 : 1);
-  const AD45 = (({'无':0,'悟':15+3*C57,'携':80+5*C57})[st.G29] || 0) * (st.B8 === '神相' ? 0 : 1);
-  const AD46 = st.G36 === '长歌献君' ? 1 : 0;
-  const AD47 = st.G36 === '星火满天' ? 1 : 0;
-  const AD48 = st.G36 === '花萦凌波' ? 1 : 0;
+  const AD40 = st.G32 === '無' ? 0 : 1;
+  const AD41 = (({'無':0,'悟':0.069,'攜':0.084})[st.G26] || 0) * (st.B8 === '九靈' ? 0 : 1);
+  const AD42 = (st.G27 === '悟' ? 0.01 : (st.G27 === '攜' ? 0.03 : (st.G27.includes('靈佑') ? 0.06 : 0))) * (st.B8 === '潮光' ? 0 : 1);
+  const AD43 = (st.G27.includes('碧海靈佑') ? 0.1 : 0) * (st.B8 === '潮光' ? 0 : 1);
+  const AD44 = (({'無':0,'悟':3*C57+15,'攜':16+4*C57})[st.G28] || 0) * (st.B8 === '碎夢' ? 0 : 1);
+  const AD45 = (({'無':0,'悟':15+3*C57,'攜':80+5*C57})[st.G29] || 0) * (st.B8 === '神相' ? 0 : 1);
+  const AD46 = st.G36 === '長歌獻君' ? 1 : 0;
+  const AD47 = st.G36 === '星火滿天' ? 1 : 0;
+  const AD48 = st.G36 === '花縈淩波' ? 1 : 0;
   const g48n = parseInt(st.G48) || 0;
   const AD49 = (g48n >= 10 ? 1 + 0.9 + 0.01 : (g48n > 0 ? g48n * 0.1 + 0.01 : 0));
-  const AD51 = st.G41 === '无' ? 0 : 150;
-  const AD52 = st.G42 === '无' ? 0 : 1;
-  const AD53 = ({'无':0,'红':500,'紫':750,'橙':1000})[st.G34] || 0;
+  const AD51 = st.G41 === '無' ? 0 : 150;
+  const AD52 = st.G42 === '無' ? 0 : 1;
+  const AD53 = ({'無':0,'紅':500,'紫':750,'橙':1000})[st.G34] || 0;
   const AD54 = st.G39.includes('化境') ? (+st.G40) * 0.09 : 0;
   const AD55 = st.G38 === '有' ? 240 : 0;
-  const AD56 = (({'无':0,'红':300,'紫':400,'橙':500})[st.G44] || 0) * 12 / 15;
+  const AD56 = (({'無':0,'紅':300,'紫':400,'橙':500})[st.G44] || 0) * 12 / 15;
 
   const ngMap = {};
-  (st.ng || []).forEach(x => { if (x.name && x.name !== '无') ngMap[x.name] = x.q; });
+  (st.ng || []).forEach(x => { if (x.name && x.name !== '無') ngMap[x.name] = x.q; });
   const ngVal = (n, v1, v2) => !ngMap[n] ? 0 : (ngMap[n] === '普通' ? v1 : v2);
 
-  const tagNgName = st.C30 === '爆发' ? '断金戈' : (st.C30 === '持续' ? '点明炉' : (st.C30 === '群体' ? '灭阵' : '冲虚'));
+  const tagNgName = st.C30 === '爆發' ? '斷金戈' : (st.C30 === '持續' ? '點明爐' : (st.C30 === '群體' ? '滅陣' : '沖虛'));
   const AG24 = ngVal(tagNgName, 0.12, 0.15);
-  const AG25 = ngVal('昆吾断玉', 0.14, 0.192);
-  const AG26 = ngVal('日月两仪', 0.05, 0.075);
-  const AG27 = ngVal('灼锋净域', 1, 1.5);
+  const AG25 = ngVal('昆吾斷玉', 0.14, 0.192);
+  const AG26 = ngVal('日月兩儀', 0.05, 0.075);
+  const AG27 = ngVal('灼鋒淨域', 1, 1.5);
   const AG28 = ngVal('破戟', 0.03, 0.04);
   const AG29 = ngVal('汲川', 1, 1.25);
   const AG30 = ngVal('破霄摧星', 1, 1.5);
-  const AG31 = ngVal('掠时纹', 1600, 2000);
-  const AG32 = ngVal('盈济', 1, 1.25);
-  const AG33 = ngVal('啸凌云', 0.055, 0.07);
+  const AG31 = ngVal('掠時紋', 1600, 2000);
+  const AG32 = ngVal('盈濟', 1, 1.25);
+  const AG33 = ngVal('嘯淩雲', 0.055, 0.07);
   const AG34 = ngVal('狩穹', 1, 4/3);
-  const AG35 = ngVal('梵铃诀', 1, 1.25);
-  const AG36 = ngVal('锐锋', 0.081, 0.1035);
+  const AG35 = ngVal('梵鈴訣', 1, 1.25);
+  const AG36 = ngVal('銳鋒', 0.081, 0.1035);
   const AG37 = ngVal('熔甲', 0.04, 0.05);
-  const AG38 = ngVal('逢虚', 1, 1.25);
-  const AG39 = ngVal('荡江斗·金', 0.12, 0.15);
-  const AG40 = ngVal('荡江斗·木', 0.07, 0.09);
-  const AG41 = ngVal('荡江斗·火', 0.06, 0.075);
-  const AG49 = ngVal('钧声', 0.03, 0.04);
-  const AG50 = ngVal('斩焰诀', 0.05, 0.065);
+  const AG38 = ngVal('逢虛', 1, 1.25);
+  const AG39 = ngVal('蕩江鬥·金', 0.12, 0.15);
+  const AG40 = ngVal('蕩江鬥·木', 0.07, 0.09);
+  const AG41 = ngVal('蕩江鬥·火', 0.06, 0.075);
+  const AG49 = ngVal('鈞聲', 0.03, 0.04);
+  const AG50 = ngVal('斬焰訣', 0.05, 0.065);
 
-  const wIf = (r,p,o) => ({'红':r,'紫':p,'橙':o})[st.C31] || 0;
-  const sIf = (r,p,o) => ({'红':r,'紫':p,'橙':o})[st.C32] || 0;
+  const wIf = (r,p,o) => ({'紅':r,'紫':p,'橙':o})[st.C31] || 0;
+  const sIf = (r,p,o) => ({'紅':r,'紫':p,'橙':o})[st.C32] || 0;
   const wn = st.B31, sn = st.B32;
 
-  const AI24 = (sn==='唳天九霄'?sIf(0,450,600):0) + (sn==='千载锋鸣'?sIf(0,600,800):0) + (sn==='崩摧撼岳'?sIf(0,750,1000):0);
+  const AI24 = (sn==='唳天九霄'?sIf(0,450,600):0) + (sn==='千載鋒鳴'?sIf(0,600,800):0) + (sn==='崩摧撼嶽'?sIf(0,750,1000):0);
   const AI25 = sn==='唳天九霄'?sIf(0,900,1200):0;
-  const AI26 = (sn==='悸魂绝魄'?sIf(240,300,360):0) + (sn==='踏霄驭鹏'?sIf(90,120,150):0) + (sn==='回崖踏嶂'?sIf(150,225,300):0) + (sn==='扬涛御雷'?sIf(150,180,240):0);
-  const AI27 = (sn==='白虹贯日'?sIf(180,240,300):0) + (sn==='烈辉平野'?sIf(120,180,240):0);
-  const AI28 = (sn==='灼翼雀心'?sIf(200,400,600):0) + G55*(sn==='水鉴英锋'?sIf(400,600,800):0) + (sn==='崩摧撼岳'?sIf(300,450,600):0);
-  const AI29 = (sn==='狞爪撕风'?sIf(100,200,300):0) + (sn==='烈辉平野'?sIf(180,270,360):0) + (sn==='万械无竭'?sIf(200,300,400):0);
-  const AI30 = (sn==='踏霄驭鹏'?sIf(180,240,300):0) + (sn==='蹈武在庭'?sIf(240,360,480):0);
-  const AI31 = (sn==='水鉴英锋'?sIf(0.01,0.02,0.03):0) + (sn==='回崖踏嶂'?sIf(0.02,0.03,0.04):0);
-  const AI32 = (sn==='千载锋鸣'?sIf(0.04,0.06,0.08):0) + (sn==='蹈武在庭'?sIf(0.02,0.04,0.06):0) + (sn==='狞爪撕风'?sIf(0,0.05,0.1):0);
-  const AI33 = sn==='万械无竭'?sIf(200,300,400):0;
-  const AI34 = wn==='冽雷疾风'?wIf(0.2,0.25,0.3):0;
-  const AI35 = (wn==='狞兽驰鹜'?wIf(1,2,3):0) + (wn==='狞兽驰鹜'?0:-100);
+  const AI26 = (sn==='悸魂絕魄'?sIf(240,300,360):0) + (sn==='踏霄馭鵬'?sIf(90,120,150):0) + (sn==='回崖踏嶂'?sIf(150,225,300):0) + (sn==='揚濤禦雷'?sIf(150,180,240):0);
+  const AI27 = (sn==='白虹貫日'?sIf(180,240,300):0) + (sn==='烈輝平野'?sIf(120,180,240):0);
+  const AI28 = (sn==='灼翼雀心'?sIf(200,400,600):0) + G55*(sn==='水鑒英鋒'?sIf(400,600,800):0) + (sn==='崩摧撼嶽'?sIf(300,450,600):0);
+  const AI29 = (sn==='獰爪撕風'?sIf(100,200,300):0) + (sn==='烈輝平野'?sIf(180,270,360):0) + (sn==='萬械無竭'?sIf(200,300,400):0);
+  const AI30 = (sn==='踏霄馭鵬'?sIf(180,240,300):0) + (sn==='蹈武在庭'?sIf(240,360,480):0);
+  const AI31 = (sn==='水鑒英鋒'?sIf(0.01,0.02,0.03):0) + (sn==='回崖踏嶂'?sIf(0.02,0.03,0.04):0);
+  const AI32 = (sn==='千載鋒鳴'?sIf(0.04,0.06,0.08):0) + (sn==='蹈武在庭'?sIf(0.02,0.04,0.06):0) + (sn==='獰爪撕風'?sIf(0,0.05,0.1):0);
+  const AI33 = sn==='萬械無竭'?sIf(200,300,400):0;
+  const AI34 = wn==='冽雷疾風'?wIf(0.2,0.25,0.3):0;
+  const AI35 = (wn==='獰獸馳鶩'?wIf(1,2,3):0) + (wn==='獰獸馳鶩'?0:-100);
   const AI36 = wn==='越海斫蛟'?wIf(2,3,4):0;
-  const AI37 = wn==='锋越凌苍'?wIf(2000/3,2500/3,1000):0;
+  const AI37 = wn==='鋒越淩蒼'?wIf(2000/3,2500/3,1000):0;
   const AI38 = wn==='含仞重霄'?wIf(840,1260,1680):0;
-  const AI39 = (sn==='祀天悟法'?sIf(0.01,0.02,0.03):0) + (sn==='覆海倾墟'?sIf(0.02,0.03,0.04):0);
-  const AI40 = wn==='临战决峰'?wIf(1,1.5,2):0;
-  const AI41 = wn==='意斩绝天'?wIf(1,1.5,2):0;
-  const AI42 = sn==='覆海倾墟'?sIf(400,600,800):0;
-  const AI43 = wn==='破雾穿云'?wIf(120,180,240):0;
-  const AI44 = (wn==='狂鲨吞海'?wIf(0.03,0.04,0.05):0)*0.8;
-  const AI45 = wn==='怒澜恸歌'?wIf(0.5,0.75,1):0;
+  const AI39 = (sn==='祀天悟法'?sIf(0.01,0.02,0.03):0) + (sn==='覆海傾墟'?sIf(0.02,0.03,0.04):0);
+  const AI40 = wn==='臨戰決峰'?wIf(1,1.5,2):0;
+  const AI41 = wn==='意斬絕天'?wIf(1,1.5,2):0;
+  const AI42 = sn==='覆海傾墟'?sIf(400,600,800):0;
+  const AI43 = wn==='破霧穿雲'?wIf(120,180,240):0;
+  const AI44 = (wn==='狂鯊吞海'?wIf(0.03,0.04,0.05):0)*0.8;
+  const AI45 = wn==='怒瀾慟歌'?wIf(0.5,0.75,1):0;
   const AI46 = wn==='寒芒掠影'?wIf(0.05,0.075,0.1):0;
-  const AI47 = wn==='抱剑临渊'?(st.C31==='橙'?0.6:(st.C31==='紫'?0.44:0)):0;
-  const AI48 = wn==='啸鲸掀涛'?(st.C31==='橙'?2:(st.C31==='紫'?1:0)):0;
-  const AI49 = wn==='照罪赦渊'?(st.C31==='橙'?2:(st.C31==='紫'?1:0)):0;
-  const AI50 = wn==='裁谕破愿'?(st.C31==='橙'?1:(st.C31==='紫'?0.8667:0)):0;
+  const AI47 = wn==='抱劍臨淵'?(st.C31==='橙'?0.6:(st.C31==='紫'?0.44:0)):0;
+  const AI48 = wn==='嘯鯨掀濤'?(st.C31==='橙'?2:(st.C31==='紫'?1:0)):0;
+  const AI49 = wn==='照罪赦淵'?(st.C31==='橙'?2:(st.C31==='紫'?1:0)):0;
+  const AI50 = wn==='裁諭破願'?(st.C31==='橙'?1:(st.C31==='紫'?0.8667:0)):0;
   const AI51 = wn==='青刃掠森'?(st.C31==='橙'?750:(st.C31==='紫'?600:0)):0;
 
   const majorAndClass = [st.B8, st.C33, st.C34];
   const smallTraits = [st.C35, st.B36, st.C36, st.B37, st.C37, st.B38, st.C38];
   const allTraits = [st.C33, st.C34, ...smallTraits];
 
-  const AK24 = majorAndClass.filter(x => x.includes('玄机')).length;
-  const AK25 = majorAndClass.some(x => x.includes('沧澜')) ? 1 : 0;
+  const AK24 = majorAndClass.filter(x => x.includes('玄機')).length;
+  const AK25 = majorAndClass.some(x => x.includes('滄瀾')) ? 1 : 0;
   const AK26 = majorAndClass.some(x => x.includes('神相')) ? 1 : 0;
-  const AK27 = majorAndClass.some(x => x.includes('龙吟')) ? 1 : 0;
+  const AK27 = majorAndClass.some(x => x.includes('龍吟')) ? 1 : 0;
   const AK28 = majorAndClass.some(x => x.includes('潮光')) ? 1 : 0;
 
   const AK30 = allTraits.filter(x => x === '刀意').length;
-  const AK31 = allTraits.filter(x => x === '剑心').length;
+  const AK31 = allTraits.filter(x => x === '劍心').length;
   const AK32 = allTraits.filter(x => x === '向天歌').length;
-  const AK33 = allTraits.filter(x => x === '握枢').length;
-  const AK34 = allTraits.filter(x => x === '奇想天开').length;
-  const AK35 = (st.C50==='有'?1:0)*(cls.s1==='烈焰枪·游龙'?0.6:0) + ((allTraits.includes('烈焰枪') || st.B8==='血河')?1:0);
+  const AK33 = allTraits.filter(x => x === '握樞').length;
+  const AK34 = allTraits.filter(x => x === '奇想天開').length;
+  const AK35 = (st.C50==='有'?1:0)*(cls.s1==='烈焰槍·游龍'?0.6:0) + ((allTraits.includes('烈焰槍') || st.B8==='血河')?1:0);
   const AK36 = smallTraits.filter(x => x === '藏巧').length;
   const AK37 = smallTraits.filter(x => x === '妙音入神').length;
-  const AK38 = smallTraits.filter(x => x === '孤鸿影').length;
-  const AK39 = smallTraits.filter(x => x === '坚骨灵根').length;
-  const AK40 = smallTraits.filter(x => x === '剑骨凌').length;
+  const AK38 = smallTraits.filter(x => x === '孤鴻影').length;
+  const AK39 = smallTraits.filter(x => x === '堅骨靈根').length;
+  const AK40 = smallTraits.filter(x => x === '劍骨淩').length;
   const AK41 = smallTraits.filter(x => x === '雪魄').length;
-  const AK42 = smallTraits.filter(x => x === '静水').length;
-  const AK44 = (smallTraits.includes('一线牵') ? 1 : 0) * AD23;
-  const AK45 = smallTraits.filter(x => x === '役傀术').length;
-  const AK46 = smallTraits.filter(x => x === '炽骨焚城').length;
+  const AK42 = smallTraits.filter(x => x === '靜水').length;
+  const AK44 = (smallTraits.includes('一線牽') ? 1 : 0) * AD23;
+  const AK45 = smallTraits.filter(x => x === '役傀術').length;
+  const AK46 = smallTraits.filter(x => x === '熾骨焚城').length;
   const AK47 = smallTraits.filter(x => x === '裂星').length;
-  const AK48 = smallTraits.filter(x => x === '荡群魔').length;
-  const AK49 = smallTraits.filter(x => x === '弦音摄魄').length;
-  const AK52 = allTraits.filter(x => x === '寒光凌刃').length;
-  const AK53 = allTraits.filter(x => x === '锋镝夺魄').length;
+  const AK48 = smallTraits.filter(x => x === '蕩群魔').length;
+  const AK49 = smallTraits.filter(x => x === '弦音攝魄').length;
+  const AK52 = allTraits.filter(x => x === '寒光淩刃').length;
+  const AK53 = allTraits.filter(x => x === '鋒鏑奪魄').length;
   const AK55 = C84 * AB57;
   const AK56 = C84 * AB52;
 
-  const AM25 = (st.C51 !== '无' ? 1 : 0) * (cls.s2 === '碧海灵佑' ? 1 : 0);
-  const AM24 = (st.C50 === '无' ? 0.01 : 0.03) * (cls.s1 === '清泉' ? 1 : 0) + 0.03 * AM25;
-  const AM30 = st.AI62 === '善恶断·伶音' ? 0.032 : 0;
+  const AM25 = (st.C51 !== '無' ? 1 : 0) * (cls.s2 === '碧海靈佑' ? 1 : 0);
+  const AM24 = (st.C50 === '無' ? 0.01 : 0.03) * (cls.s1 === '清泉' ? 1 : 0) + 0.03 * AM25;
+  const AM30 = st.AI62 === '善惡斷·伶音' ? 0.032 : 0;
   const AM31 = st.AI62 === '打虎一式' ? 0.06 : 0;
-  const AM33 = (st.C51 !== '无' ? 1 : 0) * (cls.s2 === '逐星·御天' ? 1 : 0);
-  const AM34 = (st.C51 !== '无' ? 1 : 0) * (cls.s2 === '九宫八卦' ? 1 : 0);
-  const AM35 = (st.C50 === '有' ? 9 + 3*C57 : 0) * (cls.s1 === '千机如至·矢' ? 1 : 0);
+  const AM33 = (st.C51 !== '無' ? 1 : 0) * (cls.s2 === '逐星·禦天' ? 1 : 0);
+  const AM34 = (st.C51 !== '無' ? 1 : 0) * (cls.s2 === '九宮八卦' ? 1 : 0);
+  const AM35 = (st.C50 === '有' ? 9 + 3*C57 : 0) * (cls.s1 === '千機如至·矢' ? 1 : 0);
   const AM36 = (AM35 !== 0 ? 1 : 0) * (AM34 !== 0 ? 1 : 0);
-  const AM37 = (st.C50 === '有' ? 1 : 0) * (cls.s1 === '广陵散·必闻' ? 0.5 : 0);
-  const AM38 = (st.C50 === '有' ? 0 : 1) * (cls.s1.includes('引灵阵') ? 1 : 0);
-  const AM39 = (st.C51 === '有' ? 1 : 0) * (cls.s2 === '引灵阵·狱灵' ? 1 : 0) * AM38;
-  const AM40 = (st.C50 === '有' ? 1 : 0) * (cls.s1 === '入阵曲' ? 1 : 0);
-  const AM41 = (st.C50 === '有' ? 1 : 0) * (cls.s1 === '梦极·焕极' ? 1 : 0);
-  const AM42 = (st.C51 === '有' ? 1 : 0) * (cls.s2 === '无尽·疾风' ? 1 : 0);
+  const AM37 = (st.C50 === '有' ? 1 : 0) * (cls.s1 === '廣陵散·必聞' ? 0.5 : 0);
+  const AM38 = (st.C50 === '有' ? 0 : 1) * (cls.s1.includes('引靈陣') ? 1 : 0);
+  const AM39 = (st.C51 === '有' ? 1 : 0) * (cls.s2 === '引靈陣·獄靈' ? 1 : 0) * AM38;
+  const AM40 = (st.C50 === '有' ? 1 : 0) * (cls.s1 === '入陣曲' ? 1 : 0);
+  const AM41 = (st.C50 === '有' ? 1 : 0) * (cls.s1 === '夢極·煥極' ? 1 : 0);
+  const AM42 = (st.C51 === '有' ? 1 : 0) * (cls.s2 === '無盡·疾風' ? 1 : 0);
   const AM43 = (st.C50 === '有' ? 1 : 0) * (cls.s1 === '疾流·巡曳' ? 1 : 0);
 
-  const qxLvl = ({'初传':0,'进阶':0,'化境':0,'登峰':1,'绝尘':1,'凌云':2})[st.C48] || 0;
-  const AM47 = st.B48 === '潮倾浪野' ? ({'登峰':300,'绝尘':300,'凌云':300}[st.C48]||0) : 0;
-  const AM48 = st.B48 === '云影濯香' ? (st.C48==='凌云'?1:30/33) : 0;
-  const AM49 = st.B48 === '濯尘斩浪' ? qxLvl : 0;
-  const AM50 = st.B48 === '尺断惊涛' ? qxLvl : 0;
-  const AM51 = st.B49 === '锋彻寒渊' ? ({'绝尘':1,'凌云':2}[st.C49]||0) : 0;
-  const AM52 = st.B49 === '百步飞剑' ? ({'登峰':800,'绝尘':800,'凌云':800}[st.C49]||0) : 0;
-  const AM53 = st.B49 === '流风千刃' ? ({'绝尘':600,'凌云':600}[st.C49]||0) : 0;
-  const AM54 = st.B49 === '烬海焚莲' ? ({'登峰':800,'绝尘':800,'凌云':800}[st.C49]||0) : 0;
+  const qxLvl = ({'初傳':0,'進階':0,'化境':0,'登峰':1,'絕塵':1,'淩雲':2})[st.C48] || 0;
+  const AM47 = st.B48 === '潮傾浪野' ? ({'登峰':300,'絕塵':300,'淩雲':300}[st.C48]||0) : 0;
+  const AM48 = st.B48 === '雲影濯香' ? (st.C48==='淩雲'?1:30/33) : 0;
+  const AM49 = st.B48 === '濯塵斬浪' ? qxLvl : 0;
+  const AM50 = st.B48 === '尺斷驚濤' ? qxLvl : 0;
+  const AM51 = st.B49 === '鋒徹寒淵' ? ({'絕塵':1,'淩雲':2}[st.C49]||0) : 0;
+  const AM52 = st.B49 === '百步飛劍' ? ({'登峰':800,'絕塵':800,'淩雲':800}[st.C49]||0) : 0;
+  const AM53 = st.B49 === '流風千刃' ? ({'絕塵':600,'淩雲':600}[st.C49]||0) : 0;
+  const AM54 = st.B49 === '燼海焚蓮' ? ({'登峰':800,'絕塵':800,'淩雲':800}[st.C49]||0) : 0;
 
   const AL2 = parseInt(st.G49) * 759;
   const AL3 = parseInt(st.G50) * 252;
   const AL4 = parseInt(st.G51) * 303;
   const AL5 = parseInt(st.G52) * 324;
 
-  const AB39 = st.C58 !== '无' ? parseInt(st.C58)*25 - 2375 : 0;
+  const AB39 = st.C58 !== '無' ? parseInt(st.C58)*25 - 2375 : 0;
   const AB40 = (st.C75 === '是' ? 1 : 0) * ((+st.C76)/100) * (+st.C77) / G55;
 
   const C93 = (+st.C93)/100, C94 = (+st.C94)/100, C95 = (+st.C95)/100, C96 = (+st.C96)/100, C97 = (+st.C97)/100, C98 = (+st.C98)/100;
   const AG51 = 1 - C95 - C98;
 
-  const Y23 = AD23 * (st.G29 === '携' ? (46 + C57)/3 : 0) + AM37*(26 + 1.5*C57) + AK27*0.08*AD8;
+  const Y23 = AD23 * (st.G29 === '攜' ? (46 + C57)/3 : 0) + AM37*(26 + 1.5*C57) + AK27*0.08*AD8;
   const Y25 = AD23*(AD34*500 + AD32 + 2*AD40*(+st.G33)*((+st.C25*0.1+20) + AK40*(+st.C27*0.1+20)) + AD53*(+st.G35) + AD48*(32*C57-454)*2/5*1.1)
             + AK27*0.08*AB8 + AB24*AL2*AD25 + (AI48 ? (600+200*AI48)*2/3 : 0) + (st.G43==='有'?1000:0) + AD39 + (+st.C54)*2;
 
@@ -797,9 +797,9 @@ function calcEngine(st) {
   const Y21 = AK28*0.08 + AB40 + AG40 + AB29 + 0.04*AK56 + 0.08*AM42;
   const Y22 = AD23*(AD33 + AD40*(+st.G33)*0.83*(AK37+1)*(+st.C26*0.1+20)) + 120*((AI45===0?1:0)-1) + (AM49===2?200:0) + AM39*120 + AB24*AL3*AD25 + (+st.C55);
   const Y24 = AD23*(137*AD52 + 800*AD47*12/60 + AD44 + AD40*(+st.G33)*((1.6+AK38*0.6)*(+st.C26*0.1+20) + AK42*(0.1*(+st.C28)+20)) + AD51 + AD35*(160+C57))
-            + 160*((AI45===0?1:0)-1) + AM53 + AM47*(st.C48==='凌云'?1:0) + AB24*AL4*AD25 + AG30*1800*C86 + (AM50>0?350:0) + AM54 + (+st.C53) + (+st.C54)*AK42;
+            + 160*((AI45===0?1:0)-1) + AM53 + AM47*(st.C48==='淩雲'?1:0) + AB24*AL4*AD25 + AG30*1800*C86 + (AM50>0?350:0) + AM54 + (+st.C53) + (+st.C54)*AK42;
 
-  const Y5  = Y6 + AD23*((+st.G15) + AK44*(0.05 + 0.01*(st.C56==='相思门'?1:0)) + 0.02*AD48*2/5 + AD54) + 0.02*AB56 + 0.06*AK26 + AB51*0.02 + 0.03*AB55 + 0.01*AM41;
+  const Y5  = Y6 + AD23*((+st.G15) + AK44*(0.05 + 0.01*(st.C56==='相思門'?1:0)) + 0.02*AD48*2/5 + AD54) + 0.02*AB56 + 0.06*AK26 + AB51*0.02 + 0.03*AB55 + 0.01*AM41;
   const Y15 = 1 + 0.02*AB56 + 0.06*AK26 + AD23*AD46*0.28*13/50 + AD23*AD48*0.02*2/5 + 0.03*AB55 + 0.02*AB51 + 0.01*AM41;
   const Y7  = AG25 + (AB27===0.8 ? 0.2*C88 : (AB27===1 ? 0.27*C88 : 0)) + AD23*(AD28 + AD41 + AD47*12/60*0.017 + AD52*0.069 + AD43) + 0.074*AM38 + 0.03*AK53*AB23 + AG29*0.12*C87 + 0.06*AI50 + 0.1*AM25;
 
@@ -823,18 +823,18 @@ function calcEngine(st) {
   const Y31 = ((+st.C19)/Y16 + Y27) * Y15 * K9 * Y12;
   const Y32 = Y30 + Y31;
 
-  const AB35 = (st.C59 === '开' ? 1 : 0) * AB23;
+  const AB35 = (st.C59 === '開' ? 1 : 0) * AB23;
   const K10 = Math.min(115*(((+st.C22)/(1+0.06*AK30)+Y24)*Y14 - AE8) / ((((+st.C22)/(1+0.06*AK30)+Y24)*Y14 - AE8) + AJ8)/100 + 0.05*AB27, 1 - 0.35*AB35);
   const K11 = Math.min(0.95 + 1.43*((+st.C21) + Y22*(1+0.04*AK33) - AF8) / ((+st.C21) + Y22*(1+0.04*AK33) - AF8 + AI8), 1);
   const K12 = Y31 / Y32;
   const C23_val = (+st.C23)/100;
   const Y33 = (1 - K11)*0.5 + K11*(1 + (K10 + Math.min(1 - K10, AI34)*AI61)*(C23_val + Y7 - 1));
 
-  const AG53 = (st.C92==='开启' ? C93 : G55*G56) / (1 + Y19 + Y20 + Y21);
-  const AG54 = (st.C92==='开启' ? C94 : G55*(1 - C98 - C95 - G56)) / (1 + Y20 + Y21);
+  const AG53 = (st.C92==='開啟' ? C93 : G55*G56) / (1 + Y19 + Y20 + Y21);
+  const AG54 = (st.C92==='開啟' ? C94 : G55*(1 - C98 - C95 - G56)) / (1 + Y20 + Y21);
   const AG55 = C95 / (1 + Y21);
-  const AG56 = (st.C92==='开启' ? C96 : (1 - G55)*G56) / (1 + Y19 + Y20);
-  const AG57 = (st.C92==='开启' ? C97 : (1 - G55)*(1 - C98 - C95 - G56)) / (1 + Y20);
+  const AG56 = (st.C92==='開啟' ? C96 : (1 - G55)*G56) / (1 + Y19 + Y20);
+  const AG57 = (st.C92==='開啟' ? C97 : (1 - G55)*(1 - C98 - C95 - G56)) / (1 + Y20);
   const AG58 = C98;
   const Y34 = 1 / (AG53 + AG54 + AG55 + AG56 + AG57 + AG58);
   const Y35 = Y17*AB23 + Y18*AB24;
@@ -920,39 +920,39 @@ function calcEngine(st) {
     { name:'汲川', p: fnCritHs(Math.min((+st.C22)/(1+0.06*AK30)*0.07,1000)/Y14, 1000*AG29, 0.12*C87, AG29*0.12*C87), l: fnCritHs(Math.min((+st.C22)/(1+0.06*AK30)*0.09,1250)/Y14, 1250*AG29, 0.15*C87, AG29*0.15*C87) },
     { name:tagNgName, p: fnOneSk(0.12, AG24/0.12), l: fnOneSk(0.15, AG24/0.15) },
     { name:'破霄摧星', p: fnCrit(1800, AG30)*C86 + 0.031, l: 0.031*1.5 + fnCrit(1800, AG30/1.5) },
-    { name:'掠时纹', p: fnKz(1600, AG31/1600) + 0.027, l: fnKz(2000, AG31/2000) + 0.027*1.3 },
-    { name:'盈济', p: fnZeng(0.011+0.014*C80, 0.011+0.014*C80, AG32), l: fnZeng((0.011+0.014*C80)*1.25, (0.011+0.014*C80)*1.25, AG32) },
-    { name:'啸凌云', p: (st.C60>1?0.024:0.012) + fnPctKz(0.055, AG33/0.055), l: (st.C60>1?0.024:0.012)*15/12 + fnPctKz(0.07, AG33/0.07) },
+    { name:'掠時紋', p: fnKz(1600, AG31/1600) + 0.027, l: fnKz(2000, AG31/2000) + 0.027*1.3 },
+    { name:'盈濟', p: fnZeng(0.011+0.014*C80, 0.011+0.014*C80, AG32), l: fnZeng((0.011+0.014*C80)*1.25, (0.011+0.014*C80)*1.25, AG32) },
+    { name:'嘯淩雲', p: (st.C60>1?0.024:0.012) + fnPctKz(0.055, AG33/0.055), l: (st.C60>1?0.024:0.012)*15/12 + fnPctKz(0.07, AG33/0.07) },
     { name:'狩穹', p: 0.01 + fnZeng(C91*0.03, C91*0.03, AG34), l: 0.01*1.25 + fnZeng(C91*0.04, C91*0.04, AG34) },
-    { name:'梵铃诀', p: fnAllSk(0.04, AG35) + fnKz(AG51*400*(+st.C60), AG35), l: fnAllSk(0.05, AG35) + fnKz(AG51*500*(+st.C60), AG35) },
-    { name:'锐锋', p: fnPctKz(0.081, AG36/0.081)*AB23, l: fnPctKz(0.1035, AG36/0.1035)*AB23 },
+    { name:'梵鈴訣', p: fnAllSk(0.04, AG35) + fnKz(AG51*400*(+st.C60), AG35), l: fnAllSk(0.05, AG35) + fnKz(AG51*500*(+st.C60), AG35) },
+    { name:'銳鋒', p: fnPctKz(0.081, AG36/0.081)*AB23, l: fnPctKz(0.1035, AG36/0.1035)*AB23 },
     { name:'熔甲', p: fnZeng(AB26*0.04, 0.04*AB25, AG37/0.04)+AB25*fnHs(650, AG37/0.04)+AB26*fnPf(2000, AG37/0.04), l: fnZeng(AB26*0.052, 0.052*AB25, AG37/0.05)+AB25*fnHs(845, AG37/0.05)+AB26*fnPf(2600, AG37/0.05) },
-    { name:'逢虚', p: fnZeng(0.02,0.02,AG38)+fnAtk(1000,AG38)+fnEl(640,AG38), l: fnZeng(0.025,0.025,AG38/1.25)+fnAtk(1250,AG38/1.25)+fnEl(800,AG38/1.25) },
-    { name:'荡江斗·金', p: fnHsDmg(0.12, AG39/0.12), l: fnHsDmg(0.15, AG39/0.15) },
-    { name:'荡江斗·木', p: fnClsSk(0.09, AG40/0.09), l: fnClsSk(0.11, AG40/0.11) },
-    { name:'荡江斗·火', p: fnPctAtk(0.06, AG41/0.06)+fnPctEl(0.06, AG41/0.06), l: fnPctAtk(0.075, AG41/0.075)+fnPctEl(0.075, AG41/0.075) },
-    { name:'昆吾断玉', p: fnHsDmg(0.14, AG25/0.14), l: fnHsDmg(0.192, AG25/0.192) },
-    { name:'日月两仪', p: fnZeng(0.05, 0.05, AG26/0.05), l: fnZeng(0.075, 0.075, AG26/0.075) },
-    { name:'灼锋净域', p: Math.max(fnAtk(1200,0), fnEl(750,0)) + 0.03/(1-0.03), l: Math.max(fnAtk(1800,0), fnEl(1125,0)) + 0.03/(1-0.03)*1.5 },
-    { name:'钧声', p: fnZeng(0.03,0.03,AG49/0.03)+fnKz(1000,AG49/0.03), l: fnZeng(0.04,0.04,AG49/0.04)+fnKz(1150,AG49/0.04) },
-    { name:'斩焰诀', p: fnPctKz(0.05,AG50)*AB23 + fnPf(1200,AG50), l: fnPctKz(0.065,0)*AB23 + fnPf(1500,0) },
-    { name:'破重云', p: fnPctKz(0.015*(4+(+st.C60))/2, 0) + (st.C60>1?0.024:0.012)/(1-(st.C60>1?0.024:0.012)), l: fnPctKz(0.018*(4+(+st.C60))/2, 0) + (st.C60>1?0.024:0.012)/(1-(st.C60>1?0.024:0.012))*1.2 },
-    { name:'揽狂风', p: fnKz(800, AG51/800) + 0.024/(1-0.024), l: fnKz(960, AG56/960) + (7/6*0.024)/(1-7/6*0.024) },
-    { name:'金周天(三金参考)', p: (K11+K11*(K10-AB27*0.05+0.04)*(C23_val+Y7-1))/(K11+K11*(K10-AB27*0.05)*(C23_val+Y7-1))-1 + fnHsDmg(0.2*C88, AB27), l: (K11+K11*(K10-AB27*0.05+0.05)*(C23_val+Y7-1))/(K11+K11*(K10-AB27*0.05)*(C23_val+Y7-1))-1 + fnHsDmg(0.27*C88, AB27) },
-    { name:'火周天(三火参考)', p: fnPctKz(0.03, AB28)*AB23 + C71, l: fnPctKz(0.04, AB28)*AB23 + fnZeng(0.08-0.5/C79, 0.08-0.5/C79, AB28) + C71 }
+    { name:'逢虛', p: fnZeng(0.02,0.02,AG38)+fnAtk(1000,AG38)+fnEl(640,AG38), l: fnZeng(0.025,0.025,AG38/1.25)+fnAtk(1250,AG38/1.25)+fnEl(800,AG38/1.25) },
+    { name:'蕩江鬥·金', p: fnHsDmg(0.12, AG39/0.12), l: fnHsDmg(0.15, AG39/0.15) },
+    { name:'蕩江鬥·木', p: fnClsSk(0.09, AG40/0.09), l: fnClsSk(0.11, AG40/0.11) },
+    { name:'蕩江鬥·火', p: fnPctAtk(0.06, AG41/0.06)+fnPctEl(0.06, AG41/0.06), l: fnPctAtk(0.075, AG41/0.075)+fnPctEl(0.075, AG41/0.075) },
+    { name:'昆吾斷玉', p: fnHsDmg(0.14, AG25/0.14), l: fnHsDmg(0.192, AG25/0.192) },
+    { name:'日月兩儀', p: fnZeng(0.05, 0.05, AG26/0.05), l: fnZeng(0.075, 0.075, AG26/0.075) },
+    { name:'灼鋒淨域', p: Math.max(fnAtk(1200,0), fnEl(750,0)) + 0.03/(1-0.03), l: Math.max(fnAtk(1800,0), fnEl(1125,0)) + 0.03/(1-0.03)*1.5 },
+    { name:'鈞聲', p: fnZeng(0.03,0.03,AG49/0.03)+fnKz(1000,AG49/0.03), l: fnZeng(0.04,0.04,AG49/0.04)+fnKz(1150,AG49/0.04) },
+    { name:'斬焰訣', p: fnPctKz(0.05,AG50)*AB23 + fnPf(1200,AG50), l: fnPctKz(0.065,0)*AB23 + fnPf(1500,0) },
+    { name:'破重雲', p: fnPctKz(0.015*(4+(+st.C60))/2, 0) + (st.C60>1?0.024:0.012)/(1-(st.C60>1?0.024:0.012)), l: fnPctKz(0.018*(4+(+st.C60))/2, 0) + (st.C60>1?0.024:0.012)/(1-(st.C60>1?0.024:0.012))*1.2 },
+    { name:'攬狂風', p: fnKz(800, AG51/800) + 0.024/(1-0.024), l: fnKz(960, AG56/960) + (7/6*0.024)/(1-7/6*0.024) },
+    { name:'金周天(三金參考)', p: (K11+K11*(K10-AB27*0.05+0.04)*(C23_val+Y7-1))/(K11+K11*(K10-AB27*0.05)*(C23_val+Y7-1))-1 + fnHsDmg(0.2*C88, AB27), l: (K11+K11*(K10-AB27*0.05+0.05)*(C23_val+Y7-1))/(K11+K11*(K10-AB27*0.05)*(C23_val+Y7-1))-1 + fnHsDmg(0.27*C88, AB27) },
+    { name:'火周天(三火參考)', p: fnPctKz(0.03, AB28)*AB23 + C71, l: fnPctKz(0.04, AB28)*AB23 + fnZeng(0.08-0.5/C79, 0.08-0.5/C79, AB28) + C71 }
   ];
 
   // Weapon & Shoe Forging table
   const C72 = (+st.C72)/100, C73 = (+st.C73)/100;
   const forgings = [
-    { w:'啸鲸掀涛', wp:(fnPf(800,0)+fnAtk(800,0)+fnZeng(0.03,0.03,0))*2/3, wo:(fnPf(1000,0)+fnAtk(1000,0)+fnZeng(0.04,0.04,0))*2/3,
-      s:'倾泪绛华', sp:fnEl(900,0)+fnAllSk(0.02,0), so:fnEl(1100,0)+fnAllSk(0.03,0) },
-    { w:'照罪赦渊', wp:fnAtk(800,0)+fnCrit(400,0)+0.8*C72, wo:fnAtk(1000,0)+fnCrit(500,0)+C72,
-      s:'汲厄颂殇', sp:fnAtk(1500,0)+fnAllSk(0.02,0), so:fnAtk(1800,0)+fnAllSk(0.03,0) },
-    { w:'裁谕破愿', wp:fnKz(800*1.3*(0.8+0.2/3),0)*AB23+fnEl(500*1.3*(0.8+0.2/3),0)+fnHsDmg(0.06*1.3*(0.8+0.2/3),0), wo:fnKz(1200,0)*AB23+fnEl(750,0)+fnHsDmg(0.09,0),
-      s:'狩魁荡苍', sp:fnKz(1600,0)*AB23+fnPctKz(0.04,0)*AB23, so:fnKz(2000,0)*AB23+fnPctKz(0.05,0)*AB23 },
+    { w:'嘯鯨掀濤', wp:(fnPf(800,0)+fnAtk(800,0)+fnZeng(0.03,0.03,0))*2/3, wo:(fnPf(1000,0)+fnAtk(1000,0)+fnZeng(0.04,0.04,0))*2/3,
+      s:'傾淚絳華', sp:fnEl(900,0)+fnAllSk(0.02,0), so:fnEl(1100,0)+fnAllSk(0.03,0) },
+    { w:'照罪赦淵', wp:fnAtk(800,0)+fnCrit(400,0)+0.8*C72, wo:fnAtk(1000,0)+fnCrit(500,0)+C72,
+      s:'汲厄頌殤', sp:fnAtk(1500,0)+fnAllSk(0.02,0), so:fnAtk(1800,0)+fnAllSk(0.03,0) },
+    { w:'裁諭破願', wp:fnKz(800*1.3*(0.8+0.2/3),0)*AB23+fnEl(500*1.3*(0.8+0.2/3),0)+fnHsDmg(0.06*1.3*(0.8+0.2/3),0), wo:fnKz(1200,0)*AB23+fnEl(750,0)+fnHsDmg(0.09,0),
+      s:'狩魁蕩蒼', sp:fnKz(1600,0)*AB23+fnPctKz(0.04,0)*AB23, so:fnKz(2000,0)*AB23+fnPctKz(0.05,0)*AB23 },
     { w:'青刃掠森', wp:fnKz(960,0)*AB23+fnEl(600,0)+C73*0.8, wo:fnKz(1200,0)*AB23+fnEl(750,0)+C73,
-      s:'凛脉催元', sp:fnCritHs(850,0,0.06,0), so:fnCritHs(1000,0,0.08,0) }
+      s:'凜脈催元', sp:fnCritHs(850,0,0.06,0), so:fnCritHs(1000,0,0.08,0) }
   ];
 
   // J70 multi-stat yield
@@ -983,8 +983,8 @@ function calcEquipComparison(st, ctx) {
     const [a,b,c] = arr.map(Number);
     const sum = a+b+c;
     if (sum <= 0) return 0;
-    const isWhite = armorName === '墨不逆·委蜕尘雪裳·英雄';
-    const isBlack = armorName === '墨不逆·弥坚暴鳞甲·英雄';
+    const isWhite = armorName === '墨不逆·委蛻塵雪裳·英雄';
+    const isBlack = armorName === '墨不逆·彌堅暴鱗甲·英雄';
     const zeroCnt = [a,b,c].filter(v=>v===0).length;
     if (isWhite && zeroCnt < 2) {
       const denom = 2*((a+b)*(a+c)*(b+c) + a*b*c);
@@ -1001,143 +1001,143 @@ function calcEquipComparison(st, ctx) {
   let dJq=0, dHs=0, dPf=0, dAtk=0, dHx=0, dMz=0, dEl=0, dHsd=0, dSk=0, dGg=0, dNl=0, dQh=0, dSf=0;
 
   // Helm
-  dPf += 4274*diff('殷万敌·断义天残盔·一三九·气海/力量') + (1500+300*newVals.filter(x=>x.includes('气海')).length)*cntNew('殷万敌·断义天残盔·一三九·气海/力量')*AB23 - (1500+300*oldVals.filter(x=>x.includes('气海')).length)*cntOld('殷万敌·断义天残盔·一三九·气海/力量')*AB23;
-  dSk += 2899*diff('殷万敌·断义天残盔·一三九·气海/力量');
-  dGg += 226*diff('殷万敌·断义天残盔·一三九·气海/力量');
-  dQh += 226*diff('殷万敌·断义天残盔·一三九·气海/力量');
+  dPf += 4274*diff('殷萬敵·斷義天殘盔·一三九·氣海/力量') + (1500+300*newVals.filter(x=>x.includes('氣海')).length)*cntNew('殷萬敵·斷義天殘盔·一三九·氣海/力量')*AB23 - (1500+300*oldVals.filter(x=>x.includes('氣海')).length)*cntOld('殷萬敵·斷義天殘盔·一三九·氣海/力量')*AB23;
+  dSk += 2899*diff('殷萬敵·斷義天殘盔·一三九·氣海/力量');
+  dGg += 226*diff('殷萬敵·斷義天殘盔·一三九·氣海/力量');
+  dQh += 226*diff('殷萬敵·斷義天殘盔·一三九·氣海/力量');
 
-  dJq += 2709*diff('蓝无意·风月尽欢颜·一三七') + 2431*diff('蓝无意·风月尽欢颜·紫');
-  dPf += 5995*diff('蓝无意·风月尽欢颜·一三七') + 5604*diff('蓝无意·风月尽欢颜·紫');
-  dGg += 211*diff('蓝无意·风月尽欢颜·一三七') + 190*diff('蓝无意·风月尽欢颜·紫');
+  dJq += 2709*diff('藍無意·風月盡歡顏·一三七') + 2431*diff('藍無意·風月盡歡顏·紫');
+  dPf += 5995*diff('藍無意·風月盡歡顏·一三七') + 5604*diff('藍無意·風月盡歡顏·紫');
+  dGg += 211*diff('藍無意·風月盡歡顏·一三七') + 190*diff('藍無意·風月盡歡顏·紫');
 
   // Bracelets
-  dAtk += 800*diff('朱颜·却火神翎·一四一·身法') + 800*diff('朱颜·却火神翎·一四一·幸运');
-  dHx  += (3786+242*1.6)*diff('朱颜·却火神翎·一四一·身法') + 3786*diff('朱颜·却火神翎·一四一·幸运');
-  dMz  += (242*0.83)*diff('朱颜·却火神翎·一四一·身法');
-  dEl  += 500*diff('朱颜·却火神翎·一四一·身法') + 500*diff('朱颜·却火神翎·一四一·幸运');
-  dSk  += 3102*diff('朱颜·却火神翎·一四一·身法') + 3102*diff('朱颜·却火神翎·一四一·幸运');
+  dAtk += 800*diff('朱顏·卻火神翎·一四一·身法') + 800*diff('朱顏·卻火神翎·一四一·幸運');
+  dHx  += (3786+242*1.6)*diff('朱顏·卻火神翎·一四一·身法') + 3786*diff('朱顏·卻火神翎·一四一·幸運');
+  dMz  += (242*0.83)*diff('朱顏·卻火神翎·一四一·身法');
+  dEl  += 500*diff('朱顏·卻火神翎·一四一·身法') + 500*diff('朱顏·卻火神翎·一四一·幸運');
+  dSk  += 3102*diff('朱顏·卻火神翎·一四一·身法') + 3102*diff('朱顏·卻火神翎·一四一·幸運');
 
-  dJq  += 2709*diff('流年·碧叶同心珏');
-  dAtk += (st.V55==='猫咪'?800:750)*cntNew('流年·碧叶同心珏') - (st.P55==='猫咪'?800:750)*cntOld('流年·碧叶同心珏');
-  dHx  += 3307*diff('流年·碧叶同心珏');
-  dEl  += (st.V55==='猫咪'?500:450)*cntNew('流年·碧叶同心珏') - (st.P55==='猫咪'?500:450)*cntOld('流年·碧叶同心珏');
-  dQh  += 211*diff('流年·碧叶同心珏');
+  dJq  += 2709*diff('流年·碧葉同心玨');
+  dAtk += (st.V55==='貓咪'?800:750)*cntNew('流年·碧葉同心玨') - (st.P55==='貓咪'?800:750)*cntOld('流年·碧葉同心玨');
+  dHx  += 3307*diff('流年·碧葉同心玨');
+  dEl  += (st.V55==='貓咪'?500:450)*cntNew('流年·碧葉同心玨') - (st.P55==='貓咪'?500:450)*cntOld('流年·碧葉同心玨');
+  dQh  += 211*diff('流年·碧葉同心玨');
 
-  dPf += 2200*diff('王熙凤·风月宝鉴·一三七');
-  dHx += 3307*diff('王熙凤·风月宝鉴·一三七');
-  dSk += 2709*diff('王熙凤·风月宝鉴·一三七');
-  dQh += 211*diff('王熙凤·风月宝鉴·一三七');
+  dPf += 2200*diff('王熙鳳·風月寶鑒·一三七');
+  dHx += 3307*diff('王熙鳳·風月寶鑒·一三七');
+  dSk += 2709*diff('王熙鳳·風月寶鑒·一三七');
+  dQh += 211*diff('王熙鳳·風月寶鑒·一三七');
 
-  dHs += 730*diff('林黛玉·绛珠仙草·木石盟·一三七');
-  dHx += 3307*diff('林黛玉·绛珠仙草·木石盟·一三七');
-  dSk += 2709*diff('林黛玉·绛珠仙草·木石盟·一三七');
-  dQh += 211*diff('林黛玉·绛珠仙草·木石盟·一三七');
+  dHs += 730*diff('林黛玉·絳珠仙草·木石盟·一三七');
+  dHx += 3307*diff('林黛玉·絳珠仙草·木石盟·一三七');
+  dSk += 2709*diff('林黛玉·絳珠仙草·木石盟·一三七');
+  dQh += 211*diff('林黛玉·絳珠仙草·木石盟·一三七');
 
-  dJq += (2431+750*AG51)*diff('千弈·连横同契珞');
-  dHs += 140*diff('千弈·连横同契珞');
-  dPf += 400*diff('千弈·连横同契珞');
-  dHx += (2993+200)*diff('千弈·连横同契珞');
-  dQh += 190*diff('千弈·连横同契珞');
+  dJq += (2431+750*AG51)*diff('千弈·連橫同契珞');
+  dHs += 140*diff('千弈·連橫同契珞');
+  dPf += 400*diff('千弈·連橫同契珞');
+  dHx += (2993+200)*diff('千弈·連橫同契珞');
+  dQh += 190*diff('千弈·連橫同契珞');
 
-  dHx += (3786+242*1.6)*diff('无寂·阴阳惑心伞·一四一·身法') + 3786*diff('无寂·阴阳惑心伞·一四一·幸运');
-  dMz += (242*0.83+750)*diff('无寂·阴阳惑心伞·一四一·身法') + 750*diff('无寂·阴阳惑心伞·一四一·幸运');
-  dSk += 3102*diff('无寂·阴阳惑心伞·一四一·身法') + 3102*diff('无寂·阴阳惑心伞·一四一·幸运');
+  dHx += (3786+242*1.6)*diff('無寂·陰陽惑心傘·一四一·身法') + 3786*diff('無寂·陰陽惑心傘·一四一·幸運');
+  dMz += (242*0.83+750)*diff('無寂·陰陽惑心傘·一四一·身法') + 750*diff('無寂·陰陽惑心傘·一四一·幸運');
+  dSk += 3102*diff('無寂·陰陽惑心傘·一四一·身法') + 3102*diff('無寂·陰陽惑心傘·一四一·幸運');
 
   // Wrist
-  dHs += (500+100*newVals.filter(x=>x.includes('气海')).length)*cntNew('苍离·鲸鳞碧涛腕·一三九·气海/力量')*AB23 - (500+100*oldVals.filter(x=>x.includes('气海')).length)*cntOld('苍离·鲸鳞碧涛腕·一三九·气海/力量')*AB23;
-  dPf += 4274*diff('苍离·鲸鳞碧涛腕·一三九·气海/力量');
-  dSk += 2899*diff('苍离·鲸鳞碧涛腕·一三九·气海/力量');
-  dGg += 226*diff('苍离·鲸鳞碧涛腕·一三九·气海/力量');
-  dQh += 226*diff('苍离·鲸鳞碧涛腕·一三九·气海/力量');
+  dHs += (500+100*newVals.filter(x=>x.includes('氣海')).length)*cntNew('蒼離·鯨鱗碧濤腕·一三九·氣海/力量')*AB23 - (500+100*oldVals.filter(x=>x.includes('氣海')).length)*cntOld('蒼離·鯨鱗碧濤腕·一三九·氣海/力量')*AB23;
+  dPf += 4274*diff('蒼離·鯨鱗碧濤腕·一三九·氣海/力量');
+  dSk += 2899*diff('蒼離·鯨鱗碧濤腕·一三九·氣海/力量');
+  dGg += 226*diff('蒼離·鯨鱗碧濤腕·一三九·氣海/力量');
+  dQh += 226*diff('蒼離·鯨鱗碧濤腕·一三九·氣海/力量');
 
-  dJq += 2709*diff('问鬼·乌啼惊夜腕·一三七') + 2431*diff('问鬼·乌啼惊夜腕·紫');
-  dHs += 660*diff('问鬼·乌啼惊夜腕·一三七') + 660*diff('问鬼·乌啼惊夜腕·紫');
-  dPf += 3995*diff('问鬼·乌啼惊夜腕·一三七') + 3604*diff('问鬼·乌啼惊夜腕·紫');
-  dGg += 211*diff('问鬼·乌啼惊夜腕·一三七') + 190*diff('问鬼·乌啼惊夜腕·紫');
+  dJq += 2709*diff('問鬼·烏啼驚夜腕·一三七') + 2431*diff('問鬼·烏啼驚夜腕·紫');
+  dHs += 660*diff('問鬼·烏啼驚夜腕·一三七') + 660*diff('問鬼·烏啼驚夜腕·紫');
+  dPf += 3995*diff('問鬼·烏啼驚夜腕·一三七') + 3604*diff('問鬼·烏啼驚夜腕·紫');
+  dGg += 211*diff('問鬼·烏啼驚夜腕·一三七') + 190*diff('問鬼·烏啼驚夜腕·紫');
 
   // Necklace
-  dAtk += 1748*diff('贾宝玉·通灵宝玉·木石盟·一三七');
-  dHx  += 850*diff('贾宝玉·通灵宝玉·木石盟·一三七');
-  dEl  += 906*diff('贾宝玉·通灵宝玉·木石盟·一三七');
-  dSk  += 2709*diff('贾宝玉·通灵宝玉·木石盟·一三七');
-  dSf  += 211*diff('贾宝玉·通灵宝玉·木石盟·一三七');
+  dAtk += 1748*diff('賈寶玉·通靈寶玉·木石盟·一三七');
+  dHx  += 850*diff('賈寶玉·通靈寶玉·木石盟·一三七');
+  dEl  += 906*diff('賈寶玉·通靈寶玉·木石盟·一三七');
+  dSk  += 2709*diff('賈寶玉·通靈寶玉·木石盟·一三七');
+  dSf  += 211*diff('賈寶玉·通靈寶玉·木石盟·一三七');
 
-  dAtk += 2001.5*diff('巫雅·璃海幽珠·一四一·身法') + 2001.5*diff('巫雅·璃海幽珠·一四一·幸运');
-  dHx  += (1000+242*1.6)*diff('巫雅·璃海幽珠·一四一·身法') + 1000*diff('巫雅·璃海幽珠·一四一·幸运');
+  dAtk += 2001.5*diff('巫雅·璃海幽珠·一四一·身法') + 2001.5*diff('巫雅·璃海幽珠·一四一·幸運');
+  dHx  += (1000+242*1.6)*diff('巫雅·璃海幽珠·一四一·身法') + 1000*diff('巫雅·璃海幽珠·一四一·幸運');
   dMz  += (242*0.83)*diff('巫雅·璃海幽珠·一四一·身法');
-  dEl  += 1038*diff('巫雅·璃海幽珠·一四一·身法') + 1038*diff('巫雅·璃海幽珠·一四一·幸运');
-  dSk  += 3102*diff('巫雅·璃海幽珠·一四一·身法') + 3102*diff('巫雅·璃海幽珠·一四一·幸运');
+  dEl  += 1038*diff('巫雅·璃海幽珠·一四一·身法') + 1038*diff('巫雅·璃海幽珠·一四一·幸運');
+  dSk  += 3102*diff('巫雅·璃海幽珠·一四一·身法') + 3102*diff('巫雅·璃海幽珠·一四一·幸運');
 
-  dJq  += 1525*diff('幻海蜃·定潮安澜链');
-  dAtk += 2229*diff('幻海蜃·定潮安澜链');
-  dSf  += 155*diff('幻海蜃·定潮安澜链');
+  dJq  += 1525*diff('幻海蜃·定潮安瀾鏈');
+  dAtk += 2229*diff('幻海蜃·定潮安瀾鏈');
+  dSf  += 155*diff('幻海蜃·定潮安瀾鏈');
 
   // Armor
-  dAtk += 1664*diff('清蕊·霜雾渡魂裳·一三九·气海/力量');
-  dHx  += 300*diff('清蕊·霜雾渡魂裳·一三九·气海/力量');
-  dMz  += 300*diff('清蕊·霜雾渡魂裳·一三九·气海/力量');
-  dEl  += 2056*diff('清蕊·霜雾渡魂裳·一三九·气海/力量');
-  dSk  += 2899*diff('清蕊·霜雾渡魂裳·一三九·气海/力量');
-  dGg  += 226*diff('清蕊·霜雾渡魂裳·一三九·气海/力量');
-  dQh  += 226*diff('清蕊·霜雾渡魂裳·一三九·气海/力量');
+  dAtk += 1664*diff('清蕊·霜霧渡魂裳·一三九·氣海/力量');
+  dHx  += 300*diff('清蕊·霜霧渡魂裳·一三九·氣海/力量');
+  dMz  += 300*diff('清蕊·霜霧渡魂裳·一三九·氣海/力量');
+  dEl  += 2056*diff('清蕊·霜霧渡魂裳·一三九·氣海/力量');
+  dSk  += 2899*diff('清蕊·霜霧渡魂裳·一三九·氣海/力量');
+  dGg  += 226*diff('清蕊·霜霧渡魂裳·一三九·氣海/力量');
+  dQh  += 226*diff('清蕊·霜霧渡魂裳·一三九·氣海/力量');
 
-  dAtk += 1780*diff('巫雅·素璃净莲袍·一四一·身法') + 1780*diff('巫雅·素璃净莲袍·一四一·幸运') + (1780+242*4.66667)*diff('巫雅·素璃净莲袍·一四一·气海/力量');
-  dHx  += (242*1.6)*diff('巫雅·素璃净莲袍·一四一·身法');
-  dMz  += (242*0.83)*diff('巫雅·素璃净莲袍·一四一·身法');
-  dPf  += (242*2)*diff('巫雅·素璃净莲袍·一四一·气海/力量');
-  dEl  += 2200*(diff('巫雅·素璃净莲袍·一四一·身法')+diff('巫雅·素璃净莲袍·一四一·幸运')+diff('巫雅·素璃净莲袍·一四一·气海/力量'));
-  dSk  += 3102*(diff('巫雅·素璃净莲袍·一四一·身法')+diff('巫雅·素璃净莲袍·一四一·幸运')+diff('巫雅·素璃净莲袍·一四一·气海/力量'));
-  dGg  += 242*(diff('巫雅·素璃净莲袍·一四一·身法')+diff('巫雅·素璃净莲袍·一四一·幸运')+diff('巫雅·素璃净莲袍·一四一·气海/力量'));
+  dAtk += 1780*diff('巫雅·素璃淨蓮袍·一四一·身法') + 1780*diff('巫雅·素璃淨蓮袍·一四一·幸運') + (1780+242*4.66667)*diff('巫雅·素璃淨蓮袍·一四一·氣海/力量');
+  dHx  += (242*1.6)*diff('巫雅·素璃淨蓮袍·一四一·身法');
+  dMz  += (242*0.83)*diff('巫雅·素璃淨蓮袍·一四一·身法');
+  dPf  += (242*2)*diff('巫雅·素璃淨蓮袍·一四一·氣海/力量');
+  dEl  += 2200*(diff('巫雅·素璃淨蓮袍·一四一·身法')+diff('巫雅·素璃淨蓮袍·一四一·幸運')+diff('巫雅·素璃淨蓮袍·一四一·氣海/力量'));
+  dSk  += 3102*(diff('巫雅·素璃淨蓮袍·一四一·身法')+diff('巫雅·素璃淨蓮袍·一四一·幸運')+diff('巫雅·素璃淨蓮袍·一四一·氣海/力量'));
+  dGg  += 242*(diff('巫雅·素璃淨蓮袍·一四一·身法')+diff('巫雅·素璃淨蓮袍·一四一·幸運')+diff('巫雅·素璃淨蓮袍·一四一·氣海/力量'));
 
-  dJq  += 1525*diff('梨园戏·霜枫惊鸿袍');
-  dAtk += 1832.5*diff('梨园戏·霜枫惊鸿袍');
-  dEl  += 660*diff('梨园戏·霜枫惊鸿袍');
-  dGg  += 155*diff('梨园戏·霜枫惊鸿袍');
+  dJq  += 1525*diff('梨園戲·霜楓驚鴻袍');
+  dAtk += 1832.5*diff('梨園戲·霜楓驚鴻袍');
+  dEl  += 660*diff('梨園戲·霜楓驚鴻袍');
+  dGg  += 155*diff('梨園戲·霜楓驚鴻袍');
 
   dJq  += 2850*diff('墨不逆衣服·一二五');
   dAtk += 562.5*diff('墨不逆衣服·一二五');
-  dHsd += 0.08*(cntNew('圣巫·蒙尘旧涤·英雄')*cntNew('墨不逆衣服·一二五') - cntOld('墨不逆衣服·一二五')*cntOld('圣巫·蒙尘旧涤·英雄'));
+  dHsd += 0.08*(cntNew('聖巫·蒙塵舊滌·英雄')*cntNew('墨不逆衣服·一二五') - cntOld('墨不逆衣服·一二五')*cntOld('聖巫·蒙塵舊滌·英雄'));
 
   // Gloves
-  dJq  += 2709*diff('鬼尊·悬丝驭傀手·一三七') + 2431*diff('鬼尊·悬丝驭傀手·紫') + 2709*diff('化鲸·鲸袭噬渊手·一三七') + 2431*diff('化鲸·鲸袭噬渊手·紫');
-  dAtk += (1555+1280)*diff('鬼尊·悬丝驭傀手·一三七') + (1395+1280)*diff('鬼尊·悬丝驭傀手·紫') + 1555*diff('化鲸·鲸袭噬渊手·一三七') + 1395*diff('化鲸·鲸袭噬渊手·紫');
-  dMz  += 499*diff('鬼尊·悬丝驭傀手·一三七') + 453*diff('鬼尊·悬丝驭傀手·紫') + 499*diff('化鲸·鲸袭噬渊手·一三七') + 453*diff('化鲸·鲸袭噬渊手·紫');
-  dEl  += 820*diff('化鲸·鲸袭噬渊手·一三七') + 820*diff('化鲸·鲸袭噬渊手·紫');
-  dNl  += 211*diff('鬼尊·悬丝驭傀手·一三七') + 190*diff('鬼尊·悬丝驭傀手·紫') + 211*diff('化鲸·鲸袭噬渊手·一三七') + 190*diff('化鲸·鲸袭噬渊手·紫');
+  dJq  += 2709*diff('鬼尊·懸絲馭傀手·一三七') + 2431*diff('鬼尊·懸絲馭傀手·紫') + 2709*diff('化鯨·鯨襲噬淵手·一三七') + 2431*diff('化鯨·鯨襲噬淵手·紫');
+  dAtk += (1555+1280)*diff('鬼尊·懸絲馭傀手·一三七') + (1395+1280)*diff('鬼尊·懸絲馭傀手·紫') + 1555*diff('化鯨·鯨襲噬淵手·一三七') + 1395*diff('化鯨·鯨襲噬淵手·紫');
+  dMz  += 499*diff('鬼尊·懸絲馭傀手·一三七') + 453*diff('鬼尊·懸絲馭傀手·紫') + 499*diff('化鯨·鯨襲噬淵手·一三七') + 453*diff('化鯨·鯨襲噬淵手·紫');
+  dEl  += 820*diff('化鯨·鯨襲噬淵手·一三七') + 820*diff('化鯨·鯨襲噬淵手·紫');
+  dNl  += 211*diff('鬼尊·懸絲馭傀手·一三七') + 190*diff('鬼尊·懸絲馭傀手·紫') + 211*diff('化鯨·鯨襲噬淵手·一三七') + 190*diff('化鯨·鯨襲噬淵手·紫');
 
   // Rings
-  dHs += 946*(diff('PVP橙戒·一四一')+diff('PVE橙戒·一四一')) + 732*diff('浮墨·千帆无恨戒') + 657*diff('无常·亦有道') + 439*diff('金鳞·龙睛石戒') + (783+480)*diff('云皎·蜃影鸣环·一三九');
-  dMz += 2853*(diff('PVP橙戒·一四一')+diff('PVE橙戒·一四一')) + 2373*diff('浮墨·千帆无恨戒') + 2154*diff('无常·亦有道') + 1537*diff('金鳞·龙睛石戒') + 2539*diff('云皎·蜃影鸣环·一三九');
+  dHs += 946*(diff('PVP橙戒·一四一')+diff('PVE橙戒·一四一')) + 732*diff('浮墨·千帆無恨戒') + 657*diff('無常·亦有道') + 439*diff('金鱗·龍睛石戒') + (783+480)*diff('雲皎·蜃影鳴環·一三九');
+  dMz += 2853*(diff('PVP橙戒·一四一')+diff('PVE橙戒·一四一')) + 2373*diff('浮墨·千帆無恨戒') + 2154*diff('無常·亦有道') + 1537*diff('金鱗·龍睛石戒') + 2539*diff('雲皎·蜃影鳴環·一三九');
   dHsd += 0.103*(diff('PVP橙戒·一四一')+diff('PVE橙戒·一四一'));
-  dSk += 3499*diff('PVE橙戒·一四一') + 2709*diff('浮墨·千帆无恨戒');
-  dHx += 850*diff('浮墨·千帆无恨戒');
-  dAtk += 500*diff('金鳞·龙睛石戒');
-  dEl += 300*diff('金鳞·龙睛石戒');
-  dPf += 1400*diff('云皎·蜃影鸣环·一三九');
-  dSf += 273*(diff('PVP橙戒·一四一')+diff('PVE橙戒·一四一')) + 211*diff('浮墨·千帆无恨戒') + 190*diff('无常·亦有道') + 127*diff('金鳞·龙睛石戒') + 226*diff('云皎·蜃影鸣环·一三九');
+  dSk += 3499*diff('PVE橙戒·一四一') + 2709*diff('浮墨·千帆無恨戒');
+  dHx += 850*diff('浮墨·千帆無恨戒');
+  dAtk += 500*diff('金鱗·龍睛石戒');
+  dEl += 300*diff('金鱗·龍睛石戒');
+  dPf += 1400*diff('雲皎·蜃影鳴環·一三九');
+  dSf += 273*(diff('PVP橙戒·一四一')+diff('PVE橙戒·一四一')) + 211*diff('浮墨·千帆無恨戒') + 190*diff('無常·亦有道') + 127*diff('金鱗·龍睛石戒') + 226*diff('雲皎·蜃影鳴環·一三九');
 
   // Belt & Boots
-  dHs += 1014*diff('赤虎蛟·逆鳞虬骨带·一三五') + 673*diff('李白·破雾行云履·英雄');
-  dPf += 1750*diff('赤虎蛟·逆鳞虬骨带·一三五');
-  dNl += 166*diff('赤虎蛟·逆鳞虬骨带·一三五') + 110*diff('李白·破雾行云履·英雄');
-  dJq += 1089*diff('李白·破雾行云履·英雄');
+  dHs += 1014*diff('赤虎蛟·逆鱗虯骨帶·一三五') + 673*diff('李白·破霧行雲履·英雄');
+  dPf += 1750*diff('赤虎蛟·逆鱗虯骨帶·一三五');
+  dNl += 166*diff('赤虎蛟·逆鱗虯骨帶·一三五') + 110*diff('李白·破霧行雲履·英雄');
+  dJq += 1089*diff('李白·破霧行雲履·英雄');
 
-  dJq += 974*(1.24+AF171*0.48)*cntNew('圣巫·蒙尘旧涤·英雄') - cntOld('圣巫·蒙尘旧涤·英雄')*974*(1.24+AG171*0.48);
-  dHs += cntNew('圣巫·蒙尘旧涤·英雄')*(st.V56==='忽视倾向'?312*(1.24+AF171*0.48)+272:272) - cntOld('圣巫·蒙尘旧涤·英雄')*(st.P56==='忽视倾向'?312*(1.24+AG171*0.48)+272:272);
-  dPf += (st.V56==='忽视倾向'?0:904*(1.24+AF171*0.48))*cntNew('圣巫·蒙尘旧涤·英雄') - cntOld('圣巫·蒙尘旧涤·英雄')*(st.P56==='忽视倾向'?0:904*(1.24+AG171*0.48));
-  dNl += 103*diff('圣巫·蒙尘旧涤·英雄');
+  dJq += 974*(1.24+AF171*0.48)*cntNew('聖巫·蒙塵舊滌·英雄') - cntOld('聖巫·蒙塵舊滌·英雄')*974*(1.24+AG171*0.48);
+  dHs += cntNew('聖巫·蒙塵舊滌·英雄')*(st.V56==='忽視傾向'?312*(1.24+AF171*0.48)+272:272) - cntOld('聖巫·蒙塵舊滌·英雄')*(st.P56==='忽視傾向'?312*(1.24+AG171*0.48)+272:272);
+  dPf += (st.V56==='忽視傾向'?0:904*(1.24+AF171*0.48))*cntNew('聖巫·蒙塵舊滌·英雄') - cntOld('聖巫·蒙塵舊滌·英雄')*(st.P56==='忽視傾向'?0:904*(1.24+AG171*0.48));
+  dNl += 103*diff('聖巫·蒙塵舊滌·英雄');
 
   // Unique weapon
   const oldWOpts = [st.O57, st.P57, st.O58, st.P58];
   const newWOpts = [st.U57, st.V57, st.U58, st.V58];
-  dHs  += newWOpts.filter(x=>x==='忽视').length*300*cntNew('独珍武器') - cntOld('独珍武器')*oldWOpts.filter(x=>x==='忽视').length*300;
-  dPf  += newWOpts.filter(x=>x==='破防').length*900*cntNew('独珍武器') - cntOld('独珍武器')*oldWOpts.filter(x=>x==='破防').length*900;
-  dAtk += 3597*diff('独珍武器') + newWOpts.filter(x=>x==='攻击').length*600*cntNew('独珍武器') - cntOld('独珍武器')*oldWOpts.filter(x=>x==='攻击').length*600;
-  dEl  += 3116*diff('独珍武器') + newWOpts.filter(x=>x==='属攻').length*400*cntNew('独珍武器') - cntOld('独珍武器')*oldWOpts.filter(x=>x==='属攻').length*400;
-  dQh  += 211*diff('独珍武器');
+  dHs  += newWOpts.filter(x=>x==='忽視').length*300*cntNew('獨珍武器') - cntOld('獨珍武器')*oldWOpts.filter(x=>x==='忽視').length*300;
+  dPf  += newWOpts.filter(x=>x==='破防').length*900*cntNew('獨珍武器') - cntOld('獨珍武器')*oldWOpts.filter(x=>x==='破防').length*900;
+  dAtk += 3597*diff('獨珍武器') + newWOpts.filter(x=>x==='攻擊').length*600*cntNew('獨珍武器') - cntOld('獨珍武器')*oldWOpts.filter(x=>x==='攻擊').length*600;
+  dEl  += 3116*diff('獨珍武器') + newWOpts.filter(x=>x==='屬攻').length*400*cntNew('獨珍武器') - cntOld('獨珍武器')*oldWOpts.filter(x=>x==='屬攻').length*400;
+  dQh  += 211*diff('獨珍武器');
 
   // Bailian base stats per slot (Y75:AN85)
-  const getTier = name => (name.includes('百炼') || name.includes('紫装')) ? GEAR_TIER_DATA[name] : null;
+  const getTier = name => (name.includes('百煉') || name.includes('紫裝')) ? GEAR_TIER_DATA[name] : null;
   const slotBailianDelta = (slotKey) => {
     const tO = getTier(st.oldEquip[slotKey]);
     const tN = getTier(st.newEquip[slotKey]);
@@ -1172,14 +1172,14 @@ function calcEquipComparison(st, ctx) {
   const bailianSk = [bHelm,bGlove,bWrist,bBelt,bArmor,bBoots,bBr1,bBr2,bRg1,bRg2,bNeck].reduce((acc,x)=>acc+x.sk, 0);
 
   // Set bonus detection (O72:T74)
-  const tiersOrder = ['141百炼','139百炼','137百炼','137紫装'];
+  const tiersOrder = ['141百煉','139百煉','137百煉','137紫裝'];
   const detectSet = (list, minCnt) => {
     let cum = 0;
     for (const t of tiersOrder) {
       cum += list.filter(x => x === t).length;
       if (cum >= minCnt) return t;
     }
-    return '无';
+    return '無';
   };
   const oldArmorList = [st.oldEquip.helm, st.oldEquip.glove, st.oldEquip.wrist, st.oldEquip.belt, st.oldEquip.armor, st.oldEquip.boots];
   const newArmorList = [st.newEquip.helm, st.newEquip.glove, st.newEquip.wrist, st.newEquip.belt, st.newEquip.armor, st.newEquip.boots];
@@ -1194,11 +1194,11 @@ function calcEquipComparison(st, ctx) {
   const AL137 = (GEAR_TIER_DATA[nSet4]?.t4||0) + (GEAR_TIER_DATA[nSet2]?.t2||0) + (GEAR_TIER_DATA[nAcc2]?.t2||0);
   const AM137 = (GEAR_TIER_DATA[nSet4]?.kzp||0) + (GEAR_TIER_DATA[nSet2]?.kzp||0) + (GEAR_TIER_DATA[nAcc2]?.kzp||0);
 
-  const AH137 = (newVals.filter(x=>x.includes('朱颜')).length*newVals.filter(x=>x.includes('身法')).length - oldVals.filter(x=>x.includes('朱颜')).length*oldVals.filter(x=>x.includes('身法')).length)*0.005
-              + 0.01*(+st.S58)*(diff('巫雅·素璃净莲袍·一四一·身法')+diff('巫雅·素璃净莲袍·一四一·幸运')+diff('巫雅·素璃净莲袍·一四一·气海/力量'));
-  const AI137 = 1800 * diff('独珍武器');
+  const AH137 = (newVals.filter(x=>x.includes('朱顏')).length*newVals.filter(x=>x.includes('身法')).length - oldVals.filter(x=>x.includes('朱顏')).length*oldVals.filter(x=>x.includes('身法')).length)*0.005
+              + 0.01*(+st.S58)*(diff('巫雅·素璃淨蓮袍·一四一·身法')+diff('巫雅·素璃淨蓮袍·一四一·幸運')+diff('巫雅·素璃淨蓮袍·一四一·氣海/力量'));
+  const AI137 = 1800 * diff('獨珍武器');
 
-  const wMap = { '139百炼':{a:5513,e:3334,q:226}, '141百炼':{a:5898,e:3568,q:242} };
+  const wMap = { '139百煉':{a:5513,e:3334,q:226}, '141百煉':{a:5898,e:3568,q:242} };
   const wO = wMap[st.oldEquip.weapon] || {a:0,e:0,q:0};
   const wN = wMap[st.newEquip.weapon] || {a:0,e:0,q:0};
 
@@ -1230,7 +1230,7 @@ function calcEquipComparison(st, ctx) {
   const AH140 = fnCritHs(S88, 0, V88, 0);
   const AI140 = fnHit(T88, 0);
   const AL140 = U88 / Y35;
-  const AM140 = ((+st.S56)/100)*diff('云皎·蜃影鸣环·一三九') + ((+st.S57)/100)*(diff('朱颜·却火神翎·一四一·身法') + diff('朱颜·却火神翎·一四一·幸运'));
+  const AM140 = ((+st.S56)/100)*diff('雲皎·蜃影鳴環·一三九') + ((+st.S57)/100)*(diff('朱顏·卻火神翎·一四一·身法') + diff('朱顏·卻火神翎·一四一·幸運'));
 
   // Note: R77 in Excel is AI143+AH140+AM140+AL140+AI140 (note AI140 is hit gain; in original Excel R77 had AI140 twice or once—we display exact components!)
   const totalR77 = AI143 + AH140 + AM140 + AL140 + AI140;
@@ -1243,20 +1243,20 @@ function calcEquipComparison(st, ctx) {
 function renderAll() {
   // Panel inputs
   const panelDefs = [
-    { k:'B8', l:'职业选择', t:'select', opts:Object.keys(CLASS_INFO) },
-    { k:'B11', l:'目标选择', t:'select', opts:Object.keys(BOSS_PRESETS) },
-    { k:'C14', l:'攻击', t:'num' },
-    { k:'C15', l:'首领/建筑克制', t:'num' },
+    { k:'B8', l:'職業選擇', t:'select', opts:Object.keys(CLASS_INFO) },
+    { k:'B11', l:'目標選擇', t:'select', opts:Object.keys(BOSS_PRESETS) },
+    { k:'C14', l:'攻擊', t:'num' },
+    { k:'C15', l:'首領/建築克制', t:'num' },
     { k:'C16', l:'技巧克制', t:'num' },
-    { k:'C17', l:'全技能增强', t:'num' },
+    { k:'C17', l:'全技能增強', t:'num' },
     { k:'C18', l:'破防', t:'num' },
-    { k:'C19', l:'元素攻击', t:'num' },
-    { k:'C20', l:'忽视抗性', t:'num' },
+    { k:'C19', l:'元素攻擊', t:'num' },
+    { k:'C20', l:'忽視抗性', t:'num' },
     { k:'C21', l:'命中', t:'num' },
-    { k:'C22', l:'会心', t:'num' },
-    { k:'C23', l:'会心伤害 (%)', t:'num', step:0.1 },
-    { k:'C24', l:'首领克制% (%)', t:'num', step:0.1 },
-    { k:'C25', l:'力量 / 气海', t:'num' },
+    { k:'C22', l:'會心', t:'num' },
+    { k:'C23', l:'會心傷害 (%)', t:'num', step:0.1 },
+    { k:'C24', l:'首領克制% (%)', t:'num', step:0.1 },
+    { k:'C25', l:'力量 / 氣海', t:'num' },
     { k:'C26', l:'身法', t:'num' },
     { k:'C27', l:'根骨', t:'num' },
     { k:'C28', l:'耐力', t:'num' }
@@ -1264,57 +1264,57 @@ function renderAll() {
   renderFormGrid('panelInputs', panelDefs);
 
   const bossDefs = [
-    { k:'D4', l:'防御', t:'num' }, { k:'E4', l:'首领抵御', t:'num' },
-    { k:'F4', l:'元素抗性', t:'num' }, { k:'G4', l:'会抗', t:'num' },
-    { k:'H4', l:'格挡', t:'num' }, { k:'I4', l:'物穿系数', t:'num' },
-    { k:'J4', l:'法穿系数', t:'num' }, { k:'K4', l:'命中系数', t:'num' },
-    { k:'L4', l:'会心系数', t:'num' }, { k:'M4', l:'目标单位', t:'select', opts:['首领','建筑'] }
+    { k:'D4', l:'防禦', t:'num' }, { k:'E4', l:'首領抵禦', t:'num' },
+    { k:'F4', l:'元素抗性', t:'num' }, { k:'G4', l:'會抗', t:'num' },
+    { k:'H4', l:'格擋', t:'num' }, { k:'I4', l:'物穿係數', t:'num' },
+    { k:'J4', l:'法穿係數', t:'num' }, { k:'K4', l:'命中係數', t:'num' },
+    { k:'L4', l:'會心係數', t:'num' }, { k:'M4', l:'目標單位', t:'select', opts:['首領','建築'] }
   ];
   renderFormGrid('customBossInputs', bossDefs);
 
   const buildDefs = [
-    { k:'C30', l:'占比最多标签', t:'select', opts:['爆发','持续','群体','单体'] },
+    { k:'C30', l:'占比最多標籤', t:'select', opts:['爆發','持續','群體','單體'] },
     { k:'B31', l:'武器打造', t:'select', opts:WEAPON_FORGINGS },
-    { k:'C31', l:'武器打造品质', t:'select', opts:['红','紫','橙'] },
+    { k:'C31', l:'武器打造品質', t:'select', opts:['紅','紫','橙'] },
     { k:'B32', l:'鞋子打造', t:'select', opts:SHOE_FORGINGS },
-    { k:'C32', l:'鞋子打造品质', t:'select', opts:['红','紫','橙'] },
-    { k:'C33', l:'潜学大特质1', t:'select', opts:['神相','龙吟','玄机','潮光','沧澜','无'] },
-    { k:'C34', l:'潜学大特质2', t:'select', opts:['神相','龙吟','玄机','潮光','沧澜','无'] },
-    { k:'C35', l:'小特质 1', t:'select', opts:SMALL_TRAITS },
-    { k:'B36', l:'小特质 2', t:'select', opts:SMALL_TRAITS },
-    { k:'C36', l:'小特质 3', t:'select', opts:SMALL_TRAITS },
-    { k:'B37', l:'小特质 4', t:'select', opts:SMALL_TRAITS },
-    { k:'C37', l:'小特质 5', t:'select', opts:SMALL_TRAITS },
-    { k:'B38', l:'小特质 6', t:'select', opts:SMALL_TRAITS },
-    { k:'C38', l:'小特质 7', t:'select', opts:SMALL_TRAITS },
-    { k:'C39', l:'金周天', t:'select', opts:['无','一金','二金','三金'] },
-    { k:'C40', l:'火周天', t:'select', opts:['无','三火'] },
-    { k:'C41', l:'木周天', t:'select', opts:['无','一木','二木','三木'] },
-    { k:'B48', l:'群侠技能', t:'select', opts:['以下都不用','濯尘斩浪','潮倾浪野','尺断惊涛','云影濯香'] },
-    { k:'C48', l:'群侠等阶', t:'select', opts:['初传','进阶','化境','登峰','绝尘','凌云'] },
-    { k:'B49', l:'绝技技能', t:'select', opts:['其他绝技','锋彻寒渊','百步飞剑','流风千刃','烬海焚莲'] },
-    { k:'C49', l:'绝技等阶', t:'select', opts:['初传','进阶','化境','登峰','绝尘','凌云'] },
-    { k:'C50', l:'职业技能1', t:'select', opts:['无','有'] },
-    { k:'C51', l:'职业技能2', t:'select', opts:['无','有'] },
-    { k:'C56', l:'江湖门派', t:'select', opts:['相思门','宅宅门','其他'] },
-    { k:'C57', l:'技能等级', t:'num' },
-    { k:'C58', l:'橙武装等', t:'select', opts:['无','125','127','129','131','133','135'] },
-    { k:'C59', l:'奕策制变', t:'select', opts:['关','开'] },
-    { k:'C60', l:'周围敌方数', t:'select', opts:[1,2,3] }
+    { k:'C32', l:'鞋子打造品質', t:'select', opts:['紅','紫','橙'] },
+    { k:'C33', l:'潛學大特質1', t:'select', opts:['神相','龍吟','玄機','潮光','滄瀾','無'] },
+    { k:'C34', l:'潛學大特質2', t:'select', opts:['神相','龍吟','玄機','潮光','滄瀾','無'] },
+    { k:'C35', l:'小特質 1', t:'select', opts:SMALL_TRAITS },
+    { k:'B36', l:'小特質 2', t:'select', opts:SMALL_TRAITS },
+    { k:'C36', l:'小特質 3', t:'select', opts:SMALL_TRAITS },
+    { k:'B37', l:'小特質 4', t:'select', opts:SMALL_TRAITS },
+    { k:'C37', l:'小特質 5', t:'select', opts:SMALL_TRAITS },
+    { k:'B38', l:'小特質 6', t:'select', opts:SMALL_TRAITS },
+    { k:'C38', l:'小特質 7', t:'select', opts:SMALL_TRAITS },
+    { k:'C39', l:'金周天', t:'select', opts:['無','一金','二金','三金'] },
+    { k:'C40', l:'火周天', t:'select', opts:['無','三火'] },
+    { k:'C41', l:'木周天', t:'select', opts:['無','一木','二木','三木'] },
+    { k:'B48', l:'群俠技能', t:'select', opts:['以下都不用','濯塵斬浪','潮傾浪野','尺斷驚濤','雲影濯香'] },
+    { k:'C48', l:'群俠等階', t:'select', opts:['初傳','進階','化境','登峰','絕塵','淩雲'] },
+    { k:'B49', l:'絕技技能', t:'select', opts:['其他絕技','鋒徹寒淵','百步飛劍','流風千刃','燼海焚蓮'] },
+    { k:'C49', l:'絕技等階', t:'select', opts:['初傳','進階','化境','登峰','絕塵','淩雲'] },
+    { k:'C50', l:'職業技能1', t:'select', opts:['無','有'] },
+    { k:'C51', l:'職業技能2', t:'select', opts:['無','有'] },
+    { k:'C56', l:'江湖門派', t:'select', opts:['相思門','宅宅門','其他'] },
+    { k:'C57', l:'技能等級', t:'num' },
+    { k:'C58', l:'橙武裝等', t:'select', opts:['無','125','127','129','131','133','135'] },
+    { k:'C59', l:'奕策制變', t:'select', opts:['關','開'] },
+    { k:'C60', l:'周圍敵方數', t:'select', opts:[1,2,3] }
   ];
   renderFormGrid('buildInputs', buildDefs);
 
   // Equipped 6 NG
   const eqHtml = S.ng.map((item, idx) => `
     <div class="form-row" style="margin-bottom:5px">
-      <label>内功槽位 ${idx+1}</label>
+      <label>內功槽位 ${idx+1}</label>
       <div class="dual-input">
         <select onchange="S.ng[${idx}].name=this.value;recalc()">
           ${NG_LIST.map(n=>`<option ${item.name===n?'selected':''}>${n}</option>`).join('')}
         </select>
         <select onchange="S.ng[${idx}].q=this.value;recalc()">
           <option ${item.q==='普通'?'selected':''}>普通</option>
-          <option ${item.q==='灵韵'?'selected':''}>灵韵</option>
+          <option ${item.q==='靈韻'?'selected':''}>靈韻</option>
         </select>
       </div>
     </div>
@@ -1322,86 +1322,86 @@ function renderAll() {
   document.getElementById('equippedNgInputs').innerHTML = eqHtml;
 
   const buffDefs = [
-    { k:'E8', l:'团队增益总开关', t:'select', opts:['关','开'] },
-    { k:'G11', l:'荣誉挑战', t:'select', opts:['是','否'] },
-    { k:'G12', l:'BOSS弱点元素', t:'select', opts:['是','否'] },
-    { k:'G13', l:'悍甲登峰(铁)', t:'select', opts:[0, 0.08], labels:['0%','8%'] },
-    { k:'G14', l:'齐心一力', t:'select', opts:[0, 0.06, 0.10], labels:['0%','6%','10%'] },
-    { k:'G15', l:'斗志昂扬(芽)', t:'select', opts:[0, 0.05, 0.10], labels:['0%','5%','10%'] },
-    { k:'G16', l:'士气·首克', t:'num' },
-    { k:'G17', l:'士气·元素攻', t:'num' },
-    { k:'G18', l:'捍海门', t:'select', opts:['无','普通','灵韵'] },
-    { k:'G19', l:'望惊川', t:'select', opts:['无','普通','灵韵'] },
-    { k:'G20', l:'碧血旗', t:'select', opts:['无','悟','携'] },
-    { k:'G21', l:'鳞甲', t:'select', opts:['无','悟','携'] },
-    { k:'G23', l:'灵犀', t:'select', opts:['无','普通','灵韵'] },
-    { k:'G24', l:'逐星阵', t:'select', opts:['无','悟','携'] },
-    { k:'G25', l:'九宫八卦', t:'select', opts:['无','悟','携'] },
-    { k:'G26', l:'引灵阵', t:'select', opts:['无','悟','携'] },
-    { k:'G27', l:'清泉', t:'select', opts:['无','悟','携','灵佑','碧海灵佑'] },
-    { k:'G28', l:'入梦之光', t:'select', opts:['无','悟','携'] },
-    { k:'G29', l:'广陵散', t:'select', opts:['无','悟','携'] },
-    { k:'G30', l:'清风·华筵', t:'select', opts:['无','有'] },
-    { k:'G31', l:'辅助群侠', t:'select', opts:['无','芳心妙愈','凤成天锦','逐律流华'] },
-    { k:'G32', l:'水周天', t:'select', opts:['无','有'] },
-    { k:'G33', l:'水周天覆盖率', t:'num', step:0.05 },
-    { k:'G34', l:'澄影碧霄', t:'select', opts:['无','红','紫','橙'] },
-    { k:'G35', l:'澄影碧霄覆盖率', t:'num', step:0.05 },
-    { k:'G36', l:'辅助绝技', t:'select', opts:['长歌献君','星火满天','花萦凌波','无'] },
-    { k:'G37', l:'木怜青·青蕊佩羽', t:'select', opts:['无','普通','英雄'] },
-    { k:'G38', l:'幻海蜃·定潮安澜链', t:'select', opts:['无','有'] },
-    { k:'G39', l:'碧云问笛', t:'select', opts:['化境及以上','无'] },
-    { k:'G40', l:'碧云问笛覆盖率', t:'num', step:0.01 },
-    { k:'G41', l:'幽烛侍者·祷语戒', t:'select', opts:['无','有'] },
-    { k:'G42', l:'心眼(队友)', t:'select', opts:['无','有'] },
-    { k:'G43', l:'开山拳·战天下', t:'select', opts:['无','有'] },
-    { k:'G44', l:'倚岳擎虹', t:'select', opts:['无','红','紫','橙'] },
-    { k:'G46', l:'化麟·狂澜', t:'select', opts:['无','有'] },
-    { k:'G47', l:'化麟覆盖率', t:'num', step:0.01 },
-    { k:'G48', l:'士气等级', t:'select', opts:['0级','1级','2级','3级','4级','5级','6级','7级','8级','9级','10级'] },
-    { k:'G49', l:'同心·龙吟', t:'select', opts:['1个','2个','3个','4+'] },
-    { k:'G50', l:'同心·玄机', t:'select', opts:['1个','2个','3个','4+'] },
-    { k:'G51', l:'同心·碎梦', t:'select', opts:['1个','2个','3个','4+'] },
-    { k:'G52', l:'同心·神相', t:'select', opts:['1个','2个','3个','4+'] }
+    { k:'E8', l:'團隊增益總開關', t:'select', opts:['關','開'] },
+    { k:'G11', l:'榮譽挑戰', t:'select', opts:['是','否'] },
+    { k:'G12', l:'BOSS弱點元素', t:'select', opts:['是','否'] },
+    { k:'G13', l:'悍甲登峰(鐵)', t:'select', opts:[0, 0.08], labels:['0%','8%'] },
+    { k:'G14', l:'齊心一力', t:'select', opts:[0, 0.06, 0.10], labels:['0%','6%','10%'] },
+    { k:'G15', l:'鬥志昂揚(芽)', t:'select', opts:[0, 0.05, 0.10], labels:['0%','5%','10%'] },
+    { k:'G16', l:'士氣·首克', t:'num' },
+    { k:'G17', l:'士氣·元素攻', t:'num' },
+    { k:'G18', l:'捍海門', t:'select', opts:['無','普通','靈韻'] },
+    { k:'G19', l:'望驚川', t:'select', opts:['無','普通','靈韻'] },
+    { k:'G20', l:'碧血旗', t:'select', opts:['無','悟','攜'] },
+    { k:'G21', l:'鱗甲', t:'select', opts:['無','悟','攜'] },
+    { k:'G23', l:'靈犀', t:'select', opts:['無','普通','靈韻'] },
+    { k:'G24', l:'逐星陣', t:'select', opts:['無','悟','攜'] },
+    { k:'G25', l:'九宮八卦', t:'select', opts:['無','悟','攜'] },
+    { k:'G26', l:'引靈陣', t:'select', opts:['無','悟','攜'] },
+    { k:'G27', l:'清泉', t:'select', opts:['無','悟','攜','靈佑','碧海靈佑'] },
+    { k:'G28', l:'入夢之光', t:'select', opts:['無','悟','攜'] },
+    { k:'G29', l:'廣陵散', t:'select', opts:['無','悟','攜'] },
+    { k:'G30', l:'清風·華筵', t:'select', opts:['無','有'] },
+    { k:'G31', l:'輔助群俠', t:'select', opts:['無','芳心妙愈','鳳成天錦','逐律流華'] },
+    { k:'G32', l:'水周天', t:'select', opts:['無','有'] },
+    { k:'G33', l:'水周天覆蓋率', t:'num', step:0.05 },
+    { k:'G34', l:'澄影碧霄', t:'select', opts:['無','紅','紫','橙'] },
+    { k:'G35', l:'澄影碧霄覆蓋率', t:'num', step:0.05 },
+    { k:'G36', l:'輔助絕技', t:'select', opts:['長歌獻君','星火滿天','花縈淩波','無'] },
+    { k:'G37', l:'木憐青·青蕊佩羽', t:'select', opts:['無','普通','英雄'] },
+    { k:'G38', l:'幻海蜃·定潮安瀾鏈', t:'select', opts:['無','有'] },
+    { k:'G39', l:'碧雲問笛', t:'select', opts:['化境及以上','無'] },
+    { k:'G40', l:'碧雲問笛覆蓋率', t:'num', step:0.01 },
+    { k:'G41', l:'幽燭侍者·禱語戒', t:'select', opts:['無','有'] },
+    { k:'G42', l:'心眼(隊友)', t:'select', opts:['無','有'] },
+    { k:'G43', l:'開山拳·戰天下', t:'select', opts:['無','有'] },
+    { k:'G44', l:'倚嶽擎虹', t:'select', opts:['無','紅','紫','橙'] },
+    { k:'G46', l:'化麟·狂瀾', t:'select', opts:['無','有'] },
+    { k:'G47', l:'化麟覆蓋率', t:'num', step:0.01 },
+    { k:'G48', l:'士氣等級', t:'select', opts:['0級','1級','2級','3級','4級','5級','6級','7級','8級','9級','10級'] },
+    { k:'G49', l:'同心·龍吟', t:'select', opts:['1個','2個','3個','4+'] },
+    { k:'G50', l:'同心·玄機', t:'select', opts:['1個','2個','3個','4+'] },
+    { k:'G51', l:'同心·碎夢', t:'select', opts:['1個','2個','3個','4+'] },
+    { k:'G52', l:'同心·神相', t:'select', opts:['1個','2個','3個','4+'] }
   ];
   renderFormGrid('buffInputs', buffDefs);
 
   // Adv inputs
   renderFormGrid('advInputs', [
     { k:'G55', l:'流派技能占比 (%)', t:'num', step:0.1 },
-    { k:'G56', l:'标签技能占比 (%)', t:'num', step:0.1 },
-    { k:'C70', l:'单元素转化率', t:'num', step:0.001 },
+    { k:'G56', l:'標籤技能占比 (%)', t:'num', step:0.1 },
+    { k:'C70', l:'單元素轉化率', t:'num', step:0.001 },
     { k:'C71', l:'周天·火占比 (%)', t:'num', step:0.1 },
-    { k:'C72', l:'照罪赦渊占比 (%)', t:'num', step:0.1 },
+    { k:'C72', l:'照罪赦淵占比 (%)', t:'num', step:0.1 },
     { k:'C73', l:'青刃掠森占比 (%)', t:'num', step:0.1 },
-    { k:'C75', l:'项链是否技能打造', t:'select', opts:['是','否'] },
-    { k:'C76', l:'项链技能打造占比 (%)', t:'num', step:1 },
-    { k:'C77', l:'项链增伤比例', t:'select', opts:[0.01,0.02,0.03,0.04,0.05], labels:['1%','2%','3%','4%','5%'] },
-    { k:'C78', l:'攻速折算权重', t:'num', step:0.05 },
-    { k:'C79', l:'战斗时长 (s)', t:'num' },
-    { k:'C80', l:'盈济平均层数', t:'select', opts:[1,2,2.5,3] },
-    { k:'C82', l:'烈焰枪覆盖率 (%)', t:'num', step:1 },
-    { k:'C83', l:'麟佑护盾覆盖率 (%)', t:'num', step:1 },
-    { k:'C84', l:'职业专属状态覆盖率 (%)', t:'num', step:1 },
-    { k:'C85', l:'破雾穿云覆盖率 (%)', t:'num', step:1 },
-    { k:'C86', l:'破霄摧星覆盖率 (%)', t:'num', step:0.1 },
-    { k:'C87', l:'汲川覆盖率 (%)', t:'num', step:1 },
-    { k:'C88', l:'金周天覆盖率 (%)', t:'num', step:1 },
-    { k:'C89', l:'掠时纹覆盖率 (%)', t:'num', step:1 },
-    { k:'C90', l:'啸凌云覆盖率 (%)', t:'num', step:1 },
-    { k:'C91', l:'狩穹覆盖率 (%)', t:'num', step:0.1 },
-    { k:'AI61', l:'普攻占比 (%)', t:'num', step:0.1 },
-    { k:'AI62', l:'百家技能', t:'select', opts:['以下都没有','善恶断·伶音','打虎一式'] }
+    { k:'C75', l:'項鍊是否技能打造', t:'select', opts:['是','否'] },
+    { k:'C76', l:'項鍊技能打造占比 (%)', t:'num', step:1 },
+    { k:'C77', l:'項鍊增傷比例', t:'select', opts:[0.01,0.02,0.03,0.04,0.05], labels:['1%','2%','3%','4%','5%'] },
+    { k:'C78', l:'攻速折算權重', t:'num', step:0.05 },
+    { k:'C79', l:'戰鬥時長 (s)', t:'num' },
+    { k:'C80', l:'盈濟平均層數', t:'select', opts:[1,2,2.5,3] },
+    { k:'C82', l:'烈焰槍覆蓋率 (%)', t:'num', step:1 },
+    { k:'C83', l:'麟佑護盾覆蓋率 (%)', t:'num', step:1 },
+    { k:'C84', l:'職業專屬狀態覆蓋率 (%)', t:'num', step:1 },
+    { k:'C85', l:'破霧穿雲覆蓋率 (%)', t:'num', step:1 },
+    { k:'C86', l:'破霄摧星覆蓋率 (%)', t:'num', step:0.1 },
+    { k:'C87', l:'汲川覆蓋率 (%)', t:'num', step:1 },
+    { k:'C88', l:'金周天覆蓋率 (%)', t:'num', step:1 },
+    { k:'C89', l:'掠時紋覆蓋率 (%)', t:'num', step:1 },
+    { k:'C90', l:'嘯淩雲覆蓋率 (%)', t:'num', step:1 },
+    { k:'C91', l:'狩穹覆蓋率 (%)', t:'num', step:0.1 },
+    { k:'AI61', l:'普攻佔比 (%)', t:'num', step:0.1 },
+    { k:'AI62', l:'百家技能', t:'select', opts:['以下都沒有','善惡斷·伶音','打虎一式'] }
   ]);
 
   renderFormGrid('hardcoreInputs', [
-    { k:'C92', l:'技强乘区硬核计算', t:'select', opts:['开启','关闭'] },
-    { k:'C93', l:'流派爆发/核心标签 (%)', t:'num', step:0.1 },
-    { k:'C94', l:'流派其他标签 (%)', t:'num', step:0.1 },
-    { k:'C95', l:'流派无标签 (%)', t:'num', step:0.1 },
-    { k:'C96', l:'非流派爆发/核心标签 (%)', t:'num', step:0.1 },
-    { k:'C97', l:'非流派其他标签 (%)', t:'num', step:0.1 },
-    { k:'C98', l:'非流派无标签 (%)', t:'num', step:0.1 }
+    { k:'C92', l:'技強乘區硬核計算', t:'select', opts:['開啟','關閉'] },
+    { k:'C93', l:'流派爆發/核心標籤 (%)', t:'num', step:0.1 },
+    { k:'C94', l:'流派其他標籤 (%)', t:'num', step:0.1 },
+    { k:'C95', l:'流派無標籤 (%)', t:'num', step:0.1 },
+    { k:'C96', l:'非流派爆發/核心標籤 (%)', t:'num', step:0.1 },
+    { k:'C97', l:'非流派其他標籤 (%)', t:'num', step:0.1 },
+    { k:'C98', l:'非流派無標籤 (%)', t:'num', step:0.1 }
   ]);
 
   renderEquipTab();
@@ -1439,18 +1439,18 @@ function onFieldChange(k, val, type) {
 
 function renderEquipTab() {
   renderFormGrid('equipCommonInputs', [
-    { k:'P55', l:'原套路宠物(碧叶珏)', t:'select', opts:['猫咪','福宝宝','其他'] },
-    { k:'V55', l:'新套路宠物(碧叶珏)', t:'select', opts:['猫咪','福宝宝','其他'] },
-    { k:'P56', l:'原套路圣巫倾向', t:'select', opts:['忽视倾向','破防倾向'] },
-    { k:'V56', l:'新套路圣巫倾向', t:'select', opts:['忽视倾向','破防倾向'] },
-    { k:'S55', l:'鲸海望归会心', t:'num' },
-    { k:'S56', l:'戒环占比 (%)', t:'num', step:0.1 },
-    { k:'S57', l:'羽翼斩占比 (%)', t:'num', step:0.1 },
-    { k:'S58', l:'团本独珍收集度', t:'select', opts:[1,2,3,4,5,6,7] }
+    { k:'P55', l:'原套路寵物(碧葉玨)', t:'select', opts:['貓咪','福寶寶','其他'] },
+    { k:'V55', l:'新套路寵物(碧葉玨)', t:'select', opts:['貓咪','福寶寶','其他'] },
+    { k:'P56', l:'原套路聖巫傾向', t:'select', opts:['忽視傾向','破防傾向'] },
+    { k:'V56', l:'新套路聖巫傾向', t:'select', opts:['忽視傾向','破防傾向'] },
+    { k:'S55', l:'鯨海望歸會心', t:'num' },
+    { k:'S56', l:'戒環占比 (%)', t:'num', step:0.1 },
+    { k:'S57', l:'羽翼斬占比 (%)', t:'num', step:0.1 },
+    { k:'S58', l:'團本獨珍收集度', t:'select', opts:[1,2,3,4,5,6,7] }
   ]);
 
   document.getElementById('equipCompareTable').innerHTML = `
-    <thead><tr><th>部位</th><th>原面板穿搭</th><th>新套路穿搭</th><th>状态</th></tr></thead>
+    <thead><tr><th>部位</th><th>原面板穿搭</th><th>新套路穿搭</th><th>狀態</th></tr></thead>
     <tbody>
       ${EQUIP_SLOTS.map(sl => {
         const diff = S.oldEquip[sl.key] !== S.newEquip[sl.key];
@@ -1462,29 +1462,29 @@ function renderEquipTab() {
           <td><select style="width:185px" onchange="S.newEquip['${sl.key}']=this.value;renderEquipTab();recalc()">
             ${sl.opts.map(o=>`<option ${S.newEquip[sl.key]===o?'selected':''}>${o}</option>`).join('')}
           </select></td>
-          <td class="${diff?'gold':''}">${diff?'有变动':'无变动'}</td>
+          <td class="${diff?'gold':''}">${diff?'有變動':'無變動'}</td>
         </tr>`;
       }).join('')}
-      <tr><td>四件套</td><td id="oSet4Cell">-</td><td id="nSet4Cell">-</td><td>自动识别</td></tr>
-      <tr><td>防具二件套</td><td id="oSet2Cell">-</td><td id="nSet2Cell">-</td><td>自动识别</td></tr>
-      <tr><td>首饰二件套</td><td id="oAcc2Cell">-</td><td id="nAcc2Cell">-</td><td>自动识别</td></tr>
+      <tr><td>四件套</td><td id="oSet4Cell">-</td><td id="nSet4Cell">-</td><td>自動識別</td></tr>
+      <tr><td>防具二件套</td><td id="oSet2Cell">-</td><td id="nSet2Cell">-</td><td>自動識別</td></tr>
+      <tr><td>首飾二件套</td><td id="oAcc2Cell">-</td><td id="nAcc2Cell">-</td><td>自動識別</td></tr>
     </tbody>
   `;
 
   const extraKeys = [
-    ['atk','攻击'],['kz','克制'],['el','元素'],['pf','破防'],['hs','忽视'],
-    ['mz','命中'],['hx','会心'],['hsDmg','会伤(%)'],['jq','技强(%)'],['kzp','克制%(%)']
+    ['atk','攻擊'],['kz','克制'],['el','元素'],['pf','破防'],['hs','忽視'],
+    ['mz','命中'],['hx','會心'],['hsDmg','會傷(%)'],['jq','技強(%)'],['kzp','克制%(%)']
   ];
   document.getElementById('equipForgingDiffTable').innerHTML = `
-    <thead><tr><th>项目</th><th>原套路数值</th><th>新套路数值</th></tr></thead>
+    <thead><tr><th>項目</th><th>原套路數值</th><th>新套路數值</th></tr></thead>
     <tbody>
       <tr><td>武器打造·最大攻</td><td><input type="number" value="${S.oldFStat.wMax}" oninput="S.oldFStat.wMax=+this.value||0;recalc()"></td><td><input type="number" value="${S.newFStat.wMax}" oninput="S.newFStat.wMax=+this.value||0;recalc()"></td></tr>
       <tr><td>武器打造·最小攻</td><td><input type="number" value="${S.oldFStat.wMin}" oninput="S.oldFStat.wMin=+this.value||0;recalc()"></td><td><input type="number" value="${S.newFStat.wMin}" oninput="S.newFStat.wMin=+this.value||0;recalc()"></td></tr>
       <tr><td>武器打造·元素攻</td><td><input type="number" value="${S.oldFStat.wEl}" oninput="S.oldFStat.wEl=+this.value||0;recalc()"></td><td><input type="number" value="${S.newFStat.wEl}" oninput="S.newFStat.wEl=+this.value||0;recalc()"></td></tr>
-      <tr><td>项链打造·最大攻</td><td><input type="number" value="${S.oldFStat.nMax}" oninput="S.oldFStat.nMax=+this.value||0;recalc()"></td><td><input type="number" value="${S.newFStat.nMax}" oninput="S.newFStat.nMax=+this.value||0;recalc()"></td></tr>
-      <tr><td>项链打造·最小攻</td><td><input type="number" value="${S.oldFStat.nMin}" oninput="S.oldFStat.nMin=+this.value||0;recalc()"></td><td><input type="number" value="${S.newFStat.nMin}" oninput="S.newFStat.nMin=+this.value||0;recalc()"></td></tr>
+      <tr><td>項鍊打造·最大攻</td><td><input type="number" value="${S.oldFStat.nMax}" oninput="S.oldFStat.nMax=+this.value||0;recalc()"></td><td><input type="number" value="${S.newFStat.nMax}" oninput="S.newFStat.nMax=+this.value||0;recalc()"></td></tr>
+      <tr><td>項鍊打造·最小攻</td><td><input type="number" value="${S.oldFStat.nMin}" oninput="S.oldFStat.nMin=+this.value||0;recalc()"></td><td><input type="number" value="${S.newFStat.nMin}" oninput="S.newFStat.nMin=+this.value||0;recalc()"></td></tr>
       ${extraKeys.map(([k,lbl])=>`
-        <tr><td>其他变化·${lbl}</td>
+        <tr><td>其他變化·${lbl}</td>
           <td><input type="number" value="${S.oldExtra[k]}" oninput="S.oldExtra['${k}']=+this.value||0;recalc()"></td>
           <td><input type="number" value="${S.newExtra[k]}" oninput="S.newExtra['${k}']=+this.value||0;recalc()"></td>
         </tr>`).join('')}
@@ -1493,15 +1493,15 @@ function renderEquipTab() {
 }
 
 function renderNgBuildTab() {
-  const subOpts = ['无','攻击','力量','气海','身法','命中','会心','大小攻','首领克制','全元素攻击','元素-碧血营','元素-白帝城','元素-药王谷','元素-谪仙岛','元素-潮生宫','破防','根骨','耐力'];
+  const subOpts = ['無','攻擊','力量','氣海','身法','命中','會心','大小攻','首領克制','全元素攻擊','元素-碧血營','元素-白帝城','元素-藥王穀','元素-謫仙島','元素-潮生宮','破防','根骨','耐力'];
   document.getElementById('customNgCards').innerHTML = S.customNgs.map((c, idx) => {
     const isLast = idx === 6;
     return `<div class="ng-card">
       <div class="row"><input style="width:100%;text-align:left;font-weight:700" value="${c.name}" oninput="S.customNgs[${idx}].name=this.value"></div>
       ${isLast
-        ? `<div class="row"><span>自定义特性(%)</span><input type="number" step="0.1" value="${c.customTrait}" oninput="S.customNgs[${idx}].customTrait=+this.value||0;recalc()"></div>`
+        ? `<div class="row"><span>自訂特性(%)</span><input type="number" step="0.1" value="${c.customTrait}" oninput="S.customNgs[${idx}].customTrait=+this.value||0;recalc()"></div>`
         : `<div class="row"><span>特性</span><select onchange="S.customNgs[${idx}].trait=this.value;recalc()">${NG_LIST.map(n=>`<option ${c.trait===n?'selected':''}>${n}</option>`).join('')}</select></div>
-           <div class="row"><span>品质</span><select onchange="S.customNgs[${idx}].q=this.value;recalc()"><option ${c.q==='普通'?'selected':''}>普通</option><option ${c.q==='灵韵'?'selected':''}>灵韵</option></select></div>`
+           <div class="row"><span>品質</span><select onchange="S.customNgs[${idx}].q=this.value;recalc()"><option ${c.q==='普通'?'selected':''}>普通</option><option ${c.q==='靈韻'?'selected':''}>靈韻</option></select></div>`
       }
       ${c.stats.map((stRow, sIdx) => `
         <div class="row">
@@ -1510,9 +1510,9 @@ function renderNgBuildTab() {
           </select>
           <input type="number" style="width:72px" value="${stRow[1]}" oninput="S.customNgs[${idx}].stats[${sIdx}][1]=+this.value||0;recalc()">
         </div>`).join('')}
-      <div class="row"><span>状态</span><select onchange="S.customNgs[${idx}].eq=this.value;recalc()"><option ${c.eq==='未装配'?'selected':''}>未装配</option><option ${c.eq==='已装配'?'selected':''}>已装配</option></select></div>
+      <div class="row"><span>狀態</span><select onchange="S.customNgs[${idx}].eq=this.value;recalc()"><option ${c.eq==='未裝配'?'selected':''}>未裝配</option><option ${c.eq==='已裝配'?'selected':''}>已裝配</option></select></div>
       <div class="row" style="border-top:1px solid var(--border);padding-top:5px;margin-top:5px">
-        <span class="gold">总收益</span><strong id="cngYield_${idx}" class="gold">0.00%</strong>
+        <span class="gold">總收益</span><strong id="cngYield_${idx}" class="gold">0.00%</strong>
       </div>
     </div>`;
   }).join('');
@@ -1520,8 +1520,8 @@ function renderNgBuildTab() {
   const renderSetSide = (key, title) => {
     const obj = S[key];
     const statFields = [
-      ['gg','根骨'],['main','力量/气海'],['sf','身法'],['nl','耐力'],['mz','命中'],['pf','破防'],
-      ['hx','会心'],['bel','本命元素'],['qel','全元素攻击'],['maxA','最大攻击'],['minA','最小攻击'],['atk','攻击'],['sk','首领克制']
+      ['gg','根骨'],['main','力量/氣海'],['sf','身法'],['nl','耐力'],['mz','命中'],['pf','破防'],
+      ['hx','會心'],['bel','本命元素'],['qel','全元素攻擊'],['maxA','最大攻擊'],['minA','最小攻擊'],['atk','攻擊'],['sk','首領克制']
     ];
     return `<div style="background:#162033;padding:10px;border-radius:8px;border:1px solid var(--border)">
       <h3>${title}</h3>
@@ -1530,7 +1530,7 @@ function renderNgBuildTab() {
           <label>特性 ${i+1}</label>
           <div class="dual-input">
             <select onchange="S.${key}.traits[${i}][0]=this.value;recalc()">${NG_LIST.map(n=>`<option ${tr[0]===n?'selected':''}>${n}</option>`).join('')}</select>
-            <select onchange="S.${key}.traits[${i}][1]=this.value;recalc()"><option ${tr[1]==='普通'?'selected':''}>普通</option><option ${tr[1]==='灵韵'?'selected':''}>灵韵</option></select>
+            <select onchange="S.${key}.traits[${i}][1]=this.value;recalc()"><option ${tr[1]==='普通'?'selected':''}>普通</option><option ${tr[1]==='靈韻'?'selected':''}>靈韻</option></select>
           </div>
         </div>`).join('')}
       <div class="form-grid" style="margin-top:8px">
@@ -1540,7 +1540,7 @@ function renderNgBuildTab() {
       </div>
     </div>`;
   };
-  document.getElementById('ngSetCompareContainer').innerHTML = renderSetSide('oldNgSet', '原内功组合（输入面板时对应）') + renderSetSide('newNgSet', '新内功组合');
+  document.getElementById('ngSetCompareContainer').innerHTML = renderSetSide('oldNgSet', '原內功組合（輸入面板時對應）') + renderSetSide('newNgSet', '新內功組合');
 }
 
 function recalc() {
@@ -1549,19 +1549,19 @@ function recalc() {
 
   // KPI Bar
   document.getElementById('kpiBar').innerHTML = `
-    <div class="kpi"><div class="label">防御穿透率 (K8)</div><div class="val">${fmtPct(r.K8)}</div></div>
+    <div class="kpi"><div class="label">防禦穿透率 (K8)</div><div class="val">${fmtPct(r.K8)}</div></div>
     <div class="kpi"><div class="label">元素穿透率 (K9)</div><div class="val">${fmtPct(r.K9)}</div></div>
-    <div class="kpi"><div class="label">实战会心率 (K10)</div><div class="val">${fmtPct(r.K10)}</div></div>
-    <div class="kpi"><div class="label">实战命中率 (K11)</div><div class="val">${fmtPct(r.K11)}</div></div>
-    <div class="kpi"><div class="label">元素伤害占比 (K12)</div><div class="val">${fmtPct(r.K12)}</div></div>
-    <div class="kpi highlight"><div class="label">100%倍率期望伤害 (K13)</div><div class="val">${r.K13.toFixed(1)}</div></div>
-    <div class="kpi"><div class="label">站街满命中需命中 (K14)</div><div class="val">${Math.round(r.K14)}</div></div>
-    <div class="kpi"><div class="label">站街满穿透需忽视 (K15)</div><div class="val">${Math.round(r.K15)}</div></div>
+    <div class="kpi"><div class="label">實戰會心率 (K10)</div><div class="val">${fmtPct(r.K10)}</div></div>
+    <div class="kpi"><div class="label">實戰命中率 (K11)</div><div class="val">${fmtPct(r.K11)}</div></div>
+    <div class="kpi"><div class="label">元素傷害占比 (K12)</div><div class="val">${fmtPct(r.K12)}</div></div>
+    <div class="kpi highlight"><div class="label">100%倍率期望傷害 (K13)</div><div class="val">${r.K13.toFixed(1)}</div></div>
+    <div class="kpi"><div class="label">站街滿命中需命中 (K14)</div><div class="val">${Math.round(r.K14)}</div></div>
+    <div class="kpi"><div class="label">站街滿穿透需忽視 (K15)</div><div class="val">${Math.round(r.K15)}</div></div>
   `;
 
   // NG Yield Table
   document.getElementById('ngYieldTable').innerHTML = `
-    <thead><tr><th>常用内功</th><th>普通收益</th><th>灵韵收益</th></tr></thead>
+    <thead><tr><th>常用內功</th><th>普通收益</th><th>靈韻收益</th></tr></thead>
     <tbody>${r.ngYields.map(x=>`<tr><td class="left">${x.name}</td><td class="pos">${fmtPct(x.p)}</td><td class="gold">${fmtPct(x.l)}</td></tr>`).join('')}</tbody>
   `;
 
@@ -1577,20 +1577,20 @@ function recalc() {
     return f ? (q === '紫' ? f.wp : f.wo) : 0;
   };
   document.getElementById('customForgingTable').innerHTML = `
-    <thead><tr><th>项目</th>${S.cf.map((_,i)=>`<th>方案${i+1}</th>`).join('')}</tr></thead>
+    <thead><tr><th>項目</th>${S.cf.map((_,i)=>`<th>方案${i+1}</th>`).join('')}</tr></thead>
     <tbody>
-      <tr><td>特技/数值</td>${S.cf.map((c,i)=> i<5
+      <tr><td>特技/數值</td>${S.cf.map((c,i)=> i<5
         ? `<td><select style="width:92px" onchange="S.cf[${i}].name=this.value;recalc()">${WEAPON_FORGINGS.map(w=>`<option ${c.name===w?'selected':''}>${w}</option>`).join('')}</select></td>`
         : `<td><input type="number" step="0.005" style="width:72px" value="${c.custom}" oninput="S.cf[5].custom=+this.value||0;recalc()"></td>`
       ).join('')}</tr>
-      <tr><td>品质</td>${S.cf.map((c,i)=> i<5
+      <tr><td>品質</td>${S.cf.map((c,i)=> i<5
         ? `<td><select style="width:65px" onchange="S.cf[${i}].q=this.value;recalc()"><option ${c.q==='紫'?'selected':''}>紫</option><option ${c.q==='橙'?'selected':''}>橙</option></select></td>`
-        : `<td>自定义</td>`
+        : `<td>自訂</td>`
       ).join('')}</tr>
       <tr><td>最小攻</td>${S.cf.map((c,i)=>`<td><input type="number" style="width:65px" value="${c.min}" oninput="S.cf[${i}].min=+this.value||0;recalc()"></td>`).join('')}</tr>
       <tr><td>最大攻</td>${S.cf.map((c,i)=>`<td><input type="number" style="width:65px" value="${c.max}" oninput="S.cf[${i}].max=+this.value||0;recalc()"></td>`).join('')}</tr>
       <tr><td>元素攻</td>${S.cf.map((c,i)=>`<td><input type="number" style="width:65px" value="${c.el}" oninput="S.cf[${i}].el=+this.value||0;recalc()"></td>`).join('')}</tr>
-      <tr><td>总收益</td>${S.cf.map((c,i)=>{
+      <tr><td>總收益</td>${S.cf.map((c,i)=>{
         const base = i<5 ? findW(c.name, c.q) : (+c.custom);
         const tot = base + r.fnAtk(c.min/2 + c.max/2, 1) + r.fnEl(c.el, 1);
         return `<td class="gold">${fmtPct(tot)}</td>`;
@@ -1600,50 +1600,50 @@ function recalc() {
 
   // Misc & Wuyun table
   const miscRows = [
-    ['武蕴·御敌/枕戈/百战 (250首克)', r.fnKz(250,0)*r.AB23],
-    ['武蕴·绝电 (260攻40属攻)', r.fnAtk(260,0)+r.fnEl(40,0)],
-    ['武蕴·刃影 (165属攻60攻)', r.fnEl(165,0)+r.fnAtk(60,0)],
-    ['武蕴·不动/铁壁 (105会心)', r.fnCrit(105,0)],
-    ['武蕴·御心/祸斗 (165命中)', r.fnHit(165,0)],
-    ['武蕴·化解/归心 (105属攻)', r.fnEl(105,0)],
-    ['武蕴·困斗 (250破防)', r.fnPf(250,0)],
-    ['武蕴·沉舟/护佑 (85忽视)', r.fnHs(85,0)],
-    ['武蕴·矫准/万钧 (70会心)', r.fnCrit(70,0)],
-    ['武蕴·速刃 (170攻击)', r.fnAtk(170,0)],
-    ['杂项·芳心妙愈满阶', (r.fnKz((140+r.C57)*31/35*2,0)*r.AB23+r.fnEl((140+r.C57)*31/35,0))],
-    ['杂项·凤成天锦满阶', r.fnKz((300+3*r.C57)*1.1,0)*r.AB23+r.fnCrit((160+r.C57)*1.1,0)],
-    ['杂项·逐律流华满阶', (r.fnKz(345+r.C57*4,0)*r.AB23+r.fnEl(200+r.C57,0))*1.1],
-    ['杂项·心眼', r.fnCrit(136,0)+r.fnHsDmg(0.069,0)],
-    ['杂项·长歌献君', (r.fnPctAtk(0.1,0)+r.fnPctEl(0.1,0)+0.34*r.C78)*13/50],
-    ['杂项·星火满天', r.fnCritHs(800,0,0.17,0)*12/60 + 0.1*12/60],
-    ['杂项·花萦凌波', (r.fnPf(32*r.C57-454,0)*1.1+r.fnEl(13*r.C57-190,0)*1.1+r.fnPctAtk(0.02,0)+r.fnPctKz(0.07,0)*r.AB23+r.fnPctEl(0.02,0))*20/50]
+    ['武蘊·禦敵/枕戈/百戰 (250首克)', r.fnKz(250,0)*r.AB23],
+    ['武蘊·絕電 (260攻40屬攻)', r.fnAtk(260,0)+r.fnEl(40,0)],
+    ['武蘊·刃影 (165屬攻60攻)', r.fnEl(165,0)+r.fnAtk(60,0)],
+    ['武蘊·不動/鐵壁 (105會心)', r.fnCrit(105,0)],
+    ['武蘊·禦心/禍鬥 (165命中)', r.fnHit(165,0)],
+    ['武蘊·化解/歸心 (105屬攻)', r.fnEl(105,0)],
+    ['武蘊·困鬥 (250破防)', r.fnPf(250,0)],
+    ['武蘊·沉舟/護佑 (85忽視)', r.fnHs(85,0)],
+    ['武蘊·矯准/萬鈞 (70會心)', r.fnCrit(70,0)],
+    ['武蘊·速刃 (170攻擊)', r.fnAtk(170,0)],
+    ['雜項·芳心妙愈滿階', (r.fnKz((140+r.C57)*31/35*2,0)*r.AB23+r.fnEl((140+r.C57)*31/35,0))],
+    ['雜項·鳳成天錦滿階', r.fnKz((300+3*r.C57)*1.1,0)*r.AB23+r.fnCrit((160+r.C57)*1.1,0)],
+    ['雜項·逐律流華滿階', (r.fnKz(345+r.C57*4,0)*r.AB23+r.fnEl(200+r.C57,0))*1.1],
+    ['雜項·心眼', r.fnCrit(136,0)+r.fnHsDmg(0.069,0)],
+    ['雜項·長歌獻君', (r.fnPctAtk(0.1,0)+r.fnPctEl(0.1,0)+0.34*r.C78)*13/50],
+    ['雜項·星火滿天', r.fnCritHs(800,0,0.17,0)*12/60 + 0.1*12/60],
+    ['雜項·花縈淩波', (r.fnPf(32*r.C57-454,0)*1.1+r.fnEl(13*r.C57-190,0)*1.1+r.fnPctAtk(0.02,0)+r.fnPctKz(0.07,0)*r.AB23+r.fnPctEl(0.02,0))*20/50]
   ];
   document.getElementById('miscYieldTable').innerHTML = `
-    <thead><tr><th>节点 / 杂项名称</th><th>等效收益</th></tr></thead>
+    <thead><tr><th>節點 / 雜項名稱</th><th>等效收益</th></tr></thead>
     <tbody>${miscRows.map(([n,v])=>`<tr><td class="left">${n}</td><td class="pos">${fmtPct(v)}</td></tr>`).join('')}</tbody>
   `;
 
   // Single Stat Custom Table (I44:K59)
   const singleDefs = [
-    ['J44','攻击', v=>r.fnAtk(v,0)],
+    ['J44','攻擊', v=>r.fnAtk(v,0)],
     ['J45','克制', v=>r.fnKz(v,0)*r.AB23],
     ['J46','破防', v=>r.fnPf(v,0)],
     ['J47','元素', v=>r.fnEl(v,0)],
-    ['J48','会心', v=>r.fnCrit(v,0)],
+    ['J48','會心', v=>r.fnCrit(v,0)],
     ['J49','命中', v=>r.fnHit(v,0)],
-    ['J50','忽视抗', v=>r.fnHs(v,0)],
+    ['J50','忽視抗', v=>r.fnHs(v,0)],
     ['J51', r.cls.mainAttr, v=>r.fnQh(v)],
     ['J52','身法', v=>r.fnSf(v,0)],
     ['J53','根骨', v=>r.fnGg(v)],
     ['J54','耐力', v=>r.fnNl(v)],
-    ['J55','会心伤害(%)', v=>r.fnHsDmg(v/100,0)],
-    ['J56','攻击%(%)', v=>r.fnPctAtk(v/100,0)],
+    ['J55','會心傷害(%)', v=>r.fnHsDmg(v/100,0)],
+    ['J56','攻擊%(%)', v=>r.fnPctAtk(v/100,0)],
     ['J57','克制%(%)', v=>(v/100)/r.Y35],
-    ['J58','全技强%(%)', v=>r.fnAllSk(v/100,0)],
-    ['J59','流派技强%(%)', v=>r.fnClsSk(v/100,0)]
+    ['J58','全技強%(%)', v=>r.fnAllSk(v/100,0)],
+    ['J59','流派技強%(%)', v=>r.fnClsSk(v/100,0)]
   ];
   document.getElementById('singleStatTable').innerHTML = `
-    <thead><tr><th>属性</th><th>输入值</th><th>收益</th></tr></thead>
+    <thead><tr><th>屬性</th><th>輸入值</th><th>收益</th></tr></thead>
     <tbody>${singleDefs.map(([k,lbl,fn])=>`
       <tr><td class="left">${lbl}</td>
         <td><input type="number" step="0.1" style="width:75px" value="${S[k]}" oninput="S['${k}']=+this.value||0;recalc()"></td>
@@ -1654,8 +1654,8 @@ function recalc() {
 
   // Multi-stat inputs J62:J69
   const multiDefs = [
-    ['J62','攻击'],['J63','克制'],['J64','破防'],['J65','元素'],
-    ['J66','会心'],['J67','命中'],['J68','忽视抗'],['J69','会心伤害(%)']
+    ['J62','攻擊'],['J63','克制'],['J64','破防'],['J65','元素'],
+    ['J66','會心'],['J67','命中'],['J68','忽視抗'],['J69','會心傷害(%)']
   ];
   document.getElementById('multiStatInputs').innerHTML = multiDefs.map(([k,lbl])=>`
     <div class="form-row" style="margin-bottom:4px">
@@ -1667,21 +1667,21 @@ function recalc() {
 
   // Substat reference table (R8:V31)
   const subRows = [
-    { key:'atk',  lbl:'攻击',     fn: v=>r.fnAtk(v,0) },
+    { key:'atk',  lbl:'攻擊',     fn: v=>r.fnAtk(v,0) },
     { key:'main', lbl:r.cls.mainAttr, fn: v=>r.fnQh(v) },
     { key:'sf',   lbl:'身法',     fn: v=>r.fnSf(v,0) },
     { key:'mz',   lbl:'命中',     fn: v=>r.fnHit(v,0) },
-    { key:'hx',   lbl:'会心',     fn: v=>r.fnCrit(v,0) },
+    { key:'hx',   lbl:'會心',     fn: v=>r.fnCrit(v,0) },
     { key:'dx',   lbl:'大小攻',   fn: v=>r.fnAtk(v/2,0) },
-    { key:'sk',   lbl:'首领克制', fn: v=>r.fnKz(v,0)*r.AB23 },
-    { key:'qel',  lbl:'全元素攻击', fn: v=>r.fnEl(v,0) },
+    { key:'sk',   lbl:'首領克制', fn: v=>r.fnKz(v,0)*r.AB23 },
+    { key:'qel',  lbl:'全元素攻擊', fn: v=>r.fnEl(v,0) },
     { key:'bel',  lbl:r.cls.elem, fn: v=>r.C70*r.fnEl(v,0) },
     { key:'pf',   lbl:'破防',     fn: v=>r.fnPf(v,0) },
     { key:'gg',   lbl:'根骨',     fn: v=>r.fnGg(v) },
     { key:'nl',   lbl:'耐力',     fn: v=>r.fnNl(v) }
   ];
   document.getElementById('substatRefTable').innerHTML = `
-    <thead><tr><th>词条名称</th><th>1词条数值 / 收益</th><th>2词条数值 / 收益</th><th>3词条数值 / 收益</th><th>4词条数值 / 收益</th></tr></thead>
+    <thead><tr><th>詞條名稱</th><th>1詞條數值 / 收益</th><th>2詞條數值 / 收益</th><th>3詞條數值 / 收益</th><th>4詞條數值 / 收益</th></tr></thead>
     <tbody>${subRows.map(sr=>`<tr>
       <td class="left">${sr.lbl}</td>
       ${[0,1,2,3].map(idx=>`<td>
@@ -1697,12 +1697,12 @@ function recalc() {
   document.getElementById('nSet4Cell').textContent = r.equipRes.nSet4 + '防具四件套';
   document.getElementById('oSet2Cell').textContent = r.equipRes.oSet2 + '防具二件套';
   document.getElementById('nSet2Cell').textContent = r.equipRes.nSet2 + '防具二件套';
-  document.getElementById('oAcc2Cell').textContent = r.equipRes.oAcc2 + '首饰二件套';
-  document.getElementById('nAcc2Cell').textContent = r.equipRes.nAcc2 + '首饰二件套';
+  document.getElementById('oAcc2Cell').textContent = r.equipRes.oAcc2 + '首飾二件套';
+  document.getElementById('nAcc2Cell').textContent = r.equipRes.nAcc2 + '首飾二件套';
 
   const d = r.equipRes.deltas;
   document.getElementById('equipDeltaTable').innerHTML = `
-    <thead><tr><th>攻击</th><th>克制</th><th>破防</th><th>元素攻</th><th>忽视</th><th>会心</th><th>命中</th><th>克制%</th><th>会伤%</th></tr></thead>
+    <thead><tr><th>攻擊</th><th>克制</th><th>破防</th><th>元素攻</th><th>忽視</th><th>會心</th><th>命中</th><th>克制%</th><th>會傷%</th></tr></thead>
     <tbody><tr>
       <td>${d.N88.toFixed(1)}</td><td>${d.O88.toFixed(1)}</td><td>${d.P88.toFixed(1)}</td>
       <td>${d.Q88.toFixed(1)}</td><td>${d.R88.toFixed(1)}</td><td>${d.S88.toFixed(1)}</td>
@@ -1713,18 +1713,18 @@ function recalc() {
   // 7 Custom NGs
   const findNg = (name, q) => {
     const f = r.ngYields.find(x => x.name === name);
-    return f ? (q === '灵韵' ? f.l : f.p) : 0;
+    return f ? (q === '靈韻' ? f.l : f.p) : 0;
   };
   S.customNgs.forEach((c, idx) => {
     const base = idx === 6 ? (+c.customTrait)/100 : findNg(c.trait, c.q);
     const sumS = label => c.stats.filter(x=>x[0]===label).reduce((a,b)=>a+(+b[1]||0),0);
-    const eqFlag = c.eq === '已装配' ? 1 : 0;
+    const eqFlag = c.eq === '已裝配' ? 1 : 0;
     const tot = base
-      + r.fnAtk(sumS('攻击') + 0.5*sumS('大小攻') + 14/3*sumS(r.cls.mainAttr) + 1.65*r.AK39*sumS('根骨') + 1.65*r.AK41*sumS('耐力'), 0)
+      + r.fnAtk(sumS('攻擊') + 0.5*sumS('大小攻') + 14/3*sumS(r.cls.mainAttr) + 1.65*r.AK39*sumS('根骨') + 1.65*r.AK41*sumS('耐力'), 0)
       + r.fnHit(sumS('命中') + 0.83*(1+r.AK37)*sumS('身法'), eqFlag)
-      + r.fnKz(sumS('首领克制'), 0)*r.AB23
-      + r.fnEl(sumS('全元素攻击') + r.C70*sumS(r.cls.elem) + 1.07*r.AK36*sumS('身法'), 0)
-      + r.fnCrit(sumS('会心') + (1.6+0.6*r.AK38)*sumS('身法'), eqFlag)
+      + r.fnKz(sumS('首領克制'), 0)*r.AB23
+      + r.fnEl(sumS('全元素攻擊') + r.C70*sumS(r.cls.elem) + 1.07*r.AK36*sumS('身法'), 0)
+      + r.fnCrit(sumS('會心') + (1.6+0.6*r.AK38)*sumS('身法'), eqFlag)
       + r.fnPf(sumS('破防') + 2*sumS(r.cls.mainAttr) + 2*r.AK40*sumS('根骨'), eqFlag);
     const el = document.getElementById(`cngYield_${idx}`);
     if (el) el.textContent = fmtPct(tot);
@@ -1751,15 +1751,15 @@ function recalc() {
 
   // Debug pool table
   document.getElementById('debugPoolTable').innerHTML = `
-    <thead><tr><th>乘区名称</th><th>实时数值</th><th>乘区名称</th><th>实时数值</th></tr></thead>
+    <thead><tr><th>乘區名稱</th><th>即時數值</th><th>乘區名稱</th><th>即時數值</th></tr></thead>
     <tbody>
-      <tr><td>最终攻击% (Y5)</td><td>${fmtPct(r.Y5)}</td><td>面板攻击% (Y6)</td><td>${fmtPct(r.Y6)}</td></tr>
-      <tr><td>最终属攻% (Y15)</td><td>${fmtPct(r.Y15)}</td><td>面板属攻% (Y16)</td><td>${fmtPct(r.Y16)}</td></tr>
-      <tr><td>最终克制 (Y8)</td><td>${r.Y8.toFixed(1)}</td><td>最终克制% (Y35)</td><td>${fmtPct(r.Y35)}</td></tr>
-      <tr><td>内外攻增伤 (Y13)</td><td>${fmtPct(r.Y13)}</td><td>元素增伤 (Y12)</td><td>${fmtPct(r.Y12)}</td></tr>
-      <tr><td>额外会伤 (Y7)</td><td>${fmtPct(r.Y7)}</td><td>命中会心期望 (Y33)</td><td>${r.Y33.toFixed(4)}</td></tr>
-      <tr><td>内外功区 (Y30)</td><td>${r.Y30.toFixed(1)}</td><td>元素区 (Y31)</td><td>${r.Y31.toFixed(1)}</td></tr>
-      <tr><td>总基础池 (Y32)</td><td>${r.Y32.toFixed(1)}</td><td>总技强% (Y34)</td><td>${fmtPct(r.Y34)}</td></tr>
+      <tr><td>最終攻擊% (Y5)</td><td>${fmtPct(r.Y5)}</td><td>面板攻擊% (Y6)</td><td>${fmtPct(r.Y6)}</td></tr>
+      <tr><td>最終屬攻% (Y15)</td><td>${fmtPct(r.Y15)}</td><td>面板屬攻% (Y16)</td><td>${fmtPct(r.Y16)}</td></tr>
+      <tr><td>最終克制 (Y8)</td><td>${r.Y8.toFixed(1)}</td><td>最終克制% (Y35)</td><td>${fmtPct(r.Y35)}</td></tr>
+      <tr><td>內外攻增傷 (Y13)</td><td>${fmtPct(r.Y13)}</td><td>元素增傷 (Y12)</td><td>${fmtPct(r.Y12)}</td></tr>
+      <tr><td>額外會傷 (Y7)</td><td>${fmtPct(r.Y7)}</td><td>命中會心期望 (Y33)</td><td>${r.Y33.toFixed(4)}</td></tr>
+      <tr><td>內外功區 (Y30)</td><td>${r.Y30.toFixed(1)}</td><td>元素區 (Y31)</td><td>${r.Y31.toFixed(1)}</td></tr>
+      <tr><td>總基礎池 (Y32)</td><td>${r.Y32.toFixed(1)}</td><td>總技強% (Y34)</td><td>${fmtPct(r.Y34)}</td></tr>
     </tbody>
   `;
 }
@@ -1786,7 +1786,7 @@ function importConfig() {
         S = Object.assign(structuredClone(DEFAULT_STATE), JSON.parse(reader.result));
         renderAll();
       } catch (err) {
-        alert('JSON 格式错误：' + err.message);
+        alert('JSON 格式錯誤：' + err.message);
       }
     };
     reader.readAsText(file);
@@ -1795,7 +1795,7 @@ function importConfig() {
 }
 
 function resetDefault() {
-  if (!confirm('确认恢复为 V4.1.0.4 默认面板与配置？')) return;
+  if (!confirm('確認恢復為 V4.1.0.4 預設面板與配置？')) return;
   S = structuredClone(DEFAULT_STATE);
   renderAll();
 }
