@@ -222,7 +222,7 @@
   }
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(195px, calc((100% - 41px) / 5)), 1fr));
     gap: 6px 10px;
   }
   .form-row {
@@ -1489,37 +1489,63 @@ function renderAll() {
   ];
   renderFormGrid('customBossInputs', bossDefs);
 
-  const buildDefs = [
-    { k:'C30', l:'占比最多標籤', t:'select', opts:['爆發','持續','群體','單體'] },
-    { k:'B31', l:'武器打造', t:'select', opts:WEAPON_FORGINGS },
-    { k:'C31', l:'武器打造品質', t:'select', opts:['紅','紫','橙'] },
-    { k:'B32', l:'鞋子打造', t:'select', opts:SHOE_FORGINGS },
-    { k:'C32', l:'鞋子打造品質', t:'select', opts:['紅','紫','橙'] },
-    { k:'C33', l:'潛學大特質1', t:'select', opts:['神相','龍吟','玄機','潮光','滄瀾','無'] },
-    { k:'C34', l:'潛學大特質2', t:'select', opts:['神相','龍吟','玄機','潮光','滄瀾','無'] },
-    { k:'C35', l:'小特質 1', t:'select', opts:SMALL_TRAITS },
-    { k:'B36', l:'小特質 2', t:'select', opts:SMALL_TRAITS },
-    { k:'C36', l:'小特質 3', t:'select', opts:SMALL_TRAITS },
-    { k:'B37', l:'小特質 4', t:'select', opts:SMALL_TRAITS },
-    { k:'C37', l:'小特質 5', t:'select', opts:SMALL_TRAITS },
-    { k:'B38', l:'小特質 6', t:'select', opts:SMALL_TRAITS },
-    { k:'C38', l:'小特質 7', t:'select', opts:SMALL_TRAITS },
-    { k:'C39', l:'金周天', t:'select', opts:['無','一金','二金','三金'] },
-    { k:'C40', l:'火周天', t:'select', opts:['無','三火'] },
-    { k:'C41', l:'木周天', t:'select', opts:['無','一木','二木','三木'] },
-    { k:'B48', l:'群俠技能', t:'select', opts:['以下都不用','濯塵斬浪','潮傾浪野','尺斷驚濤','雲影濯香'] },
-    { k:'C48', l:'群俠等階', t:'select', opts:['初傳','進階','化境','登峰','絕塵','淩雲'] },
-    { k:'B49', l:'絕技技能', t:'select', opts:['其他絕技','鋒徹寒淵','百步飛劍','流風千刃','燼海焚蓮'] },
-    { k:'C49', l:'絕技等階', t:'select', opts:['初傳','進階','化境','登峰','絕塵','淩雲'] },
-    { k:'C50', l:'職業技能1', t:'select', opts:['無','有'] },
-    { k:'C51', l:'職業技能2', t:'select', opts:['無','有'] },
-    { k:'C56', l:'江湖門派', t:'select', opts:['相思門','宅宅門','其他'] },
-    { k:'C57', l:'技能等級', t:'num' },
-    { k:'C58', l:'橙武裝等', t:'select', opts:['無','125','127','129','131','133','135'] },
-    { k:'C59', l:'奕策制變', t:'select', opts:['關','開'] },
-    { k:'C60', l:'周圍敵方數', t:'select', opts:[1,2,3] }
+const buildGroups = [
+    {
+      title: '流派標籤與裝備打造',
+      items: [
+        { k:'C30', l:'占比最多標籤', t:'select', opts:['爆發','持續','群體','單體'] },
+        { k:'B31', l:'武器打造', t:'select', opts:WEAPON_FORGINGS },
+        { k:'C31', l:'武器打造品質', t:'select', opts:['紅','紫','橙'] },
+        { k:'B32', l:'鞋子打造', t:'select', opts:SHOE_FORGINGS },
+        { k:'C32', l:'鞋子打造品質', t:'select', opts:['紅','紫','橙'] }
+      ]
+    },
+    {
+      title: '潛學大特質與小特質',
+      items: [
+        { k:'C33', l:'潛學大特質1', t:'select', opts:['神相','龍吟','玄機','潮光','滄瀾','無'] },
+        { k:'C34', l:'潛學大特質2', t:'select', opts:['神相','龍吟','玄機','潮光','滄瀾','無'] },
+        { k:'C35', l:'小特質 1', t:'select', opts:SMALL_TRAITS },
+        { k:'B36', l:'小特質 2', t:'select', opts:SMALL_TRAITS },
+        { k:'C36', l:'小特質 3', t:'select', opts:SMALL_TRAITS },
+        { k:'B37', l:'小特質 4', t:'select', opts:SMALL_TRAITS },
+        { k:'C37', l:'小特質 5', t:'select', opts:SMALL_TRAITS },
+        { k:'B38', l:'小特質 6', t:'select', opts:SMALL_TRAITS },
+        { k:'C38', l:'小特質 7', t:'select', opts:SMALL_TRAITS }
+      ]
+    },
+    {
+      title: '內功周天',
+      items: [
+        { k:'C39', l:'金周天', t:'select', opts:['無','一金','二金','三金'] },
+        { k:'C40', l:'火周天', t:'select', opts:['無','三火'] },
+        { k:'C41', l:'木周天', t:'select', opts:['無','一木','二木','三木'] }
+      ]
+    },
+    {
+      title: '技能、門派與其他設定',
+      items: [
+        { k:'B48', l:'群俠技能', t:'select', opts:['以下都不用','濯塵斬浪','潮傾浪野','尺斷驚濤','雲影濯香'] },
+        { k:'C48', l:'群俠等階', t:'select', opts:['初傳','進階','化境','登峰','絕塵','淩雲'] },
+        { k:'B49', l:'絕技技能', t:'select', opts:['其他絕技','鋒徹寒淵','百步飛劍','流風千刃','燼海焚蓮'] },
+        { k:'C49', l:'絕技等階', t:'select', opts:['初傳','進階','化境','登峰','絕塵','淩雲'] },
+        { k:'C50', l:'職業技能1', t:'select', opts:['無','有'] },
+        { k:'C51', l:'職業技能2', t:'select', opts:['無','有'] },
+        { k:'C56', l:'江湖門派', t:'select', opts:['相思門','宅宅門','其他'] },
+        { k:'C57', l:'技能等級', t:'num' },
+        { k:'C58', l:'橙武裝等', t:'select', opts:['無','125','127','129','131','133','135'] },
+        { k:'C59', l:'奕策制變', t:'select', opts:['關','開'] },
+        { k:'C60', l:'周圍敵方數', t:'select', opts:[1,2,3] }
+      ]
+    }
   ];
-  renderFormGrid('buildInputs', buildDefs);
+  const buildContainer = document.getElementById('buildInputs');
+  buildContainer.classList.remove('form-grid');
+  buildContainer.innerHTML = buildGroups.map((grp, idx) => `
+    <h3 style="margin-top:${idx === 0 ? '2px' : '12px'}">${grp.title}</h3>
+    <div class="form-grid" id="buildGrp_${idx}"></div>
+  `).join('');
+  buildGroups.forEach((grp, idx) => renderFormGrid(`buildGrp_${idx}`, grp.items));
 
   const eqHtml = S.ng.map((item, idx) => `
     <div class="form-row" style="margin-bottom:5px">
