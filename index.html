@@ -24,13 +24,14 @@
     --radius: 10px;
   }
   * { box-sizing: border-box; }
-  body {
+body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
     background: var(--bg);
     color: var(--text);
     font-size: 13px;
     line-height: 1.45;
+    zoom: 1.15;
   }
 
   /* Header & Sticky KPI */
@@ -182,7 +183,7 @@
   }
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
-.grid-3 {
+  .grid-3 {
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -220,7 +221,7 @@
     align-items: center;
     justify-content: space-between;
   }
-.form-grid {
+  .form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(max(195px, calc((100% - 41px) / 5)), 1fr));
     gap: 6px 10px;
@@ -277,6 +278,48 @@
     color: #fff;
   }
 
+  /* 人物面板 4 直列 + 右側 BOSS 明細自適應佈局 */
+  .panel-boss-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .panel-left-area {
+    flex: 2 1 820px;
+    min-width: 0;
+  }
+  .boss-right-area {
+    flex: 1 1 360px;
+    min-width: 0;
+    background: rgba(15, 23, 42, 0.35);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .top-select-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 6px 10px;
+    margin-bottom: 10px;
+  }
+  .stat-4cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 10px;
+    align-items: start;
+  }
+  .stat-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .boss-2cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 8px;
+  }
+
   /* Tables */
   table {
     width: 100%;
@@ -300,7 +343,21 @@
   .neg { color: var(--red); font-weight: 600; }
   .gold { color: var(--gold); font-weight: 700; }
   .sub-note { color: var(--muted); font-size: 11px; margin-bottom: 8px; }
-#equippedNgInputs {
+
+  table input, table select {
+    width: 72px;
+    padding: 3px 5px;
+  }
+  #multiStatInputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 6px 10px;
+  }
+  #multiStatInputs input {
+    width: 85px;
+  }
+
+  #equippedNgInputs {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
     gap: 6px 10px;
@@ -382,74 +439,18 @@
   }
   #toast.show { opacity: 1; transform: translateY(0); }
 
+  @media (max-width: 960px) {
+    .stat-4cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 820px) {
     .top-sticky { position: static; }
     .form-grid { grid-template-columns: 1fr; }
     .grid-3, .grid-2 { grid-template-columns: 1fr; }
     input, select { width: 132px; }
   }
-/* 縮小表格內的輸入框，避免單條屬性與詞條參考表過寬 */
-  table input, table select {
-    width: 72px;
-    padding: 3px 5px;
-  }
-
-  /* 讓「多屬性同時變化」的 8 個屬性橫向排成兩欄，不再拉成超長橫條 */
-  #multiStatInputs {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 6px 10px;
-  }
-  #multiStatInputs input {
-    width: 85px;
-  }
-/* 人物面板 4 直列 + 右側 BOSS 明細自適應佈局 */
-  .panel-boss-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: flex-start;
-  }
-  .panel-left-area {
-    flex: 2 1 820px;
-    min-width: 0;
-  }
-  .boss-right-area {
-    flex: 1 1 360px;
-    min-width: 0;
-    background: rgba(15, 23, 42, 0.35);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-  }
-  .top-select-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 6px 10px;
-    margin-bottom: 10px;
-  }
-  .stat-4cols {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px 10px;
-    align-items: start;
-  }
-  .stat-col {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .boss-2cols {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 8px;
-  }
-  @media (max-width: 960px) {
-    .stat-4cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
   @media (max-width: 520px) {
     .stat-4cols, .boss-2cols { grid-template-columns: 1fr; }
-  }  
+  }
 </style>
 </head>
 <body>
@@ -494,25 +495,25 @@
   <div id="tab-main" class="tab-pane active">
     <div class="grid-3">
       <div class="card">
-<h2>
-        <span>基礎設定與人物面板</span>
-        <span style="font-size:11px;color:var(--muted)" id="mainAttrHint">主屬性：力量</span>
-      </h2>
-      <div class="panel-boss-wrap">
-        <div class="panel-left-area" id="panelInputs"></div>
-        <div class="boss-right-area">
-          <h3 style="margin-top:0">
-            <span>目標 BOSS 屬性明細</span>
-            <span style="font-size:11px;color:var(--muted);font-weight:400">修改數值將自動切為自訂BOSS</span>
-          </h3>
-          <div class="boss-2cols" id="customBossInputs"></div>
+        <h2>
+          <span>基礎設定與人物面板</span>
+          <span style="font-size:11px;color:var(--muted)" id="mainAttrHint">主屬性：力量</span>
+        </h2>
+        <div class="panel-boss-wrap">
+          <div class="panel-left-area" id="panelInputs"></div>
+          <div class="boss-right-area">
+            <h3 style="margin-top:0">
+              <span>目標 BOSS 屬性明細</span>
+              <span style="font-size:11px;color:var(--muted);font-weight:400">修改數值將自動切為自訂BOSS</span>
+            </h3>
+            <div class="boss-2cols" id="customBossInputs"></div>
+          </div>
         </div>
-      </div>
       </div>
 
       <div class="card">
         <h2>當前搭配設置</h2>
-        <div class="form-grid" id="buildInputs"></div>
+        <div id="buildInputs"></div>
         <h3>裝配內功（當前佩戴的6個內功）</h3>
         <div id="equippedNgInputs"></div>
       </div>
@@ -527,9 +528,8 @@
     </div>
   </div>
 
-<!-- TAB 2 -->
+  <!-- TAB 2 -->
   <div id="tab-yield" class="tab-pane">
-    <!-- 第一排：左右並排（左：常用內功 / 右：武蘊節點與雜項，上下對調後兩欄高度剛好對齊） -->
     <div class="grid-2">
       <div class="card">
         <h2>
@@ -544,7 +544,7 @@
         <table id="ngYieldTable"></table>
       </div>
 
-<div class="card">
+      <div class="card">
         <h2>
           <span>武蘊節點 & 雜項 / 丹藥收益</span>
           <div style="display:flex;gap:4px">
@@ -552,11 +552,11 @@
             <button class="sm" onclick="setMiscSort('yield')">按收益排序</button>
           </div>
         </h2>
+        <div class="sub-note">可依等效收益高低排序，快速篩選高性價比節點與雜項</div>
         <table id="miscYieldTable"></table>
       </div>
     </div>
 
-    <!-- 第二排：滿版拉寬顯示武器與鞋子打造、自訂打造 6 方案 -->
     <div class="card">
       <h2>武器與鞋子打造收益對比</h2>
       <table id="forgingTable"></table>
@@ -564,7 +564,6 @@
       <div style="overflow-x:auto"><table id="customForgingTable"></table></div>
     </div>
 
-    <!-- 第三排：滿版橫向並排（左：單條屬性收益 / 右：多屬性同時變化） -->
     <div class="card">
       <h2>
         <span>自訂單條屬性 & 多屬性變化整體計算</span>
@@ -586,12 +585,12 @@
       </div>
     </div>
 
-    <!-- 第四排：內功單條詞條參考表 -->
     <div class="card">
       <h2>內功單條詞條收益參考表（1詞條 ~ 4詞條）</h2>
       <div style="overflow-x:auto"><table id="substatRefTable"></table></div>
     </div>
   </div>
+
   <!-- TAB 3 -->
   <div id="tab-equip" class="tab-pane">
     <div class="card">
@@ -822,6 +821,7 @@ try {
 
 let S = deepMerge(structuredClone(DEFAULT_STATE), savedS);
 let ngSortMode = 'default';
+let miscSortMode = 'default';
 
 function showToast(msg) {
   const el = document.getElementById('toast');
@@ -1029,7 +1029,7 @@ function calcEngine(st) {
   const AK40 = smallTraits.filter(x => x === '劍骨淩').length;
   const AK41 = smallTraits.filter(x => x === '雪魄').length;
   const AK42 = smallTraits.filter(x => x === '靜水').length;
-  const AK43 = 0; // 根骨轉元素攻預留項（防 ReferenceError）
+  const AK43 = 0;
   const AK44 = (smallTraits.includes('一線牽') ? 1 : 0) * AD23;
   const AK45 = smallTraits.filter(x => x === '役傀術').length;
   const AK46 = smallTraits.filter(x => x === '熾骨焚城').length;
@@ -1090,6 +1090,9 @@ function calcEngine(st) {
 
   const K8 = AG8 / Math.max(AG8 + Math.max(AB8 - C18 - Y25, 0), 1) - 0.1;
   const K9 = AH8 / Math.max(AH8 + Math.max(AD8 - C20 - Y23, 0), 1);
+  // 純站街元素穿透率（直接依當前目標 BOSS 的 AD8 元素抗性與 AH8 法穿係數計算）
+  const standElemPen = (AH8 / Math.max(AH8 + Math.max(AD8 - C20, 0), 1)) * 100;
+
   const AB25 = 1200 * K8 > 750 * K9 ? 0 : 1;
   const AB26 = 1200 * K8 > 750 * K9 ? 1 : 0;
 
@@ -1157,7 +1160,6 @@ function calcEngine(st) {
   const AB36 = ((((C22/(1+0.06*AK30)+Y24)*Y14 - AE8 + AJ8 - AJ8/(1 - (0.65 - 0.05*AB27)/1.15)) * AB23) > 0);
   const AB37 = Math.max(C21 - K14, 0) * AB23 > 0;
 
-  // Custom LAMBDA functions (Fixed multiplication bug in fnAll!)
   const fnAtk = (X, Y) => ((Y8 + (C14/Y6 + Y26 + X - X*Y)*Y5 - AC8 + Y28)*K8*Y13 + Y31) / Math.max((Y8 + (C14/Y6 + Y26 - X*Y)*Y5 - AC8 + Y28)*K8*Y13 + Y31, 1) - 1;
   const fnEl  = (X, Y) => ((C19/Y16 + Y27 + X - X*Y)*Y15*K9*Y12 + Y30) / Math.max((C19/Y16 + Y27 - X*Y)*Y15*K9*Y12 + Y30, 1) - 1;
   const fnPf  = (X, Y) => ((AG8/(AG8 + Math.max(AB8 - X + X*Y - C18 - Y25, 0)) - 0.1)*(Y8 + (C14/Y6 + Y26)*Y5 - AC8 + Y28)*Y13 + Y31) / Math.max((AG8/(AG8 + Math.max(AB8 + X*Y - C18 - Y25, 0)) - 0.1)*(Y8 + (C14/Y6 + Y26)*Y5 - AC8 + Y28)*Y13 + Y31, 1) - 1;
@@ -1212,7 +1214,7 @@ function calcEngine(st) {
     return mN / Math.max(mD, 0.01) - 1;
   };
 
-  // Fixed: multiplied by defense/damage multiplier instead of subtracted!
+  // 已修復：破防穿透率改為正確相乘 (*)
   const fnAll = (A, B, C, D, E, F, G) => {
     const num = (Y8 + (C14/Y6 + Y26 + A)*Y5 - AC8 + Y28 + B)
               * (AG8/Math.max(AG8 + Math.max(AB8 - C18 - Y25 - C, 0), 1) - 0.1) * (Y13 + D)
@@ -1272,7 +1274,7 @@ function calcEngine(st) {
   const equipRes = calcEquipComparison(st, { AB23, AB24, AD24, AK36, AK37, AK38, AK39, AK40, AK41, AK42, AG51, Y35, fnAll, fnCritHs, fnHit, fnPctKz });
 
   return {
-    cls, K8, K9, K10, K11, K12, K13, K14, K15,
+    cls, K8, K9, K10, K11, K12, K13, K14, K15, standElemPen,
     C18, C20, C21, Y22, Y23, Y25, AK33, AB35,
     Y5, Y6, Y7, Y8, Y12, Y13, Y14, Y15, Y16, Y30, Y31, Y32, Y33, Y34, Y35, Y36,
     AB23, AB24, AK36, AK37, AK38, AK39, AK40, AK41, AK42,
@@ -1282,7 +1284,7 @@ function calcEngine(st) {
 }
 
 function calcEquipComparison(st, ctx) {
-  const { AB23, AB24, AK36, AK37, AK38, AK39, AK40, AK41, AK42, AG51, Y35, fnAll, fnCritHs, fnHit } = ctx;
+  const { AB23, AB24, AD24, AK36, AK37, AK38, AK39, AK40, AK41, AK42, AG51, Y35, fnAll, fnCritHs, fnHit } = ctx;
   const oldVals = Object.values(st.oldEquip);
   const newVals = Object.values(st.newEquip);
   const cntOld = name => oldVals.filter(x => x === name).length;
@@ -1531,7 +1533,7 @@ function calcEquipComparison(st, ctx) {
 }
 
 function renderAll() {
-const clsInfo = CLASS_INFO[S.B8] || CLASS_INFO['滄瀾'];
+  const clsInfo = CLASS_INFO[S.B8] || CLASS_INFO['滄瀾'];
   const topDefs = [
     { k:'B8', l:'職業選擇', t:'select', opts:Object.keys(CLASS_INFO) },
     { k:'B11', l:'目標選擇', t:'select', opts:Object.keys(BOSS_PRESETS) }
@@ -1580,7 +1582,7 @@ const clsInfo = CLASS_INFO[S.B8] || CLASS_INFO['滄瀾'];
   ];
   renderFormGrid('customBossInputs', bossDefs);
 
-const buildGroups = [
+  const buildGroups = [
     {
       title: '流派標籤與裝備打造',
       items: [
@@ -1631,7 +1633,6 @@ const buildGroups = [
     }
   ];
   const buildContainer = document.getElementById('buildInputs');
-  buildContainer.classList.remove('form-grid');
   buildContainer.innerHTML = buildGroups.map((grp, idx) => `
     <h3 style="margin-top:${idx === 0 ? '2px' : '12px'}">${grp.title}</h3>
     <div class="form-grid" id="buildGrp_${idx}"></div>
@@ -1654,7 +1655,6 @@ const buildGroups = [
   `).join('');
   document.getElementById('equippedNgInputs').innerHTML = eqHtml;
 
-  // Grouped Team Buffs
   const buffGroups = [
     {
       title: '總開關與團隊光環',
@@ -1821,23 +1821,12 @@ function onFieldChange(k, val, type) {
 
   recalc();
 }
-let miscSortMode = 'default';
-  function setMiscSort(mode) {
-    miscSortMode = mode;
-    recalc();
-  }
-  function applyMiscSort() {
-    const tbl = document.getElementById('miscYieldTable');
-    if (!tbl || miscSortMode === 'default') return;
-    const tbody = tbl.querySelector('tbody') || tbl;
-    const rows = Array.from(tbody.querySelectorAll('tr')).filter(tr => tr.querySelector('td'));
-    rows.sort((a, b) => {
-      const valA = parseFloat((a.cells[1]?.textContent || '0').replace('%', '')) || 0;
-      const valB = parseFloat((b.cells[1]?.textContent || '0').replace('%', '')) || 0;
-      return valB - valA;
-    });
-    rows.forEach(tr => tbody.appendChild(tr));
-  }
+
+function setMiscSort(mode) {
+  miscSortMode = mode;
+  recalc();
+}
+
 function setNgSort(mode) {
   ngSortMode = mode;
   recalc();
@@ -1969,7 +1958,6 @@ function recalc() {
   saveState();
   const r = calcEngine(S);
 
-  // Sync dynamic class hints
   const badgeEl = document.getElementById('classTagBadge');
   if (badgeEl) badgeEl.textContent = `${r.cls.elem} · ${r.cls.tags}`;
   const mainHint = document.getElementById('mainAttrHint');
@@ -1977,7 +1965,6 @@ function recalc() {
   const lblC25 = document.getElementById('lbl_C25');
   if (lblC25) lblC25.textContent = `主屬性 (${r.cls.mainAttr})`;
 
-  // Sync Buff active state visuals
   const buffActive = S.E8 === '開';
   const buffBadge = document.getElementById('buffStatusBadge');
   if (buffBadge) {
@@ -1989,20 +1976,15 @@ function recalc() {
     el.classList.toggle('buff-disabled', !buffActive);
   });
 
-  // Diagnostic hints for KPI cards
   const hitLack = Math.max(Math.round(r.K14 - r.C21), 0);
   const hitHint = hitLack > 0
     ? `<div class="hint warn">還差 ${hitLack} 命中滿100%</div>`
     : `<div class="hint ok">已滿100%實戰命中</div>`;
 
-const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
-    const k4Val = Number(document.getElementById('inp_K4')?.value) || 1;
-    const c20Val = Number(document.getElementById('inp_C20')?.value) || 0;
-    const standElemPen = (k4Val / (Math.max(0, f4Val - c20Val) + k4Val)) * 100;
-    const ignoreLack = Math.max(Math.round(r.K15 - r.C20), 0);
-    const ignoreHint = ignoreLack > 0
-      ? `<div class="hint warn">站街 ${standElemPen.toFixed(1)}% ｜ 還差 ${ignoreLack} 點滿穿透</div>`
-      : `<div class="hint ok">站街 ${standElemPen.toFixed(1)}% ｜ 元素穿透已滿</div>`;
+  const ignoreLack = Math.max(Math.round(r.K15 - r.C20), 0);
+  const ignoreHint = ignoreLack > 0
+    ? `<div class="hint warn">站街 ${r.standElemPen.toFixed(1)}% ｜ 還差 ${ignoreLack} 點滿穿透</div>`
+    : `<div class="hint ok">站街 ${r.standElemPen.toFixed(1)}% ｜ 元素穿透已滿</div>`;
 
   const critCap = 1 - 0.35 * r.AB35;
   const critHint = r.K10 >= critCap - 0.001
@@ -2011,7 +1993,6 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
 
   const safeK13 = isFinite(r.K13) && !isNaN(r.K13) ? r.K13 : 0;
 
-  // KPI Bar (including Comprehensive Damage Score)
   document.getElementById('kpiBar').innerHTML = `
     <div class="kpi highlight">
       <div class="label">100%倍率期望傷害 (K13)</div>
@@ -2055,7 +2036,6 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
     </div>
   `;
 
-  // NG Yield Table with sorting & progress bars
   let sortedNgs = [...r.ngYields];
   if (ngSortMode === 'p') sortedNgs.sort((a, b) => b.p - a.p);
   if (ngSortMode === 'l') sortedNgs.sort((a, b) => b.l - a.l);
@@ -2074,13 +2054,11 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
     }).join('')}</tbody>
   `;
 
-  // Forging Table
   document.getElementById('forgingTable').innerHTML = `
     <thead><tr><th>武器打造</th><th>紫</th><th>橙</th><th>鞋子打造</th><th>紫</th><th>橙</th></tr></thead>
     <tbody>${r.forgings.map(f=>`<tr><td class="left">${f.w}</td><td>${fmtPct(f.wp)}</td><td class="gold">${fmtPct(f.wo)}</td><td class="left">${f.s}</td><td>${fmtPct(f.sp)}</td><td class="gold">${fmtPct(f.so)}</td></tr>`).join('')}</tbody>
   `;
 
-  // Custom forging table
   const findW = (name, q) => {
     const f = r.forgings.find(x => x.w === name);
     return f ? (q === '紫' ? f.wp : f.wo) : 0;
@@ -2107,8 +2085,7 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
     </tbody>
   `;
 
-  // Misc & Wuyun table
-  const miscRows = [
+  let miscRows = [
     ['武蘊·禦敵/枕戈/百戰 (250首克)', r.fnKz(250,0)*r.AB23],
     ['武蘊·絕電 (260攻40屬攻)', r.fnAtk(260,0)+r.fnEl(40,0)],
     ['武蘊·刃影 (165屬攻60攻)', r.fnEl(165,0)+r.fnAtk(60,0)],
@@ -2127,13 +2104,21 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
     ['雜項·星火滿天', r.fnCritHs(800,0,0.17,0)*12/60 + 0.1*12/60],
     ['雜項·花縈淩波', (r.fnPf(32*r.C57-454,0)*1.1+r.fnEl(13*r.C57-190,0)*1.1+r.fnPctAtk(0.02,0)+r.fnPctKz(0.07,0)*r.AB23+r.fnPctEl(0.02,0))*20/50]
   ];
+  if (miscSortMode === 'yield') {
+    miscRows.sort((a, b) => b[1] - a[1]);
+  }
+  const maxMiscVal = Math.max(...miscRows.map(x => Math.max(x[1], 0.005)), 0.05);
   document.getElementById('miscYieldTable').innerHTML = `
-    <thead><tr><th>節點 / 雜項名稱</th><th>等效收益</th></tr></thead>
-    <tbody>${miscRows.map(([n,v])=>`<tr><td class="left">${n}</td><td class="pos">${fmtPct(v)}</td></tr>`).join('')}</tbody>
+    <thead><tr><th>節點 / 雜項名稱</th><th style="text-align:right">等效收益</th></tr></thead>
+    <tbody>${miscRows.map(([n,v]) => {
+      const mW = Math.min(Math.max((v / maxMiscVal) * 100, 0), 100);
+      return `<tr>
+        <td class="left">${n}</td>
+        <td><div class="bar-wrap"><span class="pos">${fmtPct(v)}</span><div class="bar-bg"><div class="bar-fill" style="width:${mW}%"></div></div></div></td>
+      </tr>`;
+    }).join('')}</tbody>
   `;
-  applyMiscSort();
 
-  // Single Stat Custom Table
   const singleDefs = [
     ['J44','攻擊', v=>r.fnAtk(v,0)],
     ['J45','克制', v=>r.fnKz(v,0)*r.AB23],
@@ -2162,7 +2147,6 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
     </tbody>
   `;
 
-  // Multi-stat inputs
   const multiDefs = [
     ['J62','攻擊'],['J63','克制'],['J64','破防'],['J65','元素'],
     ['J66','會心'],['J67','命中'],['J68','忽視抗'],['J69','會心傷害(%)']
@@ -2177,7 +2161,6 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
   j70El.textContent = fmtSignedPct(r.j70);
   j70El.className = r.j70 >= 0 ? 'gold' : 'neg';
 
-  // Substat reference table
   const subRows = [
     { key:'atk',  lbl:'攻擊',     fn: v=>r.fnAtk(v,0) },
     { key:'main', lbl:r.cls.mainAttr, fn: v=>r.fnQh(v) },
@@ -2203,7 +2186,6 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
     </tr>`).join('')}</tbody>
   `;
 
-  // Equipment tab updates
   const eqTotEl = document.getElementById('equipTotalYield');
   eqTotEl.textContent = fmtSignedPct(r.equipRes.totalR77);
   eqTotEl.className = r.equipRes.totalR77 >= 0 ? 'gold' : 'neg';
@@ -2225,7 +2207,6 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
     </tr></tbody>
   `;
 
-  // 7 Custom NGs
   const findNg = (name, q) => {
     const f = r.ngYields.find(x => x.name === name);
     return f ? (q === '靈韻' ? f.l : f.p) : 0;
@@ -2245,7 +2226,6 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
     if (el) el.textContent = fmtPct(tot);
   });
 
-  // 6-slot NG loadout comparison
   const oTrSum = S.oldNgSet.traits.reduce((a,[n,q])=>a+findNg(n,q),0);
   const nTrSum = S.newNgSet.traits.reduce((a,[n,q])=>a+findNg(n,q),0);
   const trDiff = nTrSum - oTrSum;
@@ -2264,7 +2244,6 @@ const f4Val = Number(document.getElementById('inp_F4')?.value) || 0;
   document.getElementById('ngSetStatDiff').textContent = fmtSignedPct(stDiff);
   document.getElementById('ngSetTotalDiff').textContent = fmtSignedPct(trDiff + stDiff);
 
-  // Debug pool table
   document.getElementById('debugPoolTable').innerHTML = `
     <thead><tr><th>乘區名稱</th><th>即時數值</th><th>乘區名稱</th><th>即時數值</th></tr></thead>
     <tbody>
@@ -2284,7 +2263,7 @@ function exportConfig() {
   const blob = new Blob([data], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download =`${S.B11}_${S.B8}_配置.json`;
+  a.download = `${S.B11}_${S.B8}_配置.json`;
   a.click();
   showToast('已匯出配置 JSON 檔案');
 }
