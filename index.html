@@ -1091,6 +1091,7 @@ function calcEngine(st) {
   const K8 = AG8 / Math.max(AG8 + Math.max(AB8 - C18 - Y25, 0), 1) - 0.1;
   const K9 = AH8 / Math.max(AH8 + Math.max(AD8 - C20 - Y23, 0), 1);
   // 純站街元素穿透率（直接依當前目標 BOSS 的 AD8 元素抗性與 AH8 法穿係數計算）
+  const standDefPen = (AG8 / Math.max(AG8 + Math.max(AB8 - C18, 0), 1) - 0.1) * 100;
   const standElemPen = (AH8 / Math.max(AH8 + Math.max(AD8 - C20, 0), 1)) * 100;
 
   const AB25 = 1200 * K8 > 750 * K9 ? 0 : 1;
@@ -1999,11 +2000,11 @@ function recalc() {
       <div class="val">${safeK13.toFixed(1)}</div>
       <div class="hint">單次基準期望值</div>
     </div>
-    <div class="kpi">
-      <div class="label">防禦穿透率 (K8)</div>
-      <div class="val">${fmtPct(r.K8)}</div>
-      <div class="hint">物理/破防乘區</div>
-    </div>
+<div class="kpi">
+    <div class="label">防禦穿透率 (K8)</div>
+    <div class="val">${fmtPct(r.K8)}</div>
+    <div class="hint">站街 ${r.standDefPen.toFixed(1)}% ｜ 物理/破防乘區</div>
+  </div>
     <div class="kpi">
       <div class="label">元素穿透率 (K9)</div>
       <div class="val">${fmtPct(r.K9)}</div>
