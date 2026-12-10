@@ -724,7 +724,7 @@ const DEFAULT_STATE = {
   B48: '尺斷驚濤', C48: '淩雲', B49: '燼海焚蓮', C49: '登峰',
   C50: '有', C51: '有',
   C52: 0, C53: 0, C54: 0, C55: 0,
-  C56: '宅宅門', C57: 52, C58: '無', C59: '開', C60: 1,
+  C56: '宅宅門', C57: 52, C58: '無', C59: '開', C60: 1, C61: '有',
   G11: '否', G12: '否', G13: 0.08, G14: 0.06, G15: 0,
   G16: 700, G17: 350, G18: '普通', G19: '無', G20: '無', G21: '無',
   G23: '普通', G24: '攜', G25: '無', G26: '無', G27: '悟', G28: '無', G29: '無',
@@ -1085,8 +1085,8 @@ function calcEngine(st, ov = {}) {
   const C52 = safeNum(st.C52), C53 = safeNum(st.C53), C54 = safeNum(st.C54), C55 = safeNum(st.C55), C60 = safeNum(st.C60, 1);
 
   const Y23 = AD23 * (st.G29 === '攜' ? (46 + C57)/3 : 0) + AM37*(26 + 1.5*C57) + AK27*0.08*AD8;
-  const Y25 = AD23*(AD34*500 + AD32 + 2*AD40*safeNum(st.G33)*((C25*0.1+20) + AK40*(C27*0.1+20)) + AD53*safeNum(st.G35) + AD48*(32*C57-454)*2/5*1.1)
-            + AK27*0.08*AB8 + AB24*AL2*AD25 + (AI48 ? (600+200*AI48)*2/3 : 0) + (st.G43==='有'?1000:0) + AD39 + C54*2;
+  const Y25 = AD23*(AD34*500 + AD32 + 2*AD40*safeNum(st.G33)*((C25*0.1+20) + AK40*(C27*0.1+20)) + AD53*safeNum(st.G35) + AD48*(32*C57-454)*2/5*1.1 + (st.G43==='有'?1000:0))
+            + AK27*0.08*AB8 + AB24*AL2*AD25 + (AI48 ? (600+200*AI48)*2/3 : 0) + AD39 + C54*2;
 
   const K8 = AG8 / Math.max(AG8 + Math.max(AB8 - C18 - Y25, 0), 1) - 0.1;
   const K9 = AH8 / Math.max(AH8 + Math.max(AD8 - C20 - Y23, 0), 1);
@@ -1114,7 +1114,7 @@ function calcEngine(st, ov = {}) {
 
   const Y9  = C16 + AG51*(C17 + AI42 + (AM51===0?0:750) + (AM49>0?500:0) + AM30/0.032*(15.5*C57+256)*24/30 + AM36*C84*1000 + AM52 + (AM50===2?500:0) + AM43*600) + AG31 + AG35*400*C60;
   const Y10 = C15 < 10000 ? C15 : 0;
-  const Y11 = C15 + AD23*(safeNum(st.G16) + AD31 + AD36*2 + (300+3*C57)*1.1*AD35 + AD38*880 + (345+C57*4)*AD37*1.1) + AB53*900*15/18 + AM48*(90+7*C57) + 800*AI50 + 1500*AD34 + AD23*AD30;
+  const Y11 = C15 + AD23*(safeNum(st.G16) + AD31 + AD36*2 + (300+3*C57)*1.1*AD35 + AD38*880 + (345+C57*4)*AD37*1.1 + 1500*AD34 + AD30) + AB53*900*15/18 + AM48*(90+7*C57) + 800*AI50;
   const Y8  = Y9 + Y10*AB24 + Y11*AB23;
 
   const Y12 = 1 + AG26 + AB54 + AD23*(AD54*AB23 + AD42 + 0.5*AB23*(st.G12==='是'?1:0)) + 0.05*AK25*C83 + 0.06*AK52 + AB28*(0.08 - 0.5/C79) + AG32*(0.011 + 0.014*C80) + AG34*0.03*C91 + AG37*AB25 + AG38*0.02 + (AI48?(0.02+0.01*AI48)*2/3:0) + AM24;
@@ -1156,7 +1156,7 @@ function calcEngine(st, ov = {}) {
   // 2. 天后·海晏定瀾珠優先轉換（最多 666 溢出命中 -> 實戰會心）
   const haiyanCnt = ov.haiyanCnt !== undefined
     ? ov.haiyanCnt
-    : Object.values(st.oldEquip || {}).filter(x => x === '天后·海晏定瀾珠').length;
+    : (st.C61 === '有' ? 1 : 0);
   const haiyanConv = haiyanCnt > 0 ? Math.min(overflowHit, 666 * haiyanCnt) : 0;
   const remOverflowHit = overflowHit - haiyanConv;
 
@@ -1673,7 +1673,8 @@ function renderAll() {
         { k:'C57', l:'技能等級', t:'num' },
         { k:'C58', l:'橙武裝等', t:'select', opts:['無','125','127','129','131','133','135'] },
         { k:'C59', l:'奕策制變', t:'select', opts:['關','開'] },
-        { k:'C60', l:'周圍敵方數', t:'select', opts:[1,2,3] }
+        { k:'C60', l:'周圍敵方數', t:'select', opts:[1,2,3] },
+        { k:'C61', l:'佩戴天后手鐲', t:'select', opts:['無','有'] }
       ]
     }
   ];
