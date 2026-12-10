@@ -701,8 +701,8 @@ const EQUIP_SLOTS = [
   { key:'belt',   label:'腰帶', opts:['赤虎蛟·逆鱗虯骨帶·一三五','聖巫·蒙塵舊滌·英雄','137百煉','139百煉','141百煉'] },
   { key:'armor',  label:'衣服', opts:['清蕊·霜霧渡魂裳·一三九·氣海/力量','巫雅·素璃淨蓮袍·一四一·身法','巫雅·素璃淨蓮袍·一四一·幸運','巫雅·素璃淨蓮袍·一四一·氣海/力量','梨園戲·霜楓驚鴻袍','墨不逆衣服·一二五','137百煉','139百煉','141百煉'] },
   { key:'boots',  label:'鞋子', opts:['李白·破霧行雲履·英雄','137百煉','139百煉','141百煉'] },
-  { key:'brace1', label:'手鐲', opts:['朱顏·卻火神翎·一四一·身法','朱顏·卻火神翎·一四一·幸運','流年·碧葉同心玨','王熙鳳·風月寶鑒·一三七','林黛玉·絳珠仙草·木石盟·一三七','千弈·連橫同契珞','無寂·陰陽惑心傘·一四一·身法','無寂·陰陽惑心傘·一四一·幸運','137百煉','139百煉','141百煉'] },
-  { key:'brace2', label:'手鐲2',opts:['朱顏·卻火神翎·一四一·身法','朱顏·卻火神翎·一四一·幸運','流年·碧葉同心玨','王熙鳳·風月寶鑒·一三七','林黛玉·絳珠仙草·木石盟·一三七','千弈·連橫同契珞','無寂·陰陽惑心傘·一四一·身法','無寂·陰陽惑心傘·一四一·幸運','137百煉','139百煉','141百煉'] },
+  { key:'brace1', label:'手鐲', opts:['天后·海晏定瀾珠','朱顏·卻火神翎·一四一·身法','朱顏·卻火神翎·一四一·幸運','流年·碧葉同心玨','王熙鳳·風月寶鑒·一三七','林黛玉·絳珠仙草·木石盟·一三七','千弈·連橫同契珞','無寂·陰陽惑心傘·一四一·身法','無寂·陰陽惑心傘·一四一·幸運','137百煉','139百煉','141百煉'] },
+  { key:'brace2', label:'手鐲2',opts:['天后·海晏定瀾珠','朱顏·卻火神翎·一四一·身法','朱顏·卻火神翎·一四一·幸運','流年·碧葉同心玨','王熙鳳·風月寶鑒·一三七','林黛玉·絳珠仙草·木石盟·一三七','千弈·連橫同契珞','無寂·陰陽惑心傘·一四一·身法','無寂·陰陽惑心傘·一四一·幸運','137百煉','139百煉','141百煉'] },
   { key:'ring1',  label:'戒指', opts:['PVP橙戒·一四一','PVE橙戒·一四一','浮墨·千帆無恨戒','無常·亦有道','金鱗·龍睛石戒','雲皎·蜃影鳴環·一三九','137百煉','139百煉','141百煉'] },
   { key:'ring2',  label:'戒指2',opts:['PVP橙戒·一四一','PVE橙戒·一四一','浮墨·千帆無恨戒','無常·亦有道','金鱗·龍睛石戒','雲皎·蜃影鳴環·一三九','137百煉','139百煉','141百煉'] },
   { key:'neck',   label:'項鍊', opts:['賈寶玉·通靈寶玉·木石盟·一三七','巫雅·璃海幽珠·一四一·身法','巫雅·璃海幽珠·一四一·幸運','幻海蜃·定潮安瀾鏈','137百煉','139百煉','141百煉'] }
@@ -1271,7 +1271,7 @@ function calcEngine(st) {
             + fnHit(safeNum(st.J67), 0)
             + fnCritHs(safeNum(st.J66), 0, safeNum(st.J69)/100, 0);
 
-  const equipRes = calcEquipComparison(st, { AB23, AB24, AD24, AK36, AK37, AK38, AK39, AK40, AK41, AK42, AG51, Y35, fnAll, fnCritHs, fnHit, fnPctKz });
+  const equipRes = calcEquipComparison(st, { C21, K14, AB23, AB24, AD24, AK36, AK37, AK38, AK39, AK40, AK41, AK42, AG51, Y35, fnAll, fnCritHs, fnHit, fnPctKz });
 
   return {
     cls, K8, K9, K10, K11, K12, K13, K14, K15, standElemPen,
@@ -1284,7 +1284,7 @@ function calcEngine(st) {
 }
 
 function calcEquipComparison(st, ctx) {
-  const { AB23, AB24, AD24, AK36, AK37, AK38, AK39, AK40, AK41, AK42, AG51, Y35, fnAll, fnCritHs, fnHit } = ctx;
+  const { C21, K14, AB23, AB24, AD24, AK36, AK37, AK38, AK39, AK40, AK41, AK42, AG51, Y35, fnAll, fnCritHs, fnHit } = ctx;
   const oldVals = Object.values(st.oldEquip);
   const newVals = Object.values(st.newEquip);
   const cntOld = name => oldVals.filter(x => x === name).length;
@@ -1351,6 +1351,11 @@ function calcEquipComparison(st, ctx) {
   dHx += (3786+242*1.6)*diff('無寂·陰陽惑心傘·一四一·身法') + 3786*diff('無寂·陰陽惑心傘·一四一·幸運');
   dMz += (242*0.83+750)*diff('無寂·陰陽惑心傘·一四一·身法') + 750*diff('無寂·陰陽惑心傘·一四一·幸運');
   dSk += 3102*diff('無寂·陰陽惑心傘·一四一·身法') + 3102*diff('無寂·陰陽惑心傘·一四一·幸運');
+
+  dJq += 2431*diff('天后·海晏定瀾珠');
+  dHx += 2993*diff('天后·海晏定瀾珠');
+  dMz += 666*diff('天后·海晏定瀾珠');
+  dQh += 190*diff('天后·海晏定瀾珠');
 
   dHs += (500+100*newVals.filter(x=>x.includes('氣海')).length)*cntNew('蒼離·鯨鱗碧濤腕·一三九·氣海/力量')*AB23 - (500+100*oldVals.filter(x=>x.includes('氣海')).length)*cntOld('蒼離·鯨鱗碧濤腕·一三九·氣海/力量')*AB23;
   dPf += 4274*diff('蒼離·鯨鱗碧濤腕·一三九·氣海/力量');
@@ -1514,8 +1519,11 @@ function calcEquipComparison(st, ctx) {
   const P88 = AC135 + AL135*2 + AJ135*2*AK40;
   const Q88 = AG135 + AM135*1.07*AK36 + (wN.e - wO.e) + (safeNum(st.newFStat.wEl) - safeNum(st.oldFStat.wEl));
   const R88 = AB135;
-  const S88 = AE135 + AK135*AK42 + AM135*(1.6 + 0.6*AK38);
-  const T88 = AF135 + AM135*(0.83 + 0.83*AK37);
+  const rawT88 = AF135 + AM135*(0.83 + 0.83*AK37);
+  const oldHaiyanConv = cntOld('天后·海晏定瀾珠') > 0 ? Math.min(Math.max(C21 - K14, 0), 666 * cntOld('天后·海晏定瀾珠')) : 0;
+  const newHaiyanConv = cntNew('天后·海晏定瀾珠') > 0 ? Math.min(Math.max((C21 + rawT88) - K14, 0), 666 * cntNew('天后·海晏定瀾珠')) : 0;
+  const S88 = AE135 + AK135*AK42 + AM135*(1.6 + 0.6*AK38) + (newHaiyanConv - oldHaiyanConv);
+  const T88 = rawT88 - (newHaiyanConv - oldHaiyanConv);
   const U88 = (AM137 - AK137 + AH137)*AB23 + (safeNum(st.newExtra.kzp) - safeNum(st.oldExtra.kzp))/100 + (safeNum(st.newExtra.hsDmg) - safeNum(st.oldExtra.hsDmg))/100;
   const V88 = AH135;
 
