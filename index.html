@@ -1160,7 +1160,7 @@ function calcEngine(st, ov = {}) {
     ? ov.haiyanCnt
     : (st.C61 === '有' ? 1 : 0);
   const haiyanConv = haiyanCnt > 0 ? Math.min(overflowHit, 666 * haiyanCnt) : 0;
-  const remOverflowHit = overflowHit - haiyanConv;
+  const remOverflowHit = overflowHit;
 
   // 3. 總實戰會心（含天后轉化）、65% 上限與弈策會心「較低收益部分」(53%起算)溢出結算
   const totalCrit = (C22 / (1 + 0.06 * AK30) + effY24) * Y14 + haiyanConv;
@@ -1211,7 +1211,7 @@ function calcEngine(st, ov = {}) {
     const hr = Math.min(Math.max(0.95 + 1.43 * hDiff / Math.max(hDiff + AI8, 1), 0), 1);
     const ovHit = Math.max(tHit - reqHit, 0);
     const hConv = haiyanCnt > 0 ? Math.min(ovHit, 666 * haiyanCnt) : 0;
-    const remOvHit = ovHit - hConv;
+    const remOvHit = ovHit;
 
     const tCrit = ((C22 + dC) / (1 + 0.06 * AK30) + Y24) * Y14 + hConv;
     const cDiff = tCrit - AE8;
