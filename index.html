@@ -24,7 +24,7 @@
     --radius: 10px;
   }
   * { box-sizing: border-box; }
-body {
+  body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
     background: var(--bg);
@@ -1153,48 +1153,47 @@ function calcEngine(st) {
   const Y34 = agSum > 0.0001 ? 1 / agSum : 1;
   const Y35 = Math.max(Y17*AB23 + Y18*AB24, 0.01);
   const Y36 = Y33 * Y35 * Y34;
-  const Y36 = Y33 * Y35 * Y34;
-const critCap = 1 - 0.35 * AB35;
 
-// 反推達到指定會心率所需的原始會心點數 C22
-const critRateFromRaw = (rawCrit) => {
-  const diffVal = (rawCrit / (1 + 0.06 * AK30) + Y24) * Y14 - AE8;
-  if (diffVal <= 0) return Math.min(Math.max(0.05 * AB27, 0), critCap);
-  const r = 115 * diffVal / Math.max(diffVal + AJ8, 1) / 100 + 0.05 * AB27;
-  return Math.min(Math.max(r, 0), critCap);
-};
+  const K14 = Math.max(AF8 + 0.05/1.38*AI8 - Y22*(1 + 0.04*AK33), 0);
+  const K15 = Math.max(AD8 - Y23, 0);
+  const critCap = 1 - 0.35 * AB35;
 
-let overflowCritPts = 0;
-let overflowHitPts = 0;
-let yiceBonusDmg = 0;
+  // 奕策制變：反推達到會心上限所需的原始會心點數，並計算溢出會心/命中轉化的固定傷害（不吃百分比加成）
+  const critRateFromRaw = (rawCrit) => {
+    const diffVal = (rawCrit / (1 + 0.06 * AK30) + Y24) * Y14 - AE8;
+    if (diffVal <= 0) return Math.min(Math.max(0.05 * AB27, 0), critCap);
+    const r = 115 * diffVal / Math.max(diffVal + AJ8, 1) / 100 + 0.05 * AB27;
+    return Math.min(Math.max(r, 0), critCap);
+  };
 
-if (AB35 > 0 && K10 >= critCap - 1e-6) {
-  let lo = 0, hi = Math.max(C22 * 2, 20000);
-  for (let i = 0; i < 45; i++) {
-    const mid = (lo + hi) / 2;
-    if (critRateFromRaw(mid) >= critCap - 1e-7) hi = mid;
-    else lo = mid;
+  let overflowCritPts = 0;
+  let overflowHitPts = 0;
+  let yiceBonusDmg = 0;
+
+  if (AB35 > 0 && K10 >= critCap - 1e-6) {
+    let lo = 0, hi = Math.max(C22 * 2, 20000);
+    for (let i = 0; i < 45; i++) {
+      const mid = (lo + hi) / 2;
+      if (critRateFromRaw(mid) >= critCap - 1e-7) hi = mid;
+      else lo = mid;
+    }
+    overflowCritPts = Math.max(C22 - hi, 0);
   }
-  overflowCritPts = Math.max(C22 - hi, 0);
-}
 
-if (AB35 > 0 && C21 > K14) {
-  overflowHitPts = Math.max(C21 - K14, 0);
-}
+  if (AB35 > 0 && C21 > K14) {
+    overflowHitPts = Math.max(C21 - K14, 0);
+  }
 
-if (AB35 > 0 && (overflowCritPts > 0 || overflowHitPts > 0)) {
-  const useElem = K12 > 0.5;
-  const convAtk = overflowHitPts * 2 + overflowCritPts * 1.667;
-  const convEl  = overflowHitPts * 1.285 + overflowCritPts * 1.07;
-  // 不吃額外百分比加成：直接折算進最終傷害乘區，不乘攻擊%/元素攻%/克制%
-  yiceBonusDmg = useElem
-    ? convEl * K9 * Y12 * Y33 * Y35 * Y34
-    : convAtk * K8 * Y13 * Y33 * Y35 * Y34;
-}
+  if (AB35 > 0 && (overflowCritPts > 0 || overflowHitPts > 0)) {
+    const useElem = K12 > 0.5;
+    const convAtk = overflowHitPts * 2 + overflowCritPts * 1.667;
+    const convEl  = overflowHitPts * 1.285 + overflowCritPts * 1.07;
+    yiceBonusDmg = useElem
+      ? convEl * K9 * Y12 * Y33 * Y35 * Y34
+      : convAtk * K8 * Y13 * Y33 * Y35 * Y34;
+  }
 
-const K13 = Y36 * Y32 + yiceBonusDmg;
-const K14 = Math.max(AF8 + 0.05/1.38*AI8 - Y22*(1 + 0.04*AK33), 0);
-const K15 = Math.max(AD8 - Y23, 0);
+  const K13 = Y36 * Y32 + yiceBonusDmg;
 
   const AB36 = ((((C22/(1+0.06*AK30)+Y24)*Y14 - AE8 + AJ8 - AJ8/(1 - (0.65 - 0.05*AB27)/1.15)) * AB23) > 0);
   const AB37 = Math.max(C21 - K14, 0) * AB23 > 0;
@@ -1253,7 +1252,6 @@ const K15 = Math.max(AD8 - Y23, 0);
     return mN / Math.max(mD, 0.01) - 1;
   };
 
-  // 已修復：破防穿透率改為正確相乘 (*)
   const fnAll = (A, B, C, D, E, F, G) => {
     const num = (Y8 + (C14/Y6 + Y26 + A)*Y5 - AC8 + Y28 + B)
               * (AG8/Math.max(AG8 + Math.max(AB8 - C18 - Y25 - C, 0), 1) - 0.1) * (Y13 + D)
@@ -1313,7 +1311,7 @@ const K15 = Math.max(AD8 - Y23, 0);
   const equipRes = calcEquipComparison(st, { C21, K14, AB23, AB24, AD24, AK36, AK37, AK38, AK39, AK40, AK41, AK42, AG51, Y35, fnAll, fnCritHs, fnHit, fnPctKz });
 
   return {
-    cls, K8, K9, K10, K11, K12, K13, K14, K15, standElemPen,
+    cls, K8, K9, K10, K11, K12, K13, K14, K15, standElemPen, yiceBonusDmg,
     C18, C20, C21, Y22, Y23, Y25, AK33, AB35,
     Y5, Y6, Y7, Y8, Y12, Y13, Y14, Y15, Y16, Y30, Y31, Y32, Y33, Y34, Y35, Y36,
     AB23, AB24, AK36, AK37, AK38, AK39, AK40, AK41, AK42,
@@ -2039,18 +2037,21 @@ function recalc() {
     : `<div class="hint">距離上限差 ${fmtPct(critCap - r.K10, 1)}</div>`;
 
   const safeK13 = isFinite(r.K13) && !isNaN(r.K13) ? r.K13 : 0;
+  const yiceHint = r.yiceBonusDmg > 0
+    ? `<div class="hint ok">含奕策溢出轉化 +${r.yiceBonusDmg.toFixed(1)}</div>`
+    : `<div class="hint">單次基準期望值</div>`;
 
   document.getElementById('kpiBar').innerHTML = `
     <div class="kpi highlight">
       <div class="label">100%倍率期望傷害 (K13)</div>
       <div class="val">${safeK13.toFixed(1)}</div>
-      <div class="hint">單次基準期望值</div>
+      ${yiceHint}
     </div>
-<div class="kpi">
-    <div class="label">防禦穿透率 (K8)</div>
-    <div class="val">${fmtPct(r.K8)}</div>
-    <div class="hint">物理/破防乘區</div>
-  </div>
+    <div class="kpi">
+      <div class="label">防禦穿透率 (K8)</div>
+      <div class="val">${fmtPct(r.K8)}</div>
+      <div class="hint">物理/破防乘區</div>
+    </div>
     <div class="kpi">
       <div class="label">元素穿透率 (K9)</div>
       <div class="val">${fmtPct(r.K9)}</div>
