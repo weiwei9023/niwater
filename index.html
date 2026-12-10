@@ -878,7 +878,7 @@ function safeNum(v, fallback = 0) {
   return isFinite(n) && !isNaN(n) ? n : fallback;
 }
 
-function calcEngine(st) {
+function calcEngine(st, ov = {}) {
   const cls = CLASS_INFO[st.B8] || CLASS_INFO['滄瀾'];
   const bossArr = st.B11 === '自訂boss屬性'
     ? [st.D4, st.E4, st.F4, st.G4, st.H4, st.I4, st.J4, st.K4, st.L4, st.M4]
@@ -1126,40 +1126,82 @@ function calcEngine(st) {
             + AM34*(15+5*C57)*18/24 + AM35 + AB39 + AB26*1200*AG27 + AM38*(C57*5+80) + 1000*AG38 + (AI48?(600+200*AI48)*2/3:0) + C52 + C54*14/3 + AK41*1.65*C54;
   const Y27 = AD23*(AD46*87*13/50 + AD45 + AD36 + AD34*250 + safeNum(st.G17)*AB23 + AD48*(13*C57-190)*2/5*1.1 + AD37*(200+C57) + AD38*360 + AD56)
             + AD23*AD40*safeNum(st.G33)*1.07*(C26*0.1+20)*AK36 + AM37*(176+8*C57) + AB25*750*AG27 + AI45*480 + AM47 + AB24*AL5*AD25 + 640*AG38 + 500*AI50 + AI51;
-  const Y28 = (81.5 - 4*AB55)*C57 - 298 - 9.5*AB55;
+// 套用換裝增量（主面板計算時 ov 為空，增量皆為 0）
+  const dAtk   = safeNum(ov.dAtk);
+  const dKz    = safeNum(ov.dKz);
+  const dPf    = safeNum(ov.dPf);
+  const dEl    = safeNum(ov.dEl);
+  const dHs    = safeNum(ov.dHs);
+  const dCrit  = safeNum(ov.dCrit);
+  const dHit   = safeNum(ov.dHit);
+  const dKzp   = safeNum(ov.dKzp);
+  const dHsDmg = safeNum(ov.dHsDmg);
 
-  const Y30 = Math.max((Y8 + (C14/Y6 + Y26)*Y5 - AC8 + Y28) * K8 * Y13, 0);
-  const Y31 = Math.max((C19/Y16 + Y27) * Y15 * K9 * Y12, 0);
-  const Y32 = Math.max(Y30 + Y31, 1);
+  const effK8  = AG8 / Math.max(AG8 + Math.max(AB8 - (C18 + dPf) - Y25, 0), 1) - 0.1;
+  const effK9  = AH8 / Math.max(AH8 + Math.max(AD8 - (C20 + dHs) - Y23, 0), 1);
+  const effY7  = Y7 + dHsDmg;
+  const effY8  = Y8 + dKz;
+  const effY24 = Y24 + dCrit;
+  const effY26 = Y26 + dAtk;
+  const effY27 = Y27 + dEl;
 
+  // 1. 總實戰命中與 100% 滿命中溢出結算
   const AB35 = (st.C59 === '開' ? 1 : 0) * AB23;
-  const critDiff = (C22/(1+0.06*AK30)+Y24)*Y14 - AE8;
-  const rawK10 = critDiff <= 0 ? 0 : 115 * critDiff / Math.max(critDiff + AJ8, 1) / 100;
-  const K10 = Math.min(Math.max(rawK10 + 0.05*AB27, 0), 1 - 0.35*AB35);
-
-  const hitDiff = C21 + Y22*(1+0.04*AK33) - AF8;
+  const totalHit = (C21 + dHit) + Y22 * (1 + 0.04 * AK33);
+  const hitDiff = totalHit - AF8;
   const K11 = Math.min(Math.max(0.95 + 1.43 * hitDiff / Math.max(hitDiff + AI8, 1), 0), 1);
-  const K12 = Y31 / Y32;
-  const C23_val = C23/100;
-  const Y33 = (1 - K11)*0.5 + K11*(1 + (K10 + Math.min(1 - K10, AI34)*AI61)*(C23_val + Y7 - 1));
+  const reqHit = AF8 + (0.05 / 1.38) * AI8;
+  const overflowHit = Math.max(totalHit - reqHit, 0);
 
-  const AG53 = (st.C92==='開啟' ? C93 : G55*G56) / (1 + Y19 + Y20 + Y21);
-  const AG54 = (st.C92==='開啟' ? C94 : G55*(1 - C98 - C95 - G56)) / (1 + Y20 + Y21);
+  // 2. 天后·海晏定瀾珠優先轉換（最多 666 溢出命中 -> 實戰會心）
+  const haiyanCnt = ov.haiyanCnt !== undefined
+    ? ov.haiyanCnt
+    : Object.values(st.oldEquip || {}).filter(x => x === '天后·海晏定瀾珠').length;
+  const haiyanConv = haiyanCnt > 0 ? Math.min(overflowHit, 666 * haiyanCnt) : 0;
+  const remOverflowHit = overflowHit - haiyanConv;
+
+  // 3. 總實戰會心（含天后轉化）與 65% 上限溢出結算
+  const totalCrit = (C22 / (1 + 0.06 * AK30) + effY24) * Y14 + haiyanConv;
+  const critDiff = totalCrit - AE8;
+  const rawK10 = critDiff <= 0 ? 0 : 115 * critDiff / Math.max(critDiff + AJ8, 1) / 100;
+  const critCap = 1 - 0.35 * AB35;
+  const K10 = Math.min(Math.max(rawK10 + 0.05 * AB27, 0), critCap);
+  const targetFormulaCrit = Math.max(critCap - 0.05 * AB27, 0);
+  const reqCritDiff = targetFormulaCrit >= 1.15 ? Infinity : (AJ8 * targetFormulaCrit) / (1.15 - targetFormulaCrit);
+  const overflowCrit = AB35 === 1 ? Math.max(critDiff - reqCritDiff, 0) : 0;
+
+  // 4. 先計算基礎內外功/元素區以判定「元素傷害占比是否 > 50%」
+  const Y28 = (81.5 - 4 * AB55) * C57 - 298 - 9.5 * AB55;
+  const baseY30 = Math.max((effY8 + (C14 / Y6 + effY26) * Y5 - AC8 + Y28) * effK8 * Y13, 0);
+  const baseY31 = Math.max((C19 / Y16 + effY27) * Y15 * effK9 * Y12, 0);
+  const isElemDominant = (baseY31 / Math.max(baseY30 + baseY31, 1)) > 0.5;
+
+  // 5. 奕策制變轉換（不吃 Y5 攻擊% 與 Y15 元素% 加成）
+  const yiceAtk  = (AB35 === 1 && !isElemDominant) ? (remOverflowHit * 2 + overflowCrit * (5 / 3)) : 0;
+  const yiceElem = (AB35 === 1 && isElemDominant)  ? (remOverflowHit * (18 / 14) + overflowCrit * (15 / 14)) : 0;
+
+  const Y30 = Math.max((effY8 + yiceAtk + (C14 / Y6 + effY26) * Y5 - AC8 + Y28) * effK8 * Y13, 0);
+  const Y31 = Math.max(((C19 / Y16 + effY27) * Y15 + yiceElem) * effK9 * Y12, 0);
+  const Y32 = Math.max(Y30 + Y31, 1);
+  const K12 = Y31 / Y32;
+
+  const C23_val = C23 / 100;
+  const Y33 = (1 - K11) * 0.5 + K11 * (1 + (K10 + Math.min(1 - K10, AI34) * AI61) * (C23_val + effY7 - 1));
+  const AG53 = (st.C92 === '開啟' ? C93 : G55 * G56) / (1 + Y19 + Y20 + Y21);
+  const AG54 = (st.C92 === '開啟' ? C94 : G55 * (1 - C98 - C95 - G56)) / (1 + Y20 + Y21);
   const AG55 = C95 / (1 + Y21);
-  const AG56 = (st.C92==='開啟' ? C96 : (1 - G55)*G56) / (1 + Y19 + Y20);
-  const AG57 = (st.C92==='開啟' ? C97 : (1 - G55)*(1 - C98 - C95 - G56)) / (1 + Y20);
+  const AG56 = (st.C92 === '開啟' ? C96 : (1 - G55) * G56) / (1 + Y19 + Y20);
+  const AG57 = (st.C92 === '開啟' ? C97 : (1 - G55) * (1 - C98 - C95 - G56)) / (1 + Y20);
   const AG58 = C98;
   const agSum = AG53 + AG54 + AG55 + AG56 + AG57 + AG58;
   const Y34 = agSum > 0.0001 ? 1 / agSum : 1;
-  const Y35 = Math.max(Y17*AB23 + Y18*AB24, 0.01);
+  const Y35 = Math.max((Y17 + dKzp) * AB23 + Y18 * AB24, 0.01);
   const Y36 = Y33 * Y35 * Y34;
   const K13 = Y36 * Y32;
-  const K14 = Math.max(AF8 + 0.05/1.38*AI8 - Y22*(1 + 0.04*AK33), 0);
+  const K14 = Math.max(AF8 + 0.05 / 1.38 * AI8 - Y22 * (1 + 0.04 * AK33), 0);
   const K15 = Math.max(AD8 - Y23, 0);
-
-  const AB36 = ((((C22/(1+0.06*AK30)+Y24)*Y14 - AE8 + AJ8 - AJ8/(1 - (0.65 - 0.05*AB27)/1.15)) * AB23) > 0);
+  const AB36 = ((((C22 / (1 + 0.06 * AK30) + Y24) * Y14 - AE8 + AJ8 - AJ8 / (1 - (0.65 - 0.05 * AB27) / 1.15)) * AB23) > 0);
   const AB37 = Math.max(C21 - K14, 0) * AB23 > 0;
-
   const fnAtk = (X, Y) => ((Y8 + (C14/Y6 + Y26 + X - X*Y)*Y5 - AC8 + Y28)*K8*Y13 + Y31) / Math.max((Y8 + (C14/Y6 + Y26 - X*Y)*Y5 - AC8 + Y28)*K8*Y13 + Y31, 1) - 1;
   const fnEl  = (X, Y) => ((C19/Y16 + Y27 + X - X*Y)*Y15*K9*Y12 + Y30) / Math.max((C19/Y16 + Y27 - X*Y)*Y15*K9*Y12 + Y30, 1) - 1;
   const fnPf  = (X, Y) => ((AG8/(AG8 + Math.max(AB8 - X + X*Y - C18 - Y25, 0)) - 0.1)*(Y8 + (C14/Y6 + Y26)*Y5 - AC8 + Y28)*Y13 + Y31) / Math.max((AG8/(AG8 + Math.max(AB8 + X*Y - C18 - Y25, 0)) - 0.1)*(Y8 + (C14/Y6 + Y26)*Y5 - AC8 + Y28)*Y13 + Y31, 1) - 1;
@@ -1173,10 +1215,8 @@ function calcEngine(st) {
   const fnAllSk  = (X, Y) => { const s = AG53+AG54+AG56+AG57; return (1 + (X - X*Y)*s) / Math.max(1 - X*Y*s, 0.01) - 1; };
   const fnOneSk  = (X, Y) => { const s = AG53+AG56; return (1 + (X - X*Y)*s) / Math.max(1 - X*Y*s, 0.01) - 1; };
   const fnClsSk  = (X, Y) => { const s = AG53+AG54; return (1 + (X - X*Y)*s) / Math.max(1 - X*Y*s, 0.01) - 1; };
-
   const V22 = Math.max(safeNum(st.sub.qel[3], 335), 1), V20 = Math.max(safeNum(st.sub.sk[3], 419), 1);
   const AB38 = AB25 * fnEl(V22, 0) / V22 / Y15 / 14 + AB26 * (fnKz(V20, 0)*AB23) / V20 / 9;
-
   const fnCrit = (X, Y) => {
     if (AB36) return X * 15 * AB38 * AB35;
     const base = (C22/(1+AK30*0.06) + Y24 - X*Y)*Y14 - AE8;
@@ -1187,7 +1227,6 @@ function calcEngine(st) {
     const mD   = (1-K11)*0.5 + K11*(1 + (crD + Math.min(1-crD, AI34)*AI61)*(C23_val + Y7 - 1));
     return mN / Math.max(mD, 0.01) - 1;
   };
-
   const fnHit = (X, Y) => {
     const bH = C21 + Y22*(1+0.04*AK33) - X*Y*(1+0.04*AK33) - AF8;
     const nH = C21 + Y22*(1+0.04*AK33) + (X - X*Y)*(1+0.04*AK33) - AF8;
@@ -1198,7 +1237,6 @@ function calcEngine(st) {
     if (AB37) r += X * 18 * AB38 * AB35;
     return r;
   };
-
   const fnCritHs = (A, B, C, D) => {
     if (AB36) {
       const mN = (1-K11)*0.5 + K11*(1 + (K10 + Math.min(1-K10, AI34)*AI61)*(C23_val + Y7 + C - D - 1));
@@ -1213,20 +1251,16 @@ function calcEngine(st) {
     const mD   = (1-K11)*0.5 + K11*(1 + (crD + Math.min(1-crD, AI34)*AI61)*(C23_val + Y7 - 1 - D));
     return mN / Math.max(mD, 0.01) - 1;
   };
-
-  // 已修復：破防穿透率改為正確相乘 (*)
   const fnAll = (A, B, C, D, E, F, G) => {
     const num = (Y8 + (C14/Y6 + Y26 + A)*Y5 - AC8 + Y28 + B)
               * (AG8/Math.max(AG8 + Math.max(AB8 - C18 - Y25 - C, 0), 1) - 0.1) * (Y13 + D)
               + (C19/Y16 + Y27 + E)*Y15*(AH8/Math.max(AH8 + Math.max(AD8 - C20 - Y23 - F, 0), 1))*(Y12 + G);
     return num / Y32 - 1;
   };
-
   const fnSf = (X, Y) => fnCrit(1.6*X + 0.6*X*AK38, Y) + fnHit(X*0.83*(1+AK37), Y) + fnEl(X*1.07*AK36, Y);
   const fnQh = (X) => fnAll(X*14/3, 0, X*2, 0, 0, 0, 0);
   const fnGg = (X) => fnAll(X*AK39*1.65, 0, X*2*AK40, 0, (AK43+AK46)*1.07*X, 0, 0);
   const fnNl = (X) => fnAll(X*AK41*1.65, 0, 0, 0, 0, 0, 0);
-
   const C71 = safeNum(st.C71)/100;
   const ngYields = [
     { name:'破戟', p: fnPctAtk(0.03+0.035*AB26, AG28/0.03)+fnPctEl(0.03+0.035*AB25, AG28/0.03), l: fnPctAtk(0.04+0.045*AB26, AG28/0.04)+fnPctEl(0.04+0.045*AB25, AG28/0.04) },
@@ -1254,7 +1288,6 @@ function calcEngine(st) {
     { name:'金周天(三金參考)', p: (K11+K11*(K10-AB27*0.05+0.04)*(C23_val+Y7-1))/Math.max(K11+K11*(K10-AB27*0.05)*(C23_val+Y7-1),0.01)-1 + fnHsDmg(0.2*C88, AB27), l: (K11+K11*(K10-AB27*0.05+0.05)*(C23_val+Y7-1))/Math.max(K11+K11*(K10-AB27*0.05)*(C23_val+Y7-1),0.01)-1 + fnHsDmg(0.27*C88, AB27) },
     { name:'火周天(三火參考)', p: fnPctKz(0.03, AB28)*AB23 + C71, l: fnPctKz(0.04, AB28)*AB23 + fnZeng(0.08-0.5/C79, 0.08-0.5/C79, AB28) + C71 }
   ];
-
   const C72 = safeNum(st.C72)/100, C73 = safeNum(st.C73)/100;
   const forgings = [
     { w:'嘯鯨掀濤', wp:(fnPf(800,0)+fnAtk(800,0)+fnZeng(0.03,0.03,0))*2/3, wo:(fnPf(1000,0)+fnAtk(1000,0)+fnZeng(0.04,0.04,0))*2/3,
@@ -1266,12 +1299,12 @@ function calcEngine(st) {
     { w:'青刃掠森', wp:fnKz(960,0)*AB23+fnEl(600,0)+C73*0.8, wo:fnKz(1200,0)*AB23+fnEl(750,0)+C73,
       s:'凜脈催元', sp:fnCritHs(850,0,0.06,0), so:fnCritHs(1000,0,0.08,0) }
   ];
-
   const j70 = fnAll(safeNum(st.J62), safeNum(st.J63), safeNum(st.J64), 0, safeNum(st.J65), safeNum(st.J68), 0)
             + fnHit(safeNum(st.J67), 0)
             + fnCritHs(safeNum(st.J66), 0, safeNum(st.J69)/100, 0);
-
-  const equipRes = calcEquipComparison(st, { C21, K14, AB23, AB24, AD24, AK36, AK37, AK38, AK39, AK40, AK41, AK42, AG51, Y35, fnAll, fnCritHs, fnHit, fnPctKz });
+  const equipRes = ov._isRecalc
+    ? null
+    : calcEquipComparison(st, { K13, C21, K14, AB23, AB24, AD24, AK36, AK37, AK38, AK39, AK40, AK41, AK42, AG51, Y35, fnAll, fnCritHs, fnHit, fnPctKz });
 
   return {
     cls, K8, K9, K10, K11, K12, K13, K14, K15, standElemPen,
@@ -1519,21 +1552,25 @@ function calcEquipComparison(st, ctx) {
   const P88 = AC135 + AL135*2 + AJ135*2*AK40;
   const Q88 = AG135 + AM135*1.07*AK36 + (wN.e - wO.e) + (safeNum(st.newFStat.wEl) - safeNum(st.oldFStat.wEl));
   const R88 = AB135;
-  const rawT88 = AF135 + AM135*(0.83 + 0.83*AK37);
+  const rawT88 = AF135 + AM135 * (0.83 + 0.83 * AK37);
+  const rawS88 = AE135 + AK135 * AK42 + AM135 * (1.6 + 0.6 * AK38);
   const oldHaiyanConv = cntOld('天后·海晏定瀾珠') > 0 ? Math.min(Math.max(C21 - K14, 0), 666 * cntOld('天后·海晏定瀾珠')) : 0;
   const newHaiyanConv = cntNew('天后·海晏定瀾珠') > 0 ? Math.min(Math.max((C21 + rawT88) - K14, 0), 666 * cntNew('天后·海晏定瀾珠')) : 0;
-  const S88 = AE135 + AK135*AK42 + AM135*(1.6 + 0.6*AK38) + (newHaiyanConv - oldHaiyanConv);
+  const S88 = rawS88 + (newHaiyanConv - oldHaiyanConv);
   const T88 = rawT88 - (newHaiyanConv - oldHaiyanConv);
-  const U88 = (AM137 - AK137 + AH137)*AB23 + (safeNum(st.newExtra.kzp) - safeNum(st.oldExtra.kzp))/100 + (safeNum(st.newExtra.hsDmg) - safeNum(st.oldExtra.hsDmg))/100;
+  const U88 = (AM137 - AK137 + AH137) * AB23 + (safeNum(st.newExtra.kzp) - safeNum(st.oldExtra.kzp)) / 100 + (safeNum(st.newExtra.hsDmg) - safeNum(st.oldExtra.hsDmg)) / 100;
   const V88 = AH135;
 
-  const AI143 = fnAll(N88, O88, P88, 0, Q88, R88, 0);
-  const AH140 = fnCritHs(S88, 0, V88, 0);
-  const AI140 = fnHit(T88, 0);
-  const AL140 = U88 / Y35;
-  const AM140 = (safeNum(st.S56)/100)*diff('雲皎·蜃影鳴環·一三九') + (safeNum(st.S57)/100)*(diff('朱顏·卻火神翎·一四一·身法') + diff('朱顏·卻火神翎·一四一·幸運'));
+  // 完整重算新套路實戰期望傷害（自動結算天后優先轉換與奕策制變）
+  const newSim = calcEngine(st, {
+    _isRecalc: true,
+    dAtk: N88, dKz: O88, dPf: P88, dEl: Q88, dHs: R88,
+    dCrit: rawS88, dHit: rawT88, dKzp: U88, dHsDmg: V88,
+    haiyanCnt: cntNew('天后·海晏定瀾珠')
+  });
 
-  const totalR77 = AI143 + AH140 + AM140 + AL140 + AI140;
+  const AM140 = (safeNum(st.S56) / 100) * diff('雲皎·蜃影鳴環·一三九') + (safeNum(st.S57) / 100) * (diff('朱顏·卻火神翎·一四一·身法') + diff('朱顏·卻火神翎·一四一·幸運'));
+  const totalR77 = (newSim.K13 / Math.max(ctx.K13, 1) - 1) + AM140;
   return {
     totalR77, oSet4, oSet2, oAcc2, nSet4, nSet2, nAcc2,
     deltas: { N88, O88, P88, Q88, R88, S88, T88, U88, V88 }
