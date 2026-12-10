@@ -1166,7 +1166,7 @@ function calcEngine(st, ov = {}) {
   const totalCrit = (C22 / (1 + 0.06 * AK30) + effY24) * Y14 + haiyanConv;
   const critDiff = totalCrit - AE8;
   const rawK10 = critDiff <= 0 ? 0 : 115 * critDiff / Math.max(critDiff + AJ8, 1) / 100;
-  const critCap = 1 - 0.35 * AB35;
+  const critCap = 1;
   const K10 = Math.min(Math.max(rawK10 + 0.05 * AB27, 0), critCap);
   const yiceCritStart = AB35 === 1 ? 0.53 : critCap;
   const targetFormulaCrit = Math.max(yiceCritStart - 0.05 * AB27, 0);
@@ -2053,11 +2053,10 @@ function recalc() {
     ? `<div class="hint warn">站街 ${r.standElemPen.toFixed(1)}% ｜ 還差 ${ignoreLack} 點滿穿透</div>`
     : `<div class="hint ok">站街 ${r.standElemPen.toFixed(1)}% ｜ 元素穿透已滿</div>`;
 
-  const critCap = 1 - 0.35 * r.AB35;
+  const critCap = 1;
   const critHint = r.K10 >= critCap - 0.001
-    ? `<div class="hint ok">已達會心上限 (${fmtPct(critCap, 0)})</div>`
-    : `<div class="hint">距離上限差 ${fmtPct(critCap - r.K10, 1)}</div>`;
-
+    ? `<div class="hint ok">已達滿會心 (100%)</div>`
+    : `<div class="hint ok">${r.AB35 === 1 ? '弈策轉化生效中（無65%封頂）' : `距離滿會心差 ${fmtPct(critCap - r.K10, 1)}`}</div>`;
   const safeK13 = isFinite(r.K13) && !isNaN(r.K13) ? r.K13 : 0;
 
   document.getElementById('kpiBar').innerHTML = `
