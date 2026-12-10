@@ -1450,7 +1450,8 @@ function calcEquipComparison(st, ctx) {
   dHs += 946*(diff('PVP橙戒·一四一')+diff('PVE橙戒·一四一')) + 732*diff('浮墨·千帆無恨戒') + 657*diff('無常·亦有道') + 439*diff('金鱗·龍睛石戒') + (783+480)*diff('雲皎·蜃影鳴環·一三九');
   dMz += 2853*(diff('PVP橙戒·一四一')+diff('PVE橙戒·一四一')) + 2373*diff('浮墨·千帆無恨戒') + 2154*diff('無常·亦有道') + 1537*diff('金鱗·龍睛石戒') + 2539*diff('雲皎·蜃影鳴環·一三九');
   dHsd += 0.103*(diff('PVP橙戒·一四一')+diff('PVE橙戒·一四一'));
-  dSk += 3499*diff('PVE橙戒·一四一') + 2709*diff('浮墨·千帆無恨戒');
+  dSk += 3499*diff('PVE橙戒·一四一');
+  dJq += 2709*diff('浮墨·千帆無恨戒');
   dHx += 850*diff('浮墨·千帆無恨戒');
   dAtk += 500*diff('金鱗·龍睛石戒');
   dEl += 300*diff('金鱗·龍睛石戒');
@@ -1557,7 +1558,7 @@ function calcEquipComparison(st, ctx) {
   const newHaiyanConv = cntNew('天后·海晏定瀾珠') > 0 ? Math.min(Math.max((C21 + rawT88) - K14, 0), 666 * cntNew('天后·海晏定瀾珠')) : 0;
   const S88 = rawS88 + (newHaiyanConv - oldHaiyanConv);
   const T88 = rawT88 - (newHaiyanConv - oldHaiyanConv);
-  const U88 = (AM137 - AK137 + AH137) * AB23 + (safeNum(st.newExtra.kzp) - safeNum(st.oldExtra.kzp)) / 100 + (safeNum(st.newExtra.hsDmg) - safeNum(st.oldExtra.hsDmg)) / 100;
+  const U88 = (AM137 - AK137 + AH137) * AB23 + (safeNum(st.newExtra.kzp) - safeNum(st.oldExtra.kzp)) / 100;
   const V88 = AH135;
 
   // 完整重算新套路實戰期望傷害（自動結算天后優先轉換與奕策制變）
