@@ -1198,11 +1198,48 @@ function calcEngine(st, ov = {}) {
   const Y34 = agSum > 0.0001 ? 1 / agSum : 1;
   const Y35 = Math.max((Y17 + dKzp) * AB23 + Y18 * AB24, 0.01);
   const Y36 = Y33 * Y35 * Y34;
-  const K13 = Y36 * Y32;
   const K14 = Math.max(AF8 + 0.05 / 1.38 * AI8 - Y22 * (1 + 0.04 * AK33), 0);
   const K15 = Math.max(AD8 - Y23, 0);
-  const AB36 = ((((C22 / (1 + 0.06 * AK30) + Y24) * Y14 - AE8 + AJ8 - AJ8 / (1 - (0.65 - 0.05 * AB27) / 1.15)) * AB23) > 0);
-  const AB37 = Math.max(C21 - K14, 0) * AB23 > 0;
+  const critCap = 1 - 0.35 * AB35;
+  // 弈策會心「較低收益部分」起算線（實戰約 53% 會心率開始轉換，上限仍為 65%）
+  const yiceCritStart = AB35 > 0 ? 0.53 : critCap;
+
+  const critRateFromRaw = (rawCrit) => {
+    const diffVal = (rawCrit / (1 + 0.06 * AK30) + Y24) * Y14 - AE8;
+    if (diffVal <= 0) return Math.min(Math.max(0.05 * AB27, 0), critCap);
+    const r = 115 * diffVal / Math.max(diffVal + AJ8, 1) / 100 + 0.05 * AB27;
+    return Math.min(Math.max(r, 0), critCap);
+  };
+
+  // 反推達到指定實戰會心率所需的面板會心基準線
+  let critStartPts = Math.max(C22 * 2, 20000);
+  if (AB35 > 0) {
+    let lo = 0, hi = Math.max(C22 * 2, 20000);
+    for (let i = 0; i < 45; i++) {
+      const mid = (lo + hi) / 2;
+      if (critRateFromRaw(mid) >= yiceCritStart - 1e-7) hi = mid;
+      else lo = mid;
+    }
+    critStartPts = hi;
+  }
+
+  // 弈策制變實戰轉換：無上限 + 吃 Y5/Y15 百分比加成 + 自動取高傷方向
+  const calcYiceDmg = (rawHit, rawCrit) => {
+    if (AB35 <= 0) return 0;
+    const ovHit = Math.max(rawHit - K14, 0);
+    const ovCrit = Math.max(rawCrit - critStartPts, 0);
+    if (ovHit <= 0 && ovCrit <= 0) return 0;
+
+    const convAtk = ovHit * 2 + ovCrit * 1.667;
+    const convEl  = ovHit * 1.28 + ovCrit * 1.07;
+    const atkGain = convAtk * Y5 * K8 * Y13;
+    const elGain  = convEl  * Y15 * K9 * Y12;
+    return Math.max(atkGain, elGain) * Y33 * Y35 * Y34;
+  };
+
+  const yiceBonusDmg = calcYiceDmg(C21, C22);
+  const K13 = Y36 * Y32 + yiceBonusDmg;
+
   const fnAtk = (X, Y) => ((Y8 + (C14/Y6 + Y26 + X - X*Y)*Y5 - AC8 + Y28)*K8*Y13 + Y31) / Math.max((Y8 + (C14/Y6 + Y26 - X*Y)*Y5 - AC8 + Y28)*K8*Y13 + Y31, 1) - 1;
   const fnEl  = (X, Y) => ((C19/Y16 + Y27 + X - X*Y)*Y15*K9*Y12 + Y30) / Math.max((C19/Y16 + Y27 - X*Y)*Y15*K9*Y12 + Y30, 1) - 1;
   const fnPf  = (X, Y) => ((AG8/(AG8 + Math.max(AB8 - X + X*Y - C18 - Y25, 0)) - 0.1)*(Y8 + (C14/Y6 + Y26)*Y5 - AC8 + Y28)*Y13 + Y31) / Math.max((AG8/(AG8 + Math.max(AB8 + X*Y - C18 - Y25, 0)) - 0.1)*(Y8 + (C14/Y6 + Y26)*Y5 - AC8 + Y28)*Y13 + Y31, 1) - 1;
@@ -1216,41 +1253,42 @@ function calcEngine(st, ov = {}) {
   const fnAllSk  = (X, Y) => { const s = AG53+AG54+AG56+AG57; return (1 + (X - X*Y)*s) / Math.max(1 - X*Y*s, 0.01) - 1; };
   const fnOneSk  = (X, Y) => { const s = AG53+AG56; return (1 + (X - X*Y)*s) / Math.max(1 - X*Y*s, 0.01) - 1; };
   const fnClsSk  = (X, Y) => { const s = AG53+AG54; return (1 + (X - X*Y)*s) / Math.max(1 - X*Y*s, 0.01) - 1; };
-  const V22 = Math.max(safeNum(st.sub.qel[3], 335), 1), V20 = Math.max(safeNum(st.sub.sk[3], 419), 1);
-  const AB38 = AB25 * fnEl(V22, 0) / V22 / Y15 / 14 + AB26 * (fnKz(V20, 0)*AB23) / V20 / 9;
+
   const fnCrit = (X, Y) => {
-    if (AB36) return X * 15 * AB38 * AB35;
     const base = (C22/(1+AK30*0.06) + Y24 - X*Y)*Y14 - AE8;
     const num  = (C22/(1+AK30*0.06) + Y24 + X - X*Y)*Y14 - AE8;
-    const crN  = Math.min(Math.max(num <= 0 ? 0 : 115*num/Math.max(num+AJ8,1)/100 + 0.05*AB27, 0), 1 - 0.35*AB35);
-    const crD  = Math.min(Math.max(base <= 0 ? 0 : 115*base/Math.max(base+AJ8,1)/100 + 0.05*AB27, 0), 1 - 0.35*AB35);
+    const crN  = Math.min(Math.max(num <= 0 ? 0 : 115*num/Math.max(num+AJ8,1)/100 + 0.05*AB27, 0), critCap);
+    const crD  = Math.min(Math.max(base <= 0 ? 0 : 115*base/Math.max(base+AJ8,1)/100 + 0.05*AB27, 0), critCap);
     const mN   = (1-K11)*0.5 + K11*(1 + (crN + Math.min(1-crN, AI34)*AI61)*(C23_val + Y7 - 1));
     const mD   = (1-K11)*0.5 + K11*(1 + (crD + Math.min(1-crD, AI34)*AI61)*(C23_val + Y7 - 1));
-    return mN / Math.max(mD, 0.01) - 1;
+    const yN   = calcYiceDmg(C21, C22 + X - X*Y);
+    const yD   = calcYiceDmg(C21, C22 - X*Y);
+    return (Y32 * mN * Y35 * Y34 + yN) / Math.max(Y32 * mD * Y35 * Y34 + yD, 1) - 1;
   };
+
   const fnHit = (X, Y) => {
     const bH = C21 + Y22*(1+0.04*AK33) - X*Y*(1+0.04*AK33) - AF8;
     const nH = C21 + Y22*(1+0.04*AK33) + (X - X*Y)*(1+0.04*AK33) - AF8;
     const hrN = Math.min(Math.max(0.95 + 1.43*nH/Math.max(nH + AI8, 1), 0), 1);
     const hrD = Math.min(Math.max(0.95 + 1.43*bH/Math.max(bH + AI8, 1), 0), 1);
     const ct  = 0.5 + (K10 + Math.min(1-K10, AI34)*AI61)*(C23_val + Y7 - 1);
-    let r = (hrN*ct + 0.5) / Math.max(hrD*ct + 0.5, 0.01) - 1;
-    if (AB37) r += X * 18 * AB38 * AB35;
-    return r;
+    const mN  = hrN * ct + 0.5;
+    const mD  = hrD * ct + 0.5;
+    const yN  = calcYiceDmg(C21 + X - X*Y, C22);
+    const yD  = calcYiceDmg(C21 - X*Y, C22);
+    return (Y32 * mN * Y35 * Y34 + yN) / Math.max(Y32 * mD * Y35 * Y34 + yD, 1) - 1;
   };
+
   const fnCritHs = (A, B, C, D) => {
-    if (AB36) {
-      const mN = (1-K11)*0.5 + K11*(1 + (K10 + Math.min(1-K10, AI34)*AI61)*(C23_val + Y7 + C - D - 1));
-      const mD = (1-K11)*0.5 + K11*(1 + (K10 + Math.min(1-K10, AI34)*AI61)*(C23_val + Y7 - D - 1));
-      return A * 15 * AB38 * AB35 + (mN / Math.max(mD, 0.01) - 1);
-    }
     const base = (C22/(1+AK30*0.06) + Y24 - B)*Y14 - AE8;
     const num  = (C22/(1+AK30*0.06) + Y24 + A - B)*Y14 - AE8;
-    const crN  = Math.min(Math.max(num <= 0 ? 0 : 115*num/Math.max(num+AJ8,1)/100 + 0.05*AB27, 0), 1 - 0.35*AB35);
-    const crD  = Math.min(Math.max(base <= 0 ? 0 : 115*base/Math.max(base+AJ8,1)/100 + 0.05*AB27, 0), 1 - 0.35*AB35);
+    const crN  = Math.min(Math.max(num <= 0 ? 0 : 115*num/Math.max(num+AJ8,1)/100 + 0.05*AB27, 0), critCap);
+    const crD  = Math.min(Math.max(base <= 0 ? 0 : 115*base/Math.max(base+AJ8,1)/100 + 0.05*AB27, 0), critCap);
     const mN   = (1-K11)*0.5 + K11*(1 + (crN + Math.min(1-crN, AI34)*AI61)*(C23_val + Y7 - 1 + C - D));
     const mD   = (1-K11)*0.5 + K11*(1 + (crD + Math.min(1-crD, AI34)*AI61)*(C23_val + Y7 - 1 - D));
-    return mN / Math.max(mD, 0.01) - 1;
+    const yN   = calcYiceDmg(C21, C22 + A - B);
+    const yD   = calcYiceDmg(C21, C22 - B);
+    return (Y32 * mN * Y35 * Y34 + yN) / Math.max(Y32 * mD * Y35 * Y34 + yD, 1) - 1;
   };
   const fnAll = (A, B, C, D, E, F, G) => {
     const num = (Y8 + (C14/Y6 + Y26 + A)*Y5 - AC8 + Y28 + B)
