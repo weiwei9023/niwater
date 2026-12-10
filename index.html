@@ -785,10 +785,12 @@ const DEFAULT_STATE = {
     { name:'自訂收益內功', customTrait:5.0, eq:'未裝配', stats:[['攻擊',148],['無',0],['無',0],['無',0],['無',0],['無',0],['無',0]] }
   ],
   oldNgSet: {
+    gold:'三金', fire:'三火', wood:'一木',
     traits:[['日月兩儀','普通'],['點明爐','普通'],['日月兩儀','普通'],['日月兩儀','普通'],['日月兩儀','普通'],['日月兩儀','普通']],
     stats:{ gg:100, main:100, sf:100, nl:100, mz:100, pf:100, hx:100, bel:100, qel:100, maxA:100, minA:100, atk:100, sk:100 }
   },
   newNgSet: {
+    gold:'三金', fire:'無', wood:'三木',
     traits:[['破戟','普通'],['掠時紋','普通'],['嘯淩雲','普通'],['昆吾斷玉','普通'],['點明爐','普通'],['狩穹','靈韻']],
     stats:{ gg:100, main:100, sf:100, nl:100, mz:100, pf:100, hx:100, bel:100, qel:100, maxA:100, minA:100, atk:100, sk:100 }
   }
@@ -1974,14 +1976,32 @@ function renderNgBuildTab() {
     </div>`;
   }).join('');
 
+  window.copyOldToNewNgSet = function() {
+    S.newNgSet = structuredClone(S.oldNgSet);
+    renderNgBuildTab();
+    recalc();
+    showToast('已將原內功組合（含周天與詞條）複製至新組合');
+  };
   const renderSetSide = (key, title) => {
     const obj = S[key];
     const statFields = [
       ['gg','根骨'],['main','力量/氣海'],['sf','身法'],['nl','耐力'],['mz','命中'],['pf','破防'],
       ['hx','會心'],['bel','本命元素'],['qel','全元素攻擊'],['maxA','最大攻擊'],['minA','最小攻擊'],['atk','攻擊'],['sk','首領克制']
     ];
+    const ztSelect = (field, label, opts) => `
+      <div class="form-row" style="margin-bottom:4px">
+        <label>${label}</label>
+        <select style="width:92px" onchange="S.${key}.${field}=this.value;recalc()">
+          ${opts.map(o=>`<option ${(obj[field]||'無')===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </div>`;
     return `<div style="background:#11192a;padding:10px;border-radius:8px;border:1px solid var(--border)">
       <h3>${title}</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px">
+        ${ztSelect('gold', '金周天', ['無','一金','二金','三金'])}
+        ${ztSelect('fire', '火周天', ['無','一火','二火','三火'])}
+        ${ztSelect('wood', '木周天', ['無','一木','二木','三木'])}
+      </div>
       ${obj.traits.map((tr, i) => `
         <div class="form-row" style="margin-bottom:4px">
           <label>特性 ${i+1}</label>
@@ -1997,7 +2017,12 @@ function renderNgBuildTab() {
       </div>
     </div>`;
   };
-  document.getElementById('ngSetCompareContainer').innerHTML = renderSetSide('oldNgSet', '原內功組合（輸入面板時對應）') + renderSetSide('newNgSet', '新內功組合');
+  document.getElementById('ngSetCompareContainer').innerHTML =
+    `<div style="grid-column:1/-1;display:flex;justify-content:flex-end;margin-bottom:-6px">
+      <button class="sm" onclick="copyOldToNewNgSet()">新組合複製原內功</button>
+    </div>` +
+    renderSetSide('oldNgSet', '原內功組合（輸入面板時對應）') +
+    renderSetSide('newNgSet', '新內功組合');
 }
 
 function recalc() {
@@ -2272,23 +2297,40 @@ function recalc() {
     if (el) el.textContent = fmtPct(tot);
   });
 
-  const oTrSum = S.oldNgSet.traits.reduce((a,[n,q])=>a+findNg(n,q),0);
-  const nTrSum = S.newNgSet.traits.reduce((a,[n,q])=>a+findNg(n,q),0);
-  const trDiff = nTrSum - oTrSum;
+  const oldNgState = {
+    ...S,
+    C39: S.oldNgSet.gold || S.C39,
+    C40: S.oldNgSet.fire || S.C40,
+    C41: S.oldNgSet.wood || S.C41,
+    ng: S.oldNgSet.traits.map(([name, q]) => ({ name, q }))
+  };
+  const newNgState = {
+    ...S,
+    C39: S.newNgSet.gold || S.C39,
+    C40: S.newNgSet.fire || S.C40,
+    C41: S.newNgSet.wood || S.C41,
+    ng: S.newNgSet.traits.map(([name, q]) => ({ name, q }))
+  };
+  const oldNgSim = calcEngine(oldNgState, { _isRecalc: true });
+  const newTraitSim = calcEngine(newNgState, { _isRecalc: true });
   const oS = S.oldNgSet.stats, nS = S.newNgSet.stats;
-  const stDiff = r.fnAll(
-    (nS.atk-oS.atk) + ((nS.maxA+nS.minA)-(oS.maxA+oS.minA))/2 + (nS.gg-oS.gg)*1.65*r.AK39 + (nS.nl-oS.nl)*1.65*r.AK41 + (nS.main-oS.main)*14/3,
-    (nS.sk-oS.sk)*r.AB23,
-    (nS.pf-oS.pf) + 2*(nS.main-oS.main) + 2*(nS.gg-oS.gg)*r.AK40,
-    0,
-    (nS.qel-oS.qel) + (nS.bel-oS.bel)*r.C70 + 1.07*r.AK36*(nS.sf-oS.sf),
-    0, 0
-  ) + r.fnCrit((nS.hx-oS.hx) + (nS.sf-oS.sf)*(1.6+0.6*r.AK38) + (nS.nl-oS.nl)*r.AK42, 0)
-    + r.fnHit((nS.mz-oS.mz) + (nS.sf-oS.sf)*0.83*(1+r.AK37), 0);
-
+  const dNgAtk  = (nS.atk - oS.atk) + ((nS.maxA + nS.minA) - (oS.maxA + oS.minA)) / 2 + (nS.gg - oS.gg) * 1.65 * r.AK39 + (nS.nl - oS.nl) * 1.65 * r.AK41 + (nS.main - oS.main) * (14 / 3);
+  const dNgKz   = (nS.sk - oS.sk) * r.AB23;
+  const dNgPf   = (nS.pf - oS.pf) + 2 * (nS.main - oS.main) + 2 * (nS.gg - oS.gg) * r.AK40;
+  const dNgEl   = (nS.qel - oS.qel) + (nS.bel - oS.bel) * r.C70 + 1.07 * r.AK36 * (nS.sf - oS.sf);
+  const dNgCrit = (nS.hx - oS.hx) + (nS.sf - oS.sf) * (1.6 + 0.6 * r.AK38) + (nS.nl - oS.nl) * r.AK42;
+  const dNgHit  = (nS.mz - oS.mz) + (nS.sf - oS.sf) * 0.83 * (1 + r.AK37);
+  const newFullSim = calcEngine(newNgState, {
+    _isRecalc: true,
+    dAtk: dNgAtk, dKz: dNgKz, dPf: dNgPf, dEl: dNgEl, dCrit: dNgCrit, dHit: dNgHit
+  });
+  const fireDiff = ((newNgState.C40 === '三火' ? 1 : 0) - (oldNgState.C40 === '三火' ? 1 : 0)) * (safeNum(S.C71) / 100);
+  const trDiff = (newTraitSim.K13 / Math.max(oldNgSim.K13, 1) - 1) + fireDiff;
+  const totDiff = (newFullSim.K13 / Math.max(oldNgSim.K13, 1) - 1) + fireDiff;
+  const stDiff = totDiff - trDiff;
   document.getElementById('ngSetTraitDiff').textContent = fmtSignedPct(trDiff);
   document.getElementById('ngSetStatDiff').textContent = fmtSignedPct(stDiff);
-  document.getElementById('ngSetTotalDiff').textContent = fmtSignedPct(trDiff + stDiff);
+  document.getElementById('ngSetTotalDiff').textContent = fmtSignedPct(totDiff);
 
   document.getElementById('debugPoolTable').innerHTML = `
     <thead><tr><th>乘區名稱</th><th>即時數值</th><th>乘區名稱</th><th>即時數值</th></tr></thead>
