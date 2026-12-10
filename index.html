@@ -1153,9 +1153,48 @@ function calcEngine(st) {
   const Y34 = agSum > 0.0001 ? 1 / agSum : 1;
   const Y35 = Math.max(Y17*AB23 + Y18*AB24, 0.01);
   const Y36 = Y33 * Y35 * Y34;
-  const K13 = Y36 * Y32;
-  const K14 = Math.max(AF8 + 0.05/1.38*AI8 - Y22*(1 + 0.04*AK33), 0);
-  const K15 = Math.max(AD8 - Y23, 0);
+  const Y36 = Y33 * Y35 * Y34;
+const critCap = 1 - 0.35 * AB35;
+
+// 反推達到指定會心率所需的原始會心點數 C22
+const critRateFromRaw = (rawCrit) => {
+  const diffVal = (rawCrit / (1 + 0.06 * AK30) + Y24) * Y14 - AE8;
+  if (diffVal <= 0) return Math.min(Math.max(0.05 * AB27, 0), critCap);
+  const r = 115 * diffVal / Math.max(diffVal + AJ8, 1) / 100 + 0.05 * AB27;
+  return Math.min(Math.max(r, 0), critCap);
+};
+
+let overflowCritPts = 0;
+let overflowHitPts = 0;
+let yiceBonusDmg = 0;
+
+if (AB35 > 0 && K10 >= critCap - 1e-6) {
+  let lo = 0, hi = Math.max(C22 * 2, 20000);
+  for (let i = 0; i < 45; i++) {
+    const mid = (lo + hi) / 2;
+    if (critRateFromRaw(mid) >= critCap - 1e-7) hi = mid;
+    else lo = mid;
+  }
+  overflowCritPts = Math.max(C22 - hi, 0);
+}
+
+if (AB35 > 0 && C21 > K14) {
+  overflowHitPts = Math.max(C21 - K14, 0);
+}
+
+if (AB35 > 0 && (overflowCritPts > 0 || overflowHitPts > 0)) {
+  const useElem = K12 > 0.5;
+  const convAtk = overflowHitPts * 2 + overflowCritPts * 1.667;
+  const convEl  = overflowHitPts * 1.285 + overflowCritPts * 1.07;
+  // 不吃額外百分比加成：直接折算進最終傷害乘區，不乘攻擊%/元素攻%/克制%
+  yiceBonusDmg = useElem
+    ? convEl * K9 * Y12 * Y33 * Y35 * Y34
+    : convAtk * K8 * Y13 * Y33 * Y35 * Y34;
+}
+
+const K13 = Y36 * Y32 + yiceBonusDmg;
+const K14 = Math.max(AF8 + 0.05/1.38*AI8 - Y22*(1 + 0.04*AK33), 0);
+const K15 = Math.max(AD8 - Y23, 0);
 
   const AB36 = ((((C22/(1+0.06*AK30)+Y24)*Y14 - AE8 + AJ8 - AJ8/(1 - (0.65 - 0.05*AB27)/1.15)) * AB23) > 0);
   const AB37 = Math.max(C21 - K14, 0) * AB23 > 0;
