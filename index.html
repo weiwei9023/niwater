@@ -24,7 +24,7 @@
     --radius: 10px;
   }
   * { box-sizing: border-box; }
-body {
+  body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
     background: var(--bg);
@@ -1127,7 +1127,8 @@ function calcEngine(st, ov = {}) {
             + AM34*(15+5*C57)*18/24 + AM35 + AB39 + AB26*1200*AG27 + AM38*(C57*5+80) + 1000*AG38 + (AI48?(600+200*AI48)*2/3:0) + C52 + C54*14/3 + AK41*1.65*C54;
   const Y27 = AD23*(AD46*87*13/50 + AD45 + AD36 + AD34*250 + safeNum(st.G17)*AB23 + AD48*(13*C57-190)*2/5*1.1 + AD37*(200+C57) + AD38*360 + AD56)
             + AD23*AD40*safeNum(st.G33)*1.07*(C26*0.1+20)*AK36 + AM37*(176+8*C57) + AB25*750*AG27 + AI45*480 + AM47 + AB24*AL5*AD25 + 640*AG38 + 500*AI50 + AI51;
-// 套用換裝增量（主面板計算時 ov 為空，增量皆為 0）
+
+  // 套用換裝增量（主面板計算時 ov 為空，增量皆為 0）
   const dAtk   = safeNum(ov.dAtk);
   const dKz    = safeNum(ov.dKz);
   const dPf    = safeNum(ov.dPf);
@@ -1161,28 +1162,29 @@ function calcEngine(st, ov = {}) {
   const haiyanConv = haiyanCnt > 0 ? Math.min(overflowHit, 666 * haiyanCnt) : 0;
   const remOverflowHit = overflowHit - haiyanConv;
 
-  // 3. 總實戰會心（含天后轉化）與 65% 上限溢出結算
+  // 3. 總實戰會心（含天后轉化）、65% 上限與弈策會心「較低收益部分」(53%起算)溢出結算
   const totalCrit = (C22 / (1 + 0.06 * AK30) + effY24) * Y14 + haiyanConv;
   const critDiff = totalCrit - AE8;
   const rawK10 = critDiff <= 0 ? 0 : 115 * critDiff / Math.max(critDiff + AJ8, 1) / 100;
   const critCap = 1 - 0.35 * AB35;
   const K10 = Math.min(Math.max(rawK10 + 0.05 * AB27, 0), critCap);
-  const targetFormulaCrit = Math.max(critCap - 0.05 * AB27, 0);
+  const yiceCritStart = AB35 === 1 ? 0.53 : critCap;
+  const targetFormulaCrit = Math.max(yiceCritStart - 0.05 * AB27, 0);
   const reqCritDiff = targetFormulaCrit >= 1.15 ? Infinity : (AJ8 * targetFormulaCrit) / (1.15 - targetFormulaCrit);
   const overflowCrit = AB35 === 1 ? Math.max(critDiff - reqCritDiff, 0) : 0;
 
-  // 4. 先計算基礎內外功/元素區以判定「元素傷害占比是否 > 50%」
+  // 4. 弈策制變實戰轉換（1命中=2攻/1.28元素；1會心=1.667攻/1.07元素；吃 Y5/Y15 百分比加成、自動轉向高傷側、無上限）
   const Y28 = (81.5 - 4 * AB55) * C57 - 298 - 9.5 * AB55;
-  const baseY30 = Math.max((effY8 + (C14 / Y6 + effY26) * Y5 - AC8 + Y28) * effK8 * Y13, 0);
-  const baseY31 = Math.max((C19 / Y16 + effY27) * Y15 * effK9 * Y12, 0);
-  const isElemDominant = (baseY31 / Math.max(baseY30 + baseY31, 1)) > 0.5;
+  const rawConvAtk  = remOverflowHit * 2 + overflowCrit * 1.667;
+  const rawConvElem = remOverflowHit * 1.28 + overflowCrit * 1.07;
+  const convAtkGain  = rawConvAtk * Y5 * effK8 * Y13;
+  const convElemGain = rawConvElem * Y15 * effK9 * Y12;
+  const chooseAtk = convAtkGain >= convElemGain;
+  const yiceAtk  = (AB35 === 1 && chooseAtk)  ? rawConvAtk  : 0;
+  const yiceElem = (AB35 === 1 && !chooseAtk) ? rawConvElem : 0;
 
-  // 5. 奕策制變轉換（不吃 Y5 攻擊% 與 Y15 元素% 加成）
-  const yiceAtk  = (AB35 === 1 && !isElemDominant) ? (remOverflowHit * 2 + overflowCrit * (5 / 3)) : 0;
-  const yiceElem = (AB35 === 1 && isElemDominant)  ? (remOverflowHit * (18 / 14) + overflowCrit * (15 / 14)) : 0;
-
-  const Y30 = Math.max((effY8 + yiceAtk + (C14 / Y6 + effY26) * Y5 - AC8 + Y28) * effK8 * Y13, 0);
-  const Y31 = Math.max(((C19 / Y16 + effY27) * Y15 + yiceElem) * effK9 * Y12, 0);
+  const Y30 = Math.max((effY8 + (C14 / Y6 + effY26 + yiceAtk) * Y5 - AC8 + Y28) * effK8 * Y13, 0);
+  const Y31 = Math.max((C19 / Y16 + effY27 + yiceElem) * Y15 * effK9 * Y12, 0);
   const Y32 = Math.max(Y30 + Y31, 1);
   const K12 = Y31 / Y32;
 
@@ -1198,47 +1200,37 @@ function calcEngine(st, ov = {}) {
   const Y34 = agSum > 0.0001 ? 1 / agSum : 1;
   const Y35 = Math.max((Y17 + dKzp) * AB23 + Y18 * AB24, 0.01);
   const Y36 = Y33 * Y35 * Y34;
+  const K13 = Y36 * Y32;
   const K14 = Math.max(AF8 + 0.05 / 1.38 * AI8 - Y22 * (1 + 0.04 * AK33), 0);
   const K15 = Math.max(AD8 - Y23, 0);
-  const critCap = 1 - 0.35 * AB35;
-  // 弈策會心「較低收益部分」起算線（實戰約 53% 會心率開始轉換，上限仍為 65%）
-  const yiceCritStart = AB35 > 0 ? 0.53 : critCap;
 
-  const critRateFromRaw = (rawCrit) => {
-    const diffVal = (rawCrit / (1 + 0.06 * AK30) + Y24) * Y14 - AE8;
-    if (diffVal <= 0) return Math.min(Math.max(0.05 * AB27, 0), critCap);
-    const r = 115 * diffVal / Math.max(diffVal + AJ8, 1) / 100 + 0.05 * AB27;
-    return Math.min(Math.max(r, 0), critCap);
+  // 統一計算命中/會心/會傷增量對 (Y32 * Y33) 的精確影響（含分界線跨越與弈策轉化）
+  const calcBasePool = (dH, dC, dHs) => {
+    const tHit = (C21 + dH) + Y22 * (1 + 0.04 * AK33);
+    const hDiff = tHit - AF8;
+    const hr = Math.min(Math.max(0.95 + 1.43 * hDiff / Math.max(hDiff + AI8, 1), 0), 1);
+    const ovHit = Math.max(tHit - reqHit, 0);
+    const hConv = haiyanCnt > 0 ? Math.min(ovHit, 666 * haiyanCnt) : 0;
+    const remOvHit = ovHit - hConv;
+
+    const tCrit = ((C22 + dC) / (1 + 0.06 * AK30) + Y24) * Y14 + hConv;
+    const cDiff = tCrit - AE8;
+    const rCrit = cDiff <= 0 ? 0 : 115 * cDiff / Math.max(cDiff + AJ8, 1) / 100;
+    const cr = Math.min(Math.max(rCrit + 0.05 * AB27, 0), critCap);
+    const ovCrit = AB35 === 1 ? Math.max(cDiff - reqCritDiff, 0) : 0;
+
+    const cAtk = remOvHit * 2 + ovCrit * 1.667;
+    const cEl  = remOvHit * 1.28 + ovCrit * 1.07;
+    const useA = cAtk * Y5 * K8 * Y13 >= cEl * Y15 * K9 * Y12;
+    const yAtk = (AB35 === 1 && useA)  ? cAtk : 0;
+    const yEl  = (AB35 === 1 && !useA) ? cEl  : 0;
+
+    const y30 = Math.max((Y8 + (C14 / Y6 + Y26 + yAtk) * Y5 - AC8 + Y28) * K8 * Y13, 0);
+    const y31 = Math.max((C19 / Y16 + Y27 + yEl) * Y15 * K9 * Y12, 0);
+    const y32 = Math.max(y30 + y31, 1);
+    const y33 = (1 - hr) * 0.5 + hr * (1 + (cr + Math.min(1 - cr, AI34) * AI61) * (C23_val + Y7 + dHs - 1));
+    return y32 * y33;
   };
-
-  // 反推達到指定實戰會心率所需的面板會心基準線
-  let critStartPts = Math.max(C22 * 2, 20000);
-  if (AB35 > 0) {
-    let lo = 0, hi = Math.max(C22 * 2, 20000);
-    for (let i = 0; i < 45; i++) {
-      const mid = (lo + hi) / 2;
-      if (critRateFromRaw(mid) >= yiceCritStart - 1e-7) hi = mid;
-      else lo = mid;
-    }
-    critStartPts = hi;
-  }
-
-  // 弈策制變實戰轉換：無上限 + 吃 Y5/Y15 百分比加成 + 自動取高傷方向
-  const calcYiceDmg = (rawHit, rawCrit) => {
-    if (AB35 <= 0) return 0;
-    const ovHit = Math.max(rawHit - K14, 0);
-    const ovCrit = Math.max(rawCrit - critStartPts, 0);
-    if (ovHit <= 0 && ovCrit <= 0) return 0;
-
-    const convAtk = ovHit * 2 + ovCrit * 1.667;
-    const convEl  = ovHit * 1.28 + ovCrit * 1.07;
-    const atkGain = convAtk * Y5 * K8 * Y13;
-    const elGain  = convEl  * Y15 * K9 * Y12;
-    return Math.max(atkGain, elGain) * Y33 * Y35 * Y34;
-  };
-
-  const yiceBonusDmg = calcYiceDmg(C21, C22);
-  const K13 = Y36 * Y32 + yiceBonusDmg;
 
   const fnAtk = (X, Y) => ((Y8 + (C14/Y6 + Y26 + X - X*Y)*Y5 - AC8 + Y28)*K8*Y13 + Y31) / Math.max((Y8 + (C14/Y6 + Y26 - X*Y)*Y5 - AC8 + Y28)*K8*Y13 + Y31, 1) - 1;
   const fnEl  = (X, Y) => ((C19/Y16 + Y27 + X - X*Y)*Y15*K9*Y12 + Y30) / Math.max((C19/Y16 + Y27 - X*Y)*Y15*K9*Y12 + Y30, 1) - 1;
@@ -1253,47 +1245,13 @@ function calcEngine(st, ov = {}) {
   const fnAllSk  = (X, Y) => { const s = AG53+AG54+AG56+AG57; return (1 + (X - X*Y)*s) / Math.max(1 - X*Y*s, 0.01) - 1; };
   const fnOneSk  = (X, Y) => { const s = AG53+AG56; return (1 + (X - X*Y)*s) / Math.max(1 - X*Y*s, 0.01) - 1; };
   const fnClsSk  = (X, Y) => { const s = AG53+AG54; return (1 + (X - X*Y)*s) / Math.max(1 - X*Y*s, 0.01) - 1; };
-
-  const fnCrit = (X, Y) => {
-    const base = (C22/(1+AK30*0.06) + Y24 - X*Y)*Y14 - AE8;
-    const num  = (C22/(1+AK30*0.06) + Y24 + X - X*Y)*Y14 - AE8;
-    const crN  = Math.min(Math.max(num <= 0 ? 0 : 115*num/Math.max(num+AJ8,1)/100 + 0.05*AB27, 0), critCap);
-    const crD  = Math.min(Math.max(base <= 0 ? 0 : 115*base/Math.max(base+AJ8,1)/100 + 0.05*AB27, 0), critCap);
-    const mN   = (1-K11)*0.5 + K11*(1 + (crN + Math.min(1-crN, AI34)*AI61)*(C23_val + Y7 - 1));
-    const mD   = (1-K11)*0.5 + K11*(1 + (crD + Math.min(1-crD, AI34)*AI61)*(C23_val + Y7 - 1));
-    const yN   = calcYiceDmg(C21, C22 + X - X*Y);
-    const yD   = calcYiceDmg(C21, C22 - X*Y);
-    return (Y32 * mN * Y35 * Y34 + yN) / Math.max(Y32 * mD * Y35 * Y34 + yD, 1) - 1;
-  };
-
-  const fnHit = (X, Y) => {
-    const bH = C21 + Y22*(1+0.04*AK33) - X*Y*(1+0.04*AK33) - AF8;
-    const nH = C21 + Y22*(1+0.04*AK33) + (X - X*Y)*(1+0.04*AK33) - AF8;
-    const hrN = Math.min(Math.max(0.95 + 1.43*nH/Math.max(nH + AI8, 1), 0), 1);
-    const hrD = Math.min(Math.max(0.95 + 1.43*bH/Math.max(bH + AI8, 1), 0), 1);
-    const ct  = 0.5 + (K10 + Math.min(1-K10, AI34)*AI61)*(C23_val + Y7 - 1);
-    const mN  = hrN * ct + 0.5;
-    const mD  = hrD * ct + 0.5;
-    const yN  = calcYiceDmg(C21 + X - X*Y, C22);
-    const yD  = calcYiceDmg(C21 - X*Y, C22);
-    return (Y32 * mN * Y35 * Y34 + yN) / Math.max(Y32 * mD * Y35 * Y34 + yD, 1) - 1;
-  };
-
-  const fnCritHs = (A, B, C, D) => {
-    const base = (C22/(1+AK30*0.06) + Y24 - B)*Y14 - AE8;
-    const num  = (C22/(1+AK30*0.06) + Y24 + A - B)*Y14 - AE8;
-    const crN  = Math.min(Math.max(num <= 0 ? 0 : 115*num/Math.max(num+AJ8,1)/100 + 0.05*AB27, 0), critCap);
-    const crD  = Math.min(Math.max(base <= 0 ? 0 : 115*base/Math.max(base+AJ8,1)/100 + 0.05*AB27, 0), critCap);
-    const mN   = (1-K11)*0.5 + K11*(1 + (crN + Math.min(1-crN, AI34)*AI61)*(C23_val + Y7 - 1 + C - D));
-    const mD   = (1-K11)*0.5 + K11*(1 + (crD + Math.min(1-crD, AI34)*AI61)*(C23_val + Y7 - 1 - D));
-    const yN   = calcYiceDmg(C21, C22 + A - B);
-    const yD   = calcYiceDmg(C21, C22 - B);
-    return (Y32 * mN * Y35 * Y34 + yN) / Math.max(Y32 * mD * Y35 * Y34 + yD, 1) - 1;
-  };
+  const fnCrit   = (X, Y) => calcBasePool(0, X - X*Y, 0) / Math.max(calcBasePool(0, -X*Y, 0), 1) - 1;
+  const fnHit    = (X, Y) => calcBasePool((X - X*Y)*(1 + 0.04*AK33), 0, 0) / Math.max(calcBasePool(-X*Y*(1 + 0.04*AK33), 0, 0), 1) - 1;
+  const fnCritHs = (A, B, C, D) => calcBasePool(0, A - B, C - D) / Math.max(calcBasePool(0, -B, -D), 1) - 1;
   const fnAll = (A, B, C, D, E, F, G) => {
-    const num = (Y8 + (C14/Y6 + Y26 + A)*Y5 - AC8 + Y28 + B)
+    const num = (Y8 + (C14/Y6 + Y26 + yiceAtk + A)*Y5 - AC8 + Y28 + B)
               * (AG8/Math.max(AG8 + Math.max(AB8 - C18 - Y25 - C, 0), 1) - 0.1) * (Y13 + D)
-              + (C19/Y16 + Y27 + E)*Y15*(AH8/Math.max(AH8 + Math.max(AD8 - C20 - Y23 - F, 0), 1))*(Y12 + G);
+              + (C19/Y16 + Y27 + yiceElem + E)*Y15*(AH8/Math.max(AH8 + Math.max(AD8 - C20 - Y23 - F, 0), 1))*(Y12 + G);
     return num / Y32 - 1;
   };
   const fnSf = (X, Y) => fnCrit(1.6*X + 0.6*X*AK38, Y) + fnHit(X*0.83*(1+AK37), Y) + fnEl(X*1.07*AK36, Y);
@@ -2108,11 +2066,11 @@ function recalc() {
       <div class="val">${safeK13.toFixed(1)}</div>
       <div class="hint">單次基準期望值</div>
     </div>
-<div class="kpi">
-    <div class="label">防禦穿透率 (K8)</div>
-    <div class="val">${fmtPct(r.K8)}</div>
-    <div class="hint">物理/破防乘區</div>
-  </div>
+    <div class="kpi">
+      <div class="label">防禦穿透率 (K8)</div>
+      <div class="val">${fmtPct(r.K8)}</div>
+      <div class="hint">物理/破防乘區</div>
+    </div>
     <div class="kpi">
       <div class="label">元素穿透率 (K9)</div>
       <div class="val">${fmtPct(r.K9)}</div>
